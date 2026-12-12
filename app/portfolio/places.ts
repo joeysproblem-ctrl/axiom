@@ -14,7 +14,7 @@ export const stops = [
   {
     id: "arcade",
     name: "The Arcade",
-    tag: "Looksmaxing mini-games",
+    tag: "Looksmaxxing mini-games",
     sign: "ARCADE",
     x: 15,
     z: 1,
@@ -109,6 +109,7 @@ export function near(x: number, z: number) {
   return id;
 }
 // Keep the open blocks drivable while separating the bumper from solid storefronts.
+export const footprint = { width: 7.95, depth: 6.2 };
 export function move(car: Vehicle, keys: Set<string>, dt: number) {
   const pressed = (name: string) => Number(keys.has(name));
   const steer = pressed("left") - pressed("right"),
@@ -133,14 +134,15 @@ export function move(car: Vehicle, keys: Set<string>, dt: number) {
   car.x = Math.min(bounds.x, Math.max(-bounds.x, x));
   car.z = Math.min(bounds.z, Math.max(-bounds.z, z));
   if (car.x !== x || car.z !== z) car.speed *= 0.62;
+  const { width, depth } = footprint;
   for (const s of stops) {
     const c = Math.cos(s.yaw),
       sn = Math.sin(s.yaw);
     let u = (car.x - s.x) * c - (car.z - s.z) * sn,
       v = (car.z - s.z) * c + (car.x - s.x) * sn;
-    if (Math.abs(u) < 7.95 && Math.abs(v) < 6.2) {
-      if (7.95 - Math.abs(u) < 6.2 - Math.abs(v)) u = Math.sign(u) * 7.95;
-      else v = Math.sign(v) * 6.2;
+    if (Math.abs(u) < width && Math.abs(v) < depth) {
+      if (width - Math.abs(u) < depth - Math.abs(v)) u = Math.sign(u) * width;
+      else v = Math.sign(v) * depth;
       car.x = s.x + u * c + v * sn;
       car.z = s.z + v * c - u * sn;
       car.speed *= 0.55;

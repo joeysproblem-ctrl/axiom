@@ -1,5 +1,6 @@
 import { T, pi } from "./art";
 import { scenery } from "./scenery";
+import { entrance, follow, routeTo, type Route } from "./navigation";
 import { sky } from "./sky";
 import { bubbleCar } from "./bubble";
 import {
@@ -13,7 +14,7 @@ import {
 } from "../places";
 
 export type Drive = ReturnType<typeof launch>;
-export type Dashboard = Vehicle & { place?: Place };
+export type Dashboard = Vehicle & { place?: Place; guiding?: boolean };
 type Events = {
   status: (p: Dashboard) => void;
   pick: (id: number) => void;
@@ -80,6 +81,27 @@ export function launch(
     slow = 0;
   const saved = new Set(owned);
   const ray = new T.Raycaster();
+  let route: Route | undefined;
+  let parked: Place | undefined;
+  const marker = new T.Group();
+  marker.visible = false;
+  for (const [inner, outer, color] of [
+    [0.82, 1, "#fff9d6"],
+    [0.55, 0.84, "#ff337c"],
+    [0, 0.26, "#ff337c"],
+  ] as const) {
+    const circle = new T.Mesh(
+      new T.RingGeometry(inner, outer, 40),
+      new T.MeshBasicMaterial({ color }),
+    );
+    circle.rotation.x = -pi / 2;
+    marker.add(circle);
+  }
+  scene.add(marker);
+  function cancelRoute() {
+    route = undefined;
+    marker.visible = false;
+  }
   const onLoss = () => {
     active = false;
     events.loss();
@@ -96,9 +118,10 @@ export function launch(
     dirty = true;
   }
   function HUD() {
-    events.status({ ...car, place: near(car.x, car.z) });
+    events.status({ ...car, place: near(car.x, car.z), guiding: !!route });
   }
   function stop() {
+    cancelRoute();
     keys.clear();
     car.speed = 0;
     car.steer = 0;
@@ -106,6 +129,7 @@ export function launch(
   }
   function reset(id?: Place) {
     stop();
+    parked = id;
     if (id) {
       const s = byId(id);
       car.x = s.park[0];
@@ -184,6 +208,7 @@ export function launch(
       return;
     }
     const moving =
+      !!route ||
       keys.size ||
       Math.abs(car.speed) > 0.01 ||
       Math.abs(angle - car.angle) > 0.001 ||
@@ -204,8 +229,27 @@ export function launch(
     if (!reduced.matches) clock += dt;
     if (mode === "drive") {
       let distance = 0;
-      for (let left = dt; left > 0; left -= 1 / 90)
-        distance += move(car, keys, Math.min(left, 1 / 90));
+      if (keys.size) cancelRoute();
+      if (route) marker.scale.setScalar(1 + 0.12 * Math.sin(clock * 5));
+      for (let left = dt; left > 0; left -= 1 / 90) {
+        const step = Math.min(left, 1 / 90);
+        distance += route ? follow(car, route, step) : move(car, keys, step);
+        const zone = entrance(car);
+        // Closing a venue leaves us in its driveway. Only rearm after leaving.
+        if (parked && near(car.x, car.z) !== parked) parked = undefined;
+        if (route) {
+          if (route.steps.length) continue;
+          const id = route.id;
+          cancelRoute();
+          if (id) events.visit(id);
+          HUD();
+          break;
+        }
+        if (zone && !parked && Math.abs(car.speed) > 0.01) {
+          events.visit(zone);
+          break;
+        }
+      }
       if (moving) {
         look *= Math.exp(-dt * 6);
         pose *= Math.exp(-dt * 6);
@@ -258,13 +302,21 @@ export function launch(
     placeCamera();
     renderer.render(scene, camera);
   }
-  let drag: { x: number; y: number; start: number } | undefined;
+  let drag:
+    | { id: number; x: number; y: number; start: number; moved: boolean }
+    | undefined;
   function down(e: PointerEvent) {
-    if (mode !== "drive") return;
-    drag = { x: e.clientX, y: e.clientY, start: look };
+    if (mode !== "drive" || e.button !== 0 || !e.isPrimary) return;
+    drag = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      start: look,
+      moved: false,
+    };
     canvas.setPointerCapture(e.pointerId);
   }
-  function rayHit(e: PointerEvent) {
+  function destination(e: PointerEvent) {
     const b = canvas.getBoundingClientRect();
     ray.setFromCamera(
       new T.Vector2(
@@ -273,28 +325,50 @@ export function launch(
       ),
       camera,
     );
-    return ray.intersectObjects(hits, false)[0]?.object.userData.stop as
-      Place | undefined;
+    const hit = ray.intersectObjects(hits, false)[0];
+    // Hearts float above the road, so a tap on one should stop at its base.
+    for (const heart of pickups) {
+      if (
+        heart.visible &&
+        ray.ray.distanceToPoint(heart.position) < 0.86 &&
+        (!hit || ray.ray.origin.distanceTo(heart.position) < hit.distance)
+      ) {
+        return routeTo(car, heart.position);
+      }
+    }
+    if (hit) return routeTo(car, hit.point, hit.object.userData.stop);
+    const { origin, direction } = ray.ray;
+    const t = direction.y < 0 ? Math.min(90, -origin.y / direction.y) : 90;
+    return routeTo(car, ray.ray.at(t, new T.Vector3()));
   }
   function pointer(e: PointerEvent) {
-    if (drag) {
-      look = drag.start - (e.clientX - drag.x) * 0.008;
-      dirty = true;
-    }
-    canvas.style.cursor = drag ? "grabbing" : rayHit(e) ? "pointer" : "grab";
+    if (!drag || e.pointerId !== drag.id) return;
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) >= 8)
+      drag.moved = true;
+    if (!drag.moved) return;
+    look = drag.start - (e.clientX - drag.x) * 0.008;
+    canvas.style.cursor = "grabbing";
+    dirty = true;
   }
   function up(e: PointerEvent) {
-    if (!drag) return;
-    const click = Math.hypot(drag.x - e.clientX, drag.y - e.clientY) < 8;
-    drag = undefined;
-    if (click && mode === "drive") {
-      const id = rayHit(e);
-      if (id) events.visit(id);
-    }
+    if (!drag || e.pointerId !== drag.id) return;
+    const tap =
+      !drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8;
+    cancel(e);
+    if (!tap || mode !== "drive" || keys.size) return;
+    const next = destination(e);
+    if (!next.steps.length) return;
+    route = next;
+    marker.position.set(route.end.x, 0.26, route.end.z);
+    marker.visible = true;
+    dirty = true;
+    HUD();
   }
-  const cancel = () => {
+  function cancel(e: PointerEvent) {
+    if (drag?.id !== e.pointerId) return;
     drag = undefined;
-  };
+    canvas.style.cursor = "";
+  }
   canvas.addEventListener("pointerdown", down);
   canvas.addEventListener("pointermove", pointer);
   canvas.addEventListener("pointerup", up);
@@ -323,6 +397,7 @@ export function launch(
       stop();
       last = 0;
       drag = undefined;
+      canvas.style.cursor = "";
     },
     dispose() {
       active = false;

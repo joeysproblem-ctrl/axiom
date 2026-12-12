@@ -1,0 +1,557 @@
+.cabinet-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 20px 0 6px;
+}
+.jil .cabinet-list button {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  background: #48244d;
+  color: #fff4db;
+  border-radius: 21px;
+  border: 3px solid #48244d;
+  box-shadow: 0 5px #321635;
+}
+.portrait-sky {
+  --rays: #fff4c41a;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse closest-side at 50% 56%,
+    #ffda77,
+    #fd7c9f 68%,
+    #bb55a6 146%
+  );
+  overflow: hidden;
+}
+.portrait-sky:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-conic-gradient(
+    from 6deg at 50% 56%,
+    transparent 0deg 9deg,
+    var(--rays) 9deg 17deg
+  );
+}
+.portrait-sky:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(#22023409 0px 1px, transparent 1px 4px);
+}
+.cabinet-list button:nth-child(2) .portrait-sky {
+  background: radial-gradient(
+    ellipse closest-side,
+    #fff4c4,
+    #5fe2dd 80%,
+    #4888ce 155%
+  );
+}
+.cabinet-art {
+  width: 100%;
+  display: block;
+}
+.cabinet-list .cabinet-art {
+  max-height: clamp(135px, 27dvh, 224px);
+}
+.cabinet-name {
+  display: block;
+  width: 100%;
+  padding: 14px 18px 18px;
+  text-align: left;
+}
+.cabinet-name b {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 27px/1 Lilita;
+}
+.cabinet-name small {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  color: #fed1d5;
+}
+.arcade .game-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.jil .game-title h1 {
+  font-size: clamp(29px, 6vw, 46px);
+}
+.jil .back-games {
+  gap: 1px;
+  padding: 6px 0 6px 8px;
+}
+.jil .machine {
+  --gold: #ffdf72;
+  background: #40204c;
+  border: 4px solid #ff77a5;
+  box-shadow:
+    0 0 0 3px var(--ink),
+    0 5px 0 2px var(--ink);
+  border-radius: 23px;
+  margin: 0 3px;
+  color: #fff9e1;
+  text-align: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.machine .points {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 17px;
+  color: var(--gold);
+  font: clamp(16px, 3vw, 21px)/1.12 Lilita;
+}
+.machine .points span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.machine .points span:last-child {
+  color: #ffebe1;
+}
+.jawbreaker .portrait-sky {
+  background: radial-gradient(
+    ellipse 60% 80% at 50% 59%,
+    #ffec7b 0%,
+    #ff80a2 42%,
+    #a948c2 78%,
+    #6c3d9e
+  );
+}
+.maxed .portrait-sky {
+  background: radial-gradient(
+    ellipse 60% 80% at 50% 52%,
+    #fffdcc 0%,
+    #ffda5b 47%,
+    #ff956b 82%,
+    #ef6786
+  );
+  --rays: #fffdda47;
+}
+.bonk-stage {
+  position: relative;
+  width: min(100%, max(240px, calc((88dvh - 358px) * 1.125)), 448px);
+  aspect-ratio: 360/320;
+}
+.jil .bonk-face {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: manipulation;
+}
+.bonk-face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.jil .bonk-face:focus-visible {
+  outline-offset: -4px;
+}
+.jil .bonus {
+  width: max(46px, 16%);
+  aspect-ratio: 1;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 100%;
+}
+.bonus svg {
+  width: 77%;
+  height: 77%;
+  filter: drop-shadow(0 0 2px white) drop-shadow(0 2px 0 #c67412);
+  animation: mog-star 1.2s ease-in-out infinite;
+}
+.mog-points {
+  position: absolute;
+  right: 4%;
+  top: 13%;
+  color: var(--gold);
+  font: clamp(19px, 4vw, 30px)/1 Lilita;
+  transform: rotate(8deg);
+  -webkit-text-stroke: 4px #3d193d;
+  paint-order: stroke fill;
+  text-shadow: 0 3px #3d193d;
+  pointer-events: none;
+  animation: mog-rise 0.77s both;
+}
+.mog-points.left {
+  right: auto;
+  left: 4%;
+  transform: rotate(-8deg);
+}
+.mog-points b {
+  display: block;
+  color: white;
+  font-size: 1.3em;
+}
+.mallet-rest {
+  animation: mog-float 2s ease-in-out infinite;
+  transform-origin: 53px 83px;
+}
+.mallet-hit {
+  animation: mog-hit 0.38s both;
+  transform-origin: 53px 83px;
+}
+.mog-pow {
+  animation: mog-burst 0.28s 0.075s both;
+}
+.mog-bounce {
+  animation: mog-react 0.32s 0.075s both;
+  transform-origin: 180px 300px;
+}
+.mog-victory {
+  animation: mog-shine 1s ease-in-out infinite alternate;
+}
+.mog-meter {
+  padding: 11px 17px 15px;
+}
+.mog-meter .points {
+  padding: 0;
+  color: #fff0db;
+}
+.mog-meter .points span:last-child {
+  color: #ffadca;
+  font-size: 0.86em;
+}
+.mog-bars {
+  display: flex;
+  gap: 4px;
+  margin-top: 9px;
+}
+.mog-bars i {
+  height: 10px;
+  flex: 1;
+  border-radius: 3px;
+  background: #784571;
+}
+.mog-bars .lit {
+  background: linear-gradient(#fff191 34%, #ffa257 36%);
+  box-shadow: 0 0 8px #ffb96480;
+}
+.jil .arcade-tip {
+  margin: 19px 0 0;
+  text-align: center;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.mog-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 17px;
+}
+.mog-result b {
+  font: clamp(17px, 3vw, 23px)/1.1 Lilita;
+}
+.jil .arcade .j-action {
+  margin: 0;
+  flex-shrink: 0;
+  font: 19px/1 Lilita;
+  padding: 11px 17px;
+}
+.jil .machine .j-action {
+  background: #ffaba9;
+  color: var(--ink);
+}
+.selfie {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  font: 23px/1 Lilita;
+}
+.selfie-photo {
+  width: clamp(100px, 28dvh, 204px);
+  background: linear-gradient(140deg, #8bf5ff, #8580f6);
+  border: 4px solid #fff0c9;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.focus-meter {
+  width: 82%;
+  height: 20px;
+  position: relative;
+  background: linear-gradient(90deg, #734d83 36%, #f866ac 36% 64%, #734d83 64%);
+  border-radius: 14px;
+}
+.focus-meter i {
+  position: absolute;
+  top: -4px;
+  height: 28px;
+  width: 6px;
+  transform: translateX(-50%);
+  background: #fff9cb;
+  border-radius: 5px;
+}
+.mog-shot [role="status"] {
+  font-size: 15px;
+  margin: 12px 0;
+  min-height: 1.5em;
+}
+@keyframes mog-hit {
+  0% {
+    transform: rotate(56deg);
+  }
+  24%,
+  43% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(63deg);
+    opacity: 0;
+  }
+}
+@keyframes mog-burst {
+  0% {
+    transform: scale(0.15);
+  }
+  42% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes mog-react {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.09, 0.88) rotate(-4deg);
+  }
+  60% {
+    transform: scale(0.96, 1.05) rotate(2deg);
+  }
+}
+@keyframes mog-rise {
+  0% {
+    translate: 0 22px;
+    opacity: 0;
+  }
+  19%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0 -23px;
+    opacity: 0;
+  }
+}
+@keyframes mog-star {
+  0%,
+  100% {
+    transform: scale(0.93) rotate(-8deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(9deg);
+  }
+}
+@keyframes mog-float {
+  50% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes mog-shine {
+  from {
+    opacity: 0.32;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 590px) {
+  .cabinet-list {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+  .jil .cabinet-list button {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+  }
+  .cabinet-list .portrait-sky {
+    height: 100%;
+    align-items: end;
+  }
+  .cabinet-name {
+    padding: 16px 10px;
+  }
+  .cabinet-name b {
+    font-size: clamp(18px, 5.6vw, 25px);
+  }
+  .cabinet-name svg {
+    width: 18px;
+  }
+  .cabinet-name small {
+    font-size: 14px;
+    line-height: 1.24;
+  }
+  .machine .points {
+    padding: 12px;
+  }
+  .mog-meter {
+    padding: 0 12px 13px;
+  }
+  .mog-meter .points {
+    padding-inline: 0;
+  }
+  .mog-bars {
+    margin: 0;
+  }
+  .jil .arcade .j-action {
+    font-size: 17px;
+    padding: 10px 12px;
+  }
+  .jil .back-games {
+    font-size: 14px;
+  }
+}
+@media (max-height: 690px) {
+  .sheet:has(.arcade) {
+    padding-bottom: 15px;
+  }
+  .mog-result {
+    margin-top: 12px;
+  }
+  .jil .mog-result .j-action {
+    min-height: 40px;
+    padding-block: 8px;
+  }
+  .jil .game-title h1 {
+    font-size: 30px;
+  }
+  .sheet:has(.arcade) .sheet-nav {
+    padding-block: 9px;
+  }
+  .arcade .game-title {
+    margin-bottom: 10px;
+  }
+  .jil .arcade-tip {
+    font-size: 14px;
+    margin-top: 15px;
+  }
+}
+@media (max-height: 520px) and (min-width: 545px) {
+  .arcade > .eyebrow,
+  .arcade > p:not(.arcade-tip) {
+    display: none;
+  }
+  .jil .arcade > h1 {
+    font-size: 32px;
+  }
+  .arcade .cabinet-list {
+    margin-top: 9px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .jil .cabinet-list button {
+    display: flex;
+  }
+  .cabinet-list .cabinet-art {
+    max-height: clamp(86px, calc(85dvh - 200px), 155px);
+  }
+  .cabinet-name {
+    padding: 9px 12px 12px;
+  }
+  .cabinet-name b {
+    font-size: 22px;
+  }
+  .cabinet-name small {
+    font-size: 13px;
+    margin-top: 3px;
+  }
+
+  .sheet:has(.game-title) {
+    padding-inline: 15px;
+    padding-bottom: 13px;
+  }
+  .sheet:has(.game-title) .sheet-nav {
+    padding-block: 5px;
+  }
+  .arcade:has(.game-title) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 30%;
+    gap: 8px 16px;
+    align-items: center;
+  }
+  .arcade .game-title {
+    grid-area: 1 / 2;
+    flex-direction: column-reverse;
+    margin: 0;
+    align-self: end;
+  }
+  .arcade .machine {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .jil .arcade-tip,
+  .mog-result {
+    grid-area: 2 / 2;
+    margin: 0;
+    align-self: start;
+    text-align: center;
+  }
+  .mog-result {
+    flex-direction: column;
+  }
+  .bonk-stage {
+    width: clamp(180px, calc(100dvh - 164px), 320px);
+  }
+  .machine .points {
+    font-size: 15px;
+    padding: 5px 9px;
+  }
+  .mog-meter {
+    padding: 0 9px 8px;
+  }
+  .mog-meter .points {
+    padding-inline: 0;
+  }
+  .mog-bars {
+    margin-top: 1px;
+  }
+  .selfie-photo {
+    width: 24dvh;
+  }
+  .selfie {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .mog-shot [role="status"] {
+    margin: 6px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maxed .mog-points,
+  .arcade .mallet-hit,
+  .arcade .mog-pow {
+    display: none;
+  }
+  .arcade .mog-points {
+    animation: none;
+    opacity: 1;
+  }
+  .arcade .bonus svg,
+  .arcade .mallet-rest,
+  .arcade .mog-bounce,
+  .arcade .mog-victory {
+    animation: none;
+  }
+}

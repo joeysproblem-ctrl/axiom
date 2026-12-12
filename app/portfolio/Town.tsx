@@ -352,7 +352,7 @@ export default function Town() {
         <canvas
           ref={canvas}
           tabIndex={0}
-          aria-label="Drive around JIL with arrows or WASD. Press M for the town map."
+          aria-label="Tap the road or a building to drive. Arrows or WASD also drive. Press M for the town map."
           className={live ? "running" : ""}
         />
       </div>
@@ -434,7 +434,14 @@ export default function Town() {
             </button>
             <div className="drive-info">
               {live ? (
-                hud.place ? (
+                hud.guiding ? (
+                  <button
+                    className="candy enter"
+                    onClick={() => engine.current?.stop()}
+                  >
+                    <X size={18} /> Stop car
+                  </button>
+                ) : hud.place ? (
                   <button
                     className="candy enter"
                     onClick={() => open(hud.place!)}
@@ -459,14 +466,14 @@ export default function Town() {
                         <kbd>Space</kbd> Brake
                       </span>
                       <span>
-                        <kbd>E</kbd> Enter
+                        <Navigation size={16} /> Click to drive
                       </span>
                     </button>
                     <button
                       className="mobile-hint candy"
-                      onClick={() => open("map")}
+                      onClick={() => open("help")}
                     >
-                      Choose a stop <ChevronRight />
+                      <Navigation size={16} /> Tap to drive
                     </button>
                   </>
                 )
@@ -577,13 +584,15 @@ export default function Town() {
             <>
               <h1>How to play</h1>
               <p>
-                Drive up to a building and press E to enter. You can also tap
-                the building or pick any stop on the map.
+                Tap the road, a heart or a building to drive there. Tap again to
+                change course. Drive into a stop to open it automatically, or
+                pick a stop on the map to skip the drive.
               </p>
               <div className="controls-list">
                 {[
                   ["WASD / arrows", "Drive, steer and reverse"],
                   ["Space", "Brake"],
+                  ["E", "Enter a nearby stop"],
                   ["Drag", "Look around the car"],
                   ["M", "Open the town map"],
                   ["C", "Change the camera"],
@@ -597,8 +606,8 @@ export default function Town() {
                 ))}
               </div>
               <p>
-                On touchscreens, hold the arrows to drive. Hold the opposite
-                pedal to slow down. Collect eight hearts for a new paint color.
+                Use the arrows to take over steering. Hold the opposite pedal to
+                slow down. Collect eight hearts for a new paint color.
               </p>
               <button className="j-action" onClick={reset}>
                 <Navigation size={17} /> Return to start
@@ -638,7 +647,11 @@ export default function Town() {
             </>
           )}
           {sheet === "gym" && <Gym />}
-          {sheet === "arcade" && <Arcade />}
+          {sheet === "arcade" && (
+            <Arcade
+              onBonk={(streak, finish) => music.current?.bonk(streak, finish)}
+            />
+          )}
           {(sheet === "battle" || sheet === "joey" || sheet === "axiom") && (
             <Story id={sheet} visit={open} />
           )}

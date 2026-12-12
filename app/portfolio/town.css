@@ -82,7 +82,7 @@ body:has(.jil) {
 }
 .town-view canvas {
   touch-action: none;
-  cursor: grab;
+  cursor: pointer;
   opacity: 0;
   transition: opacity 0.27s;
 }
@@ -659,174 +659,6 @@ body:has(.jil) {
   font-weight: bold;
   color: #b2315a;
 }
-.cabinet-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 24px;
-}
-.cabinet-list button {
-  background: #532858;
-  color: #fff0d6;
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-  padding: 14px 9px 24px;
-  border-radius: 20px;
-  box-shadow: 0 5px 0 #2d1e40;
-}
-.cabinet-list span {
-  width: 94%;
-  height: 116px;
-  display: grid;
-  place-items: center;
-  background: repeating-linear-gradient(
-    #281c42,
-    #281c42 3px,
-    #33254b 3px,
-    #33254b 6px
-  );
-  border-radius: 14px;
-  border: 2px solid #ffaba4;
-  margin-bottom: 10px;
-}
-.cabinet-list svg {
-  height: 56%;
-  width: 56%;
-  color: #ff7c9f;
-  filter: drop-shadow(0 0 12px #ed5475);
-}
-.cabinet-list button:nth-child(2) svg {
-  color: #82efe3;
-}
-.cabinet-list button:nth-child(3) svg {
-  color: #ffdd7d;
-}
-.cabinet-list b {
-  font: 21px Lilita;
-}
-.cabinet-list small {
-  font-size: 13px;
-}
-.machine {
-  background: repeating-linear-gradient(
-    #36213f,
-    #36213f 3px,
-    #3a254a 3px,
-    #3a254a 6px
-  );
-  color: #fff8d8;
-  padding: 18px 18px 23px;
-  border-radius: 23px;
-  border: 5px solid #ef76a5;
-  box-shadow: 0 0 0 3px #502844;
-  margin: 23px 3px;
-  text-align: center;
-  user-select: none;
-}
-.machine .j-action {
-  color: var(--ink);
-  background: #ffada5;
-}
-.machine .points {
-  display: flex;
-  justify-content: space-between;
-  font: 17px Lilita;
-  color: #ffe186;
-}
-.machine [role="status"] {
-  font-size: 16px;
-  margin-top: 16px;
-  min-height: 1.5em;
-}
-.start-game,
-.selfie,
-.combo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 220px;
-  gap: 14px;
-}
-.start-game,
-.selfie {
-  flex-direction: column;
-  font: 25px Lilita;
-}
-.bonk {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-  max-width: 324px;
-  margin: 20px auto;
-}
-.bonk button,
-.combo button {
-  background: #6f4675;
-  border-radius: 17px;
-  padding: 9px;
-  height: 66px;
-  position: relative;
-  box-shadow: 0 5px #241630;
-}
-.bonk i {
-  border-radius: 100%;
-  width: 29px;
-  height: 38px;
-  background: linear-gradient(45deg, #6780a6 46%, #b4effa 46% 59%, #6780a6 59%);
-  border: 3px solid #fdcf96;
-}
-.bonk svg:first-child {
-  color: #ffb3b2;
-  width: 45px;
-  height: 45px;
-}
-.bonk svg:last-child {
-  position: absolute;
-  top: -6px;
-  right: 0;
-  color: #fff588;
-  transform: rotate(15deg);
-}
-.face {
-  display: grid;
-  place-items: center;
-  background: #ffae93;
-  color: #502646;
-  font: 40px Lilita;
-  border-radius: 48% 48% 46% 46%;
-  width: 92px;
-  height: 91px;
-}
-.focus-meter {
-  width: 90%;
-  height: 25px;
-  position: relative;
-  background: linear-gradient(90deg, #734d83 36%, #f866ac 36% 64%, #734d83 64%);
-  border-radius: 14px;
-}
-.focus-meter i {
-  position: absolute;
-  top: -4px;
-  height: 33px;
-  width: 6px;
-  transform: translateX(-50%);
-  background: #fff9cb;
-  border-radius: 5px;
-}
-.combo button {
-  height: 107px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  font-weight: 850;
-}
-.combo button.shine,
-.combo button:active {
-  background: #ffb276;
-  box-shadow: 0 0 18px #ffad83;
-  color: #48243f;
-}
 .race {
   position: absolute;
   inset: 0;
@@ -1121,34 +953,6 @@ body:has(.jil) {
   .chart b,
   .chart small {
     font-size: 12px;
-  }
-  .cabinet-list {
-    grid-template-columns: 1fr;
-  }
-  .cabinet-list button {
-    display: grid;
-    grid-template-columns: 70px 1fr;
-    gap: 2px 12px;
-    text-align: left;
-    padding: 13px;
-  }
-  .cabinet-list span {
-    height: 61px;
-    grid-row: span 2;
-    margin-bottom: 0;
-  }
-  .machine {
-    padding: 15px 10px;
-  }
-  .machine .points {
-    font-size: 14px;
-  }
-  .combo {
-    gap: 7px;
-  }
-  .combo button {
-    font-size: 14px;
-    padding: 3px;
   }
   .race h1 {
     font-size: 32px;

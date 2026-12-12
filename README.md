@@ -6,13 +6,13 @@ A local-first study space for mathematics, statistics and AI. The first release 
 
 Visit `/portfolio/` on the Axiom server to drive around Joey’s town. The previous Three.js sculpture gallery lives at `/portfolio/studio/`. Both run separately from Axiom’s study profile.
 
-Drive with WASD or the arrow keys, brake with Space, enter with E and open the map with M. Press C to switch cameras or R to reset the car. Touch controls and the town map provide access on mobile. The map also opens every destination without WebGL. Collect all eight hearts to unlock Sunrise Gold.
+Tap or click a road, heart or building to drive there. Drive into a stop to open it automatically, or press E nearby. WASD, arrow keys and touch pedals take over from tap driving. Brake with Space and open the map with M. Press C to switch cameras or R to reset the car. Touch controls and the town map provide access on mobile. The map also opens every destination without WebGL. Collect all eight hearts to unlock Sunrise Gold.
 
 At JIL Pool, choose Start race. After the countdown, tap Stroke or press Space roughly twice per second. Alex is a computer opponent. The gym, arcade, Axiom, Battle Lab and Joey’s Place occupy the other five blocks.
 
 - Edit the public training highlights in `app/portfolio/journal.ts`. Set `sample` to false once the example numbers have been replaced. The private log is stored on the current browser profile and origin only. Save a copy in Device log before clearing browser data or switching origins. The app never publishes log entries.
 - The profile and project descriptions live in `app/portfolio/Destinations.tsx`. Change the GitHub handle, stop coordinates or heart locations in `app/portfolio/places.ts`.
-- The Three.js scene lives in `app/portfolio/drive/`. The pool race rules live in `race.ts` and the three arcade games in `Arcade.tsx`. Hearts, paint and high scores are stored locally.
+- The Three.js scene lives in `app/portfolio/drive/`. The pool race rules live in `race.ts` and the two arcade games in `Arcade.tsx`. In Jawbreaker, chain gold stars to earn bonus aura as Mogbert transforms. In Mog Shot, time seven selfies to hit the pink zone. Hearts, paint and high scores are stored locally.
 - Update the social image URLs in both portfolio page files when changing the public URL. The typeface licenses are in `app/portfolio/fonts/`.
 
 ## Publish with GitHub Pages

@@ -37,6 +37,32 @@ export function soundscape() {
       master.gain.setTargetAtTime(on ? 0.7 : 0, audio.currentTime, 0.21);
       if (!on) timer = window.setTimeout(() => void audio.suspend(), 1200);
     },
+    bonk(streak: number, finish: boolean) {
+      if (!enabled) return;
+      const time = audio.currentTime + 0.075;
+      function note(hz: number, end: number, at: number, duration: number) {
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        oscillator.type = "triangle";
+        oscillator.frequency.setValueAtTime(hz, at);
+        oscillator.frequency.exponentialRampToValueAtTime(end, at + duration);
+        gain.gain.setValueAtTime(0, at);
+        gain.gain.linearRampToValueAtTime(0.23, at + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.001, at + duration);
+        oscillator.connect(gain).connect(master);
+        oscillator.start(at);
+        oscillator.stop(at + duration);
+      }
+      note(360, 65, time, 0.13);
+      if (finish) {
+        [523, 659, 784, 1047].forEach((hz, i) =>
+          note(hz, hz, time + 0.08 + i * 0.085, 0.26),
+        );
+      } else if (streak) {
+        const hz = tones[Math.min(7, streak + 2)] * 2;
+        note(hz, hz, time + 0.05, 0.16);
+      }
+    },
     dispose() {
       window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", visibility);

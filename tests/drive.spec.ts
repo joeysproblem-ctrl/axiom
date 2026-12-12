@@ -64,7 +64,7 @@ test("Driving, changing cameras, collecting hearts, entering the 3D pool and rac
   await expect(p.getByText("Start race")).toBeVisible();
   expect(errors).toEqual([]);
 });
-test("Mobile map, private logs, project demos and three arcade games also work without WebGL", async ({
+test("Mobile map, private logs, project demos and both arcade games also work without WebGL", async ({
   page: p,
 }) => {
   await p.setViewportSize({ width: 390, height: 844 });
@@ -101,23 +101,24 @@ test("Mobile map, private logs, project demos and three arcade games also work w
   await p.getByText("Delete", { exact: true }).click();
   await expect(p.getByText("Press test")).toHaveCount(0);
   await jump(/The Arcade/);
-  for (const name of ["Jawbreaker", "Mog Shot", "Hairline Hotline"]) {
-    await p.getByText(name).click();
-    await p.getByText("Start game").click();
-    if (name === "Jawbreaker") {
-      await p.getByLabel("Bonk candy").click();
-      await expect(p.getByText("Score 1")).toBeVisible();
-    } else if (name === "Mog Shot") {
-      for (let k = 0; k < 7; k++)
-        await p.getByRole("button", { name: "Snap" }).click();
-      await expect(p.getByText(/Final score/)).toBeVisible();
-    } else {
-      await expect(p.getByText("Your turn")).toBeVisible();
-      await p.getByText("Fluff").click();
-      await expect(p.getByText(/Nice!|Final score/)).toBeVisible();
-    }
-    await p.getByText(/Choose another game/).click();
-  }
+  await expect(p.locator(".cabinet-list button")).toHaveCount(2);
+  await p.getByText("Jawbreaker").click();
+  await p.getByLabel("Bonk Mogbert").press("Space");
+  await expect(p.getByText("100 aura")).toBeVisible();
+  for (let i = 0; i < 11; i++) await p.getByLabel("Bonk the gold star").click();
+  await expect(p.getByText("Gigachad")).toBeVisible();
+  await expect(p.getByText("Best 3450")).toBeVisible();
+  await p.getByText("Play again").click();
+  await expect(p.getByText("0 / 12")).toBeVisible();
+  await p.getByLabel("Choose another game").click();
+  await p.getByText("Mog Shot").click();
+  await p.getByText("Start game").click();
+  for (let k = 0; k < 7; k++)
+    await p.getByRole("button", { name: "Snap" }).click();
+  await expect(p.getByText(/Final score/)).toBeVisible();
+  await p.getByLabel("Choose another game").click();
+  await p.getByText("Jawbreaker").click();
+  await expect(p.getByText("Best 3450")).toBeVisible();
   await jump(/Axiom/);
   await expect(p.getByText("Launch Axiom")).toHaveAttribute(
     "href",
@@ -138,4 +139,69 @@ test("Mobile map, private logs, project demos and three arcade games also work w
   ).toBeVisible();
   await p.keyboard.press("Escape");
   await expect(p.getByText("Explore by map")).toBeVisible();
+});
+
+test.describe("Tap driving", () => {
+  test.use({ hasTouch: true });
+  test("Touch a heart or venue, stop a drive, and leave the venue without reopening it", async ({
+    page: p,
+  }) => {
+    test.setTimeout(120000);
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.goto("./portfolio/");
+    await expect(p.locator("canvas.running")).toBeVisible({ timeout: 30000 });
+    await p.touchscreen.tap(195, 399);
+    await expect(p.locator(".heart-count")).toHaveAccessibleName(
+      "Garage, 1 of 8 hearts",
+      { timeout: 30000 },
+    );
+    const stop = p.getByRole("button", { name: "Stop car" });
+    await expect(stop).toHaveCount(0, { timeout: 15000 });
+    await p.touchscreen.tap(195, 250);
+    await stop.tap({ timeout: 12000 });
+    await expect(p.locator(".speed strong")).toHaveText("00", {
+      timeout: 12000,
+    });
+    await p.keyboard.press("r");
+    await expect(p.getByText("Sunset Boulevard")).toBeVisible({
+      timeout: 12000,
+    });
+    await p.touchscreen.tap(362, 318);
+    await expect(p.getByRole("heading", { name: "Arcade" })).toBeVisible({
+      timeout: 32000,
+    });
+    await p.getByLabel("Close", { exact: true }).tap();
+    await expect(p.getByText("Enter The Arcade")).toBeVisible({
+      timeout: 12000,
+    });
+    await p.keyboard.down("w");
+    try {
+      await expect(p.locator(".speed strong")).not.toHaveText("00", {
+        timeout: 12000,
+      });
+    } finally {
+      await p.keyboard.up("w");
+    }
+    await expect(p.locator("dialog[open]")).toHaveCount(0);
+  });
+});
+test("Click the road, then drive the last stretch manually for automatic entry", async ({
+  page: p,
+}) => {
+  test.setTimeout(100000);
+  await p.goto("./portfolio/");
+  await expect(p.locator("canvas.running")).toBeVisible({ timeout: 30000 });
+  await p.mouse.click(556, 322);
+  await expect(p.getByRole("button", { name: "Stop car" })).toBeVisible({
+    timeout: 15000,
+  });
+  await expect(p.getByText("Enter The Arcade")).toBeVisible({ timeout: 30000 });
+  await p.keyboard.down("w");
+  try {
+    await expect(p.getByRole("heading", { name: "Arcade" })).toBeVisible({
+      timeout: 25000,
+    });
+  } finally {
+    await p.keyboard.up("w");
+  }
 });
