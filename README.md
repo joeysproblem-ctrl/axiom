@@ -2,6 +2,12 @@
 
 A local-first study space for mathematics, statistics and AI. The first release includes 36 written lessons in nine subjects, 412 connected topics in 18 tracks, eight live experiments, a Python workspace and a guided research library. The daydream landscape is the default. Use the moon in the header to switch to the night palette.
 
+## Joey’s portfolio
+
+[Joey · JIL — Joes in Love](https://joeysproblem-ctrl.github.io/axiom/portfolio/) lives at `/portfolio/`. Run the same server as Axiom and visit `http://localhost:3000/portfolio` during development. The portfolio has its own layout and does not read the study profile.
+
+Update the introduction, projects and GitHub profile in `app/portfolio/Portfolio.tsx`. The Three.js scene lives in `app/portfolio/sculpture.ts`. It supports pointer dragging, arrow keys and reduced motion. The three stills in `public/portfolio` are shown while WebGL loads or when it is unavailable. If the public URL changes, update the social image URL in `app/portfolio/page.tsx`.
+
 ## Publish with GitHub Pages
 
 Axiom runs as a static site. No separate web hosting or API credentials are needed.

@@ -1,0 +1,1024 @@
+html:has(.folio) {
+  scroll-behavior: smooth;
+  background: #080912;
+  color: white;
+  color-scheme: dark;
+}
+body:has(.folio) {
+  margin: 0;
+  background: #080912;
+}
+body:has(.folio dialog[open]) {
+  overflow: hidden;
+}
+.folio {
+  --accent: #c1adff;
+  --edge: 5.4vw;
+  --inner: max(8.5vw, calc((100vw - 1440px) / 2));
+  font:
+    16px/1.5 "DM Sans Variable",
+    Arial,
+    sans-serif;
+  color: #fdfbff;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  overflow: clip;
+  padding: 0;
+  letter-spacing: -0.016em;
+}
+.folio * {
+  box-sizing: border-box;
+}
+.folio *::selection {
+  background: #b19bf2;
+  color: #101024;
+}
+.folio :is(h1, h2, p) {
+  margin: 0;
+}
+.folio :is(h1, h2) {
+  font-family: inherit;
+  font-weight: 560;
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+}
+.folio :is(button, a) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.62em;
+  transition:
+    color 0.24s,
+    background-color 0.24s,
+    border-color 0.24s,
+    transform 0.24s;
+}
+.folio button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.folio :is(button, a):focus-visible {
+  outline: 2px solid white;
+  outline-offset: 6px;
+}
+.folio .sr-only,
+.skip-hero:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.folio .skip-hero:focus {
+  position: absolute;
+  top: 10px;
+  left: 8%;
+  z-index: 9;
+  background: #111122;
+  padding: 12px;
+}
+.folio .hero {
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100svh;
+  min-height: 650px;
+  max-height: 1500px;
+  background-color: #0c0c1a;
+  overflow: hidden;
+}
+.folio .vista,
+.folio .haze {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+.folio .haze {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #0303116e, transparent 62%),
+    linear-gradient(
+      0deg,
+      #060610b8 0%,
+      transparent 23%,
+      transparent 75%,
+      #08081b25
+    );
+}
+.folio .mast,
+.folio .hero-foot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  left: var(--edge);
+  right: var(--edge);
+  z-index: 5;
+  color: white;
+}
+.folio .mast {
+  top: clamp(26px, 4.3vh, 62px);
+  height: auto;
+  max-width: none;
+  padding: 0;
+}
+.folio .wordmark img {
+  display: block;
+  width: clamp(63px, 5vw, 90px);
+  height: auto;
+}
+.folio nav {
+  display: flex;
+  gap: clamp(36px, 3.65vw, 70px);
+  align-items: center;
+  font-size: 16px;
+  line-height: 1;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.folio nav a {
+  position: relative;
+  color: #f6f5ffe0;
+  padding: 10px 0;
+  font-weight: 520;
+}
+.folio nav a:hover,
+.folio nav a.active {
+  color: white;
+}
+.folio nav a:after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  bottom: -3px;
+  transform: scale(0);
+  transition: transform 0.24s;
+  box-shadow: 0 0 10px #bb94ff7a;
+}
+.folio nav a:hover:after,
+.folio nav a.active:after {
+  transform: scale(1);
+}
+.folio .menu-icon {
+  display: none;
+}
+.folio .contact-button,
+.folio .pill {
+  border-radius: 100px;
+  gap: 15px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.folio .contact-button {
+  padding: 13px 22px;
+  font-size: 15px;
+  line-height: 1.15;
+  border: 1px solid #ffffff9e;
+  background-color: #ffffff08;
+  backdrop-filter: blur(10px);
+}
+.folio .contact-button:hover,
+.folio .round:hover {
+  background-color: #faf9ff;
+  color: #100e23;
+}
+.folio .intro {
+  position: absolute;
+  left: var(--inner);
+  top: 49%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.folio .intro a {
+  pointer-events: auto;
+}
+.folio .kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font:
+    500 13px/1.4 "DM Sans Variable",
+    Arial,
+    sans-serif;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: #d4c6ff;
+}
+.folio .signal {
+  height: 8px;
+  width: 8px;
+  display: block;
+  background: #cdb5ff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px #b990ff1c,
+    0 0 19px 4px #b48aff6b;
+  margin: 0 3px;
+}
+.folio .intro .kicker {
+  font-size: clamp(13px, 1.02vw, 18px);
+  letter-spacing: 0.21em;
+  font-weight: 650;
+  color: #e3d8ff;
+}
+.folio .intro h1 {
+  display: flex;
+  align-items: flex-start;
+  line-height: 0.99;
+  font-size: clamp(148px, min(15.35vw, 23.2svh), 305px);
+  margin: 0.045em 0 0.195em -0.04em;
+  letter-spacing: -0.071em;
+  color: #fff;
+  font-weight: 600;
+}
+.folio .intro h1 svg {
+  width: 0.26em;
+  height: 0.26em;
+  margin: 0.145em 0 0 0.09em;
+  color: var(--accent);
+}
+.folio .intro p {
+  color: #eeeeffed;
+  max-width: 21.4em;
+  font-size: clamp(18px, 1.48vw, 26px);
+  line-height: 1.52;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.folio .calls {
+  display: flex;
+  align-items: center;
+  gap: clamp(25px, 2.5vw, 50px);
+  margin-top: clamp(28px, 4.4vh, 60px);
+}
+.folio .pill {
+  color: #0b0c18;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.25;
+  padding: 18px 27px;
+  gap: 19px;
+  font-weight: 640;
+}
+.folio .pill:hover {
+  transform: translateY(-3px);
+  background: #e2dbff;
+}
+.folio .git {
+  font-size: 16px;
+  font-weight: 540;
+  gap: 10px;
+}
+.folio .git:hover {
+  color: var(--accent);
+}
+.folio .git svg:last-child:not(:first-child) {
+  margin-left: -5px;
+}
+.folio .hero-foot {
+  bottom: clamp(30px, 5.4vh, 80px);
+  pointer-events: none;
+}
+.folio .hero-foot :is(button, a) {
+  pointer-events: auto;
+}
+.folio .ambience,
+.folio .scroll-cue,
+.folio .counter {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #f8f6ff;
+  letter-spacing: 0.01em;
+}
+.folio .ambience {
+  gap: 14px;
+  padding-block: 12px;
+}
+.ambience span {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.ambience i {
+  width: 2px;
+  background: var(--accent);
+  border-radius: 12px;
+  display: block;
+  transition: transform 0.5s;
+}
+.ambience.playing i {
+  animation: meter 0.84s ease-in-out infinite alternate;
+}
+@keyframes meter {
+  0% {
+    transform: scaleY(0.35);
+  }
+  100% {
+    transform: scaleY(1.45);
+  }
+}
+.folio .scroll-cue {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 11px;
+}
+.scroll-cue span {
+  border: 1.3px solid #fffe;
+  width: 16px;
+  height: 24px;
+  border-radius: 12px;
+  display: grid;
+  justify-items: center;
+}
+.scroll-cue span:before {
+  content: "";
+  margin-top: 5px;
+  width: 2px;
+  height: 5px;
+  border-radius: 4px;
+  background: white;
+  animation: scroll-marker 2.5s ease-out infinite;
+}
+@keyframes scroll-marker {
+  0%,
+  30% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  80%,
+  100% {
+    transform: translateY(7px);
+    opacity: 0;
+  }
+}
+.gallery-controls,
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.folio .counter {
+  gap: 15px;
+  margin-right: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.counter em {
+  font-style: normal;
+  color: #e3def1bc;
+}
+.counter span {
+  height: 1px;
+  background: #ffffff50;
+  width: clamp(46px, 5vw, 102px);
+  display: flex;
+}
+.counter b {
+  display: block;
+  height: 1px;
+  background: #fff;
+  transition: width 0.6s;
+}
+.folio .round {
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff80;
+  background: #ffffff0b;
+  backdrop-filter: blur(12px);
+}
+.folio .round svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.6;
+}
+.exhibit {
+  position: absolute;
+  left: 71.5%;
+  top: 0;
+  transform: translateX(-50%);
+  height: 100%;
+  width: min(57vw, 100svh);
+  pointer-events: none;
+}
+.exhibit canvas,
+.exhibit .poster {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.exhibit canvas {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: opacity 0.55s;
+}
+.exhibit canvas:active {
+  cursor: grabbing;
+}
+.exhibit .poster {
+  top: 44.5%;
+  transform: translateY(-44.5%);
+  height: auto;
+  transition: opacity 0.4s;
+}
+.exhibit.live .poster,
+.exhibit:not(.live) canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+.art-tools {
+  position: absolute;
+  left: 71.5%;
+  transform: translateX(-50%);
+  top: 76.6%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.art-tools .drag-hint {
+  position: absolute;
+  right: calc(100% + 14px);
+  width: max-content;
+  color: white;
+  display: flex;
+  gap: 9px;
+  font-size: 13px;
+  align-items: center;
+  letter-spacing: 0.015em;
+  font-weight: 500;
+  text-shadow:
+    0 1px 7px #0e061b,
+    0 0 15px #070118;
+  opacity: 0;
+  transition: opacity 0.32s;
+}
+.exhibit:hover ~ .art-tools .drag-hint,
+.art-tools:hover .drag-hint,
+.art-tools:focus-within .drag-hint {
+  opacity: 1;
+}
+.folio .art-pause {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #11132c42;
+  border: 1px solid #ffffff73;
+  backdrop-filter: blur(6px);
+  color: #fff;
+}
+.folio .art-pause:hover {
+  background: #11132c99;
+}
+.folio .section {
+  padding: clamp(80px, 9vw, 164px) var(--inner);
+  background-color: #080912;
+  scroll-margin-top: 0;
+}
+.folio h2 {
+  font-size: clamp(54px, 6.2vw, 118px);
+}
+.folio h2 svg {
+  width: 0.39em;
+  height: 0.39em;
+  vertical-align: top;
+  margin: 0.05em 0 0 0.17em;
+  color: var(--accent);
+}
+.section-head,
+.end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3vw;
+  margin-top: 62px;
+}
+.folio .project {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: flex-start;
+  justify-content: start;
+  text-align: left;
+}
+.project .picture {
+  width: 100%;
+  aspect-ratio: 1.56;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #15162a;
+}
+.project img,
+.case img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.6, 0.22, 1);
+}
+.project .axiom-logo {
+  position: absolute;
+  color: white;
+  font:
+    normal clamp(50px, 6vw, 115px)/1 "Times New Roman",
+    serif;
+  text-shadow: 0 2px 20px #20124851;
+  letter-spacing: -0.05em;
+  top: 21%;
+}
+.project:hover img {
+  transform: scale(1.055);
+}
+.project .kicker {
+  margin: 26px 0 11px;
+  font-size: 12px;
+}
+.project .project-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: clamp(29px, 3vw, 53px);
+  letter-spacing: -0.05em;
+  font-weight: 540;
+  line-height: 1.14;
+}
+.project-name svg {
+  height: 0.76em;
+  width: 0.76em;
+  transition: transform 0.25s;
+}
+.project:hover .project-name svg {
+  transform: translate(3px, -3px);
+  color: var(--accent);
+}
+.project .description,
+.folio .case p,
+.folio .about p {
+  color: #bcbecd;
+  line-height: 1.65;
+  font-size: clamp(17px, 1.3vw, 25px);
+  margin-top: 15px;
+  max-width: 45ch;
+}
+.folio .about {
+  display: grid;
+  grid-template-columns: 1fr 2.6fr;
+  border-top: 1px solid #eee2;
+}
+.folio .about .kicker {
+  align-self: start;
+  margin-top: 0.85em;
+}
+.about .kicker svg {
+  width: 21px;
+}
+.folio .about h2 {
+  font-size: clamp(43px, 4.5vw, 100px);
+  max-width: 18ch;
+  margin-bottom: 36px;
+}
+.folio .about h2 span {
+  color: var(--accent);
+}
+.folio .about p {
+  font-size: clamp(18px, 1.51vw, 27px);
+  max-width: 52ch;
+}
+.folio .behind a:hover,
+.end a:hover {
+  color: white;
+}
+.folio .contact {
+  background-size: cover;
+  background-position: center;
+  padding-bottom: 40px;
+}
+.end {
+  margin-top: clamp(120px, 15vw, 280px);
+  border-top: 1px solid #fffa;
+  padding-top: 24px;
+  font-size: 15px;
+  color: #f3eeff;
+}
+.folio dialog {
+  padding: 0;
+  border-radius: 24px;
+  background-color: #11111f;
+  max-width: min(670px, 91vw);
+  width: 100%;
+  border: 1px solid #fff2;
+  max-height: 90svh;
+  color: white;
+  overscroll-behavior: contain;
+}
+.folio dialog::backdrop {
+  background: #040310cd;
+  backdrop-filter: blur(10px);
+}
+.case {
+  position: relative;
+}
+.folio .case img {
+  height: clamp(130px, 29vh, 315px);
+  object-position: 50% 55%;
+}
+.folio .case .close-wrap {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: 1;
+}
+.folio .case .close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: #101220aa;
+  width: 43px;
+  height: 43px;
+}
+.folio .case .close:hover {
+  color: white;
+  background: #181028;
+}
+.casebody {
+  padding: 30px 38px 40px;
+}
+.folio .case h2 {
+  font-size: clamp(38px, 3.5vw, 62px);
+  margin-top: 14px;
+}
+.folio .case p {
+  font-size: 16px;
+  max-width: none;
+}
+.folio .tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.folio .tags span {
+  font-size: 13px;
+  background: #282539;
+  padding: 6px 12px;
+  border-radius: 22px;
+  color: #e5daff;
+}
+.reward-demo {
+  margin-top: 22px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: linear-gradient(140deg, #23213c, #1a1730);
+  font-size: 15px;
+}
+.reward-demo label {
+  display: flex;
+  justify-content: space-between;
+}
+.reward-demo input {
+  width: 100%;
+  height: 25px;
+  margin: 6px 0;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+.reward-demo div {
+  display: grid;
+  grid-template-columns: 51px auto 34px;
+  gap: 10px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  line-height: 2;
+}
+.reward-demo span {
+  height: 7px;
+  border-radius: 20px;
+  background: #ffffff17;
+}
+.reward-demo i {
+  display: block;
+  border-radius: 20px;
+  height: 100%;
+  background: #ffabce;
+}
+.reward-demo div + div i {
+  background: var(--accent);
+}
+.reward-demo output {
+  display: block;
+  margin-top: 15px;
+  font-weight: 550;
+}
+@media (min-width: 1750px) {
+  .folio .pill,
+  .folio .git,
+  .folio nav {
+    font-size: 19px;
+  }
+}
+@media (max-width: 1100px) {
+  .folio {
+    --inner: 6.5vw;
+  }
+  .folio .intro h1 {
+    font-size: 15.6vw;
+  }
+  .folio .intro p {
+    max-width: 39vw;
+  }
+  .folio .vista {
+    object-fit: cover;
+    object-position: 64% center;
+  }
+  .exhibit {
+    left: 72%;
+    width: 58vw;
+  }
+  .folio .pill {
+    font-size: 15px;
+    padding: 16px 23px;
+  }
+}
+@media (max-width: 760px) or (max-aspect-ratio: 4/5) {
+  .folio {
+    --edge: 6vw;
+    --inner: 7vw;
+  }
+  .folio .hero {
+    min-height: 735px;
+  }
+  .folio .mast {
+    top: 24px;
+    justify-content: flex-start;
+    gap: 19px;
+  }
+  .folio .wordmark img {
+    width: 55px;
+  }
+  .folio .contact-button {
+    margin-left: auto;
+    font-size: 14px;
+    padding: 10px 16px;
+    gap: 10px;
+  }
+  .folio .menu-icon {
+    display: inline-flex;
+  }
+  .folio nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 15px);
+    left: auto;
+    right: 0;
+    transform: none;
+    background: #0d0c22f5;
+    width: 180px;
+    border-radius: 17px;
+    box-shadow: 0 15px 42px #0003;
+    flex-direction: column;
+    padding: 13px;
+    gap: 0;
+  }
+  .folio nav.show {
+    display: flex;
+  }
+  .folio nav a {
+    padding: 15px 0;
+    width: 100%;
+  }
+  .folio nav a:after {
+    display: none;
+  }
+  .folio .vista {
+    object-fit: cover;
+    object-position: 79% center;
+  }
+  .folio .haze {
+    background: linear-gradient(
+      180deg,
+      #09071991 0%,
+      #0907194f 47%,
+      transparent 69%,
+      #050416ab
+    );
+  }
+  .folio .intro {
+    top: 13%;
+    transform: none;
+    left: var(--inner);
+  }
+  .folio .intro .kicker {
+    font-size: 11px;
+    gap: 10px;
+  }
+  .folio .intro h1 {
+    font-size: clamp(92px, min(26vw, 13vh), 164px);
+    margin: 0.03em 0 0.12em -0.035em;
+  }
+  .folio .intro p {
+    font-size: clamp(16px, 3.8vw, 21px);
+    line-height: 1.42;
+    max-width: min(21em, 87vw);
+    color: #fff;
+  }
+  .folio .calls {
+    margin-top: 21px;
+    gap: 25px;
+  }
+  .folio .pill {
+    font-size: 14px;
+    padding: 14px 21px;
+    gap: 13px;
+  }
+  .folio .git {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .folio .git svg:last-child:not(:first-child) {
+    margin: 0;
+  }
+  .exhibit {
+    width: min(104vw, 58svh);
+    height: 58%;
+    top: 39.3%;
+    left: 50%;
+  }
+  .art-tools {
+    left: auto;
+    right: 6%;
+    top: auto;
+    bottom: 15%;
+    transform: none;
+  }
+  .exhibit .poster {
+    top: 39.5%;
+  }
+  .art-tools {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 13.5%;
+  }
+  .art-tools .drag-hint {
+    position: static;
+    opacity: 1;
+    width: max-content;
+    font-size: 12px;
+    gap: 7px;
+  }
+  .folio .hero-foot {
+    bottom: 25px;
+  }
+  .folio .scroll-cue {
+    display: none;
+  }
+  .folio .round {
+    width: 40px;
+    height: 40px;
+  }
+  .folio .counter {
+    font-size: 12px;
+    gap: 9px;
+    margin-right: 6px;
+  }
+  .folio .counter span {
+    width: 38px;
+  }
+  .folio .ambience {
+    gap: 9px;
+    font-size: 13px;
+  }
+  .gallery-controls {
+    gap: 7px;
+  }
+  .folio .section {
+    padding-block: 74px;
+  }
+  .folio h2 {
+    font-size: clamp(40px, 10vw, 79px);
+  }
+  .folio .section-head .kicker {
+    display: none;
+  }
+  .projects,
+  .folio .about {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  .projects {
+    margin-top: 34px;
+  }
+  .folio .section.about {
+    gap: 24px;
+  }
+  .folio .about h2 {
+    font-size: 38px;
+    margin-bottom: 23px;
+  }
+  .folio .casebody {
+    padding: 23px;
+  }
+  .folio .casebody .calls,
+  .folio .contact .calls {
+    flex-wrap: wrap;
+    gap: 17px;
+  }
+  .folio .contact {
+    padding-bottom: 28px;
+  }
+  .folio .end {
+    margin-top: 110px;
+  }
+}
+@media (max-width: 760px) and (max-height: 734px) {
+  .folio .hero {
+    min-height: 614px;
+  }
+  .folio .mast {
+    top: 17px;
+  }
+  .folio .intro {
+    top: 12.2%;
+  }
+  .folio .intro h1 {
+    font-size: clamp(73px, 11vh, 88px);
+  }
+  .folio .intro p {
+    font-size: 15px;
+  }
+  .folio .intro .calls {
+    margin-top: 15px;
+    gap: 18px;
+  }
+  .folio .pill {
+    padding: 13px 17px;
+  }
+  .exhibit {
+    top: 41.7%;
+    width: min(92vw, 51svh);
+    height: 53%;
+  }
+  .art-tools {
+    bottom: 13%;
+  }
+  .folio .hero-foot {
+    bottom: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .folio .intro .calls {
+    gap: 18px;
+  }
+  .folio .counter span {
+    width: 24px;
+  }
+  .folio .counter {
+    gap: 7px;
+  }
+  .folio .ambience {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .ambience span {
+    gap: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.folio) {
+    scroll-behavior: auto;
+  }
+  .folio *,
+  .folio *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
