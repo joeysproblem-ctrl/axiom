@@ -1,7 +1,7 @@
 import {
   bounds,
   byId,
-  footprint,
+  footprintOf,
   stops,
   type Place,
   type Vehicle,
@@ -20,9 +20,10 @@ function local(p: Point, s: (typeof blocks)[number]) {
     z = p.z - s.z;
   return { u: x * s.c - z * s.sin, v: z * s.c + x * s.sin };
 }
-const { width: w, depth: h } = footprint;
+
 export function entrance(p: Point): Place | undefined {
   for (const s of blocks) {
+    const { width: w, depth: h } = footprintOf(s.id);
     if (Math.hypot(p.x - s.park[0], p.z - s.park[1]) < 2.35) return s.id;
     const { u, v } = local(p, s);
     if (Math.abs(u) < w + 0.8 && Math.abs(v) < h + 0.8) return s.id;
@@ -36,6 +37,7 @@ function parkingSpot(s: Stop) {
 // if their projections are separate on either box axis or the segment normal.
 function clear(a: Point, b: Point) {
   return blocks.every((s) => {
+    const { width: w, depth: h } = footprintOf(s.id);
     const { u, v } = local(a, s),
       end = local(b, s);
     const dx = end.u - u,
@@ -47,15 +49,18 @@ function clear(a: Point, b: Point) {
     );
   });
 }
-const corners = blocks.flatMap((s) =>
-  [-1, 1].flatMap((i) =>
-    [-1, 1].map((j) => {
-      const u = i * (w + 0.95),
-        v = j * (h + 0.95);
-      return { x: s.x + u * s.c + v * s.sin, z: s.z + v * s.c - u * s.sin };
-    }),
-  ),
-);
+const corners = blocks
+  .flatMap((s) =>
+    [-1, 1].flatMap((i) =>
+      [-1, 1].map((j) => {
+        const { width: w, depth: h } = footprintOf(s.id);
+        const u = i * (w + 0.95),
+          v = j * (h + 0.95);
+        return { x: s.x + u * s.c + v * s.sin, z: s.z + v * s.c - u * s.sin };
+      }),
+    ),
+  )
+  .filter((p) => Math.abs(p.x) <= bounds.x && Math.abs(p.z) <= bounds.z);
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.z - b.z);
 
 // Only plan on a tap. Most taps take the direct path. For a blocked

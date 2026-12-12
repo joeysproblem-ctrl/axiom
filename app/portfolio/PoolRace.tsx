@@ -6,6 +6,8 @@ import {
   type RefObject,
 } from "react";
 import { Map as MapIcon, X, Trophy } from "lucide-react";
+import { Club, Portrait } from "./Club";
+import { matchId, record, cries, swimResult, profiles } from "./rivalry";
 import { advance, readyRace, stroke, countdown } from "./race";
 import type { Drive } from "./drive/engine";
 
@@ -22,22 +24,31 @@ export function PoolRace({
 }) {
   const [race, set] = useState(readyRace);
   const ref = useRef(race);
+  const id = useRef("");
+  const update = useCallback((next: typeof race) => {
+    if (next.phase === "finished" && ref.current.phase !== "finished") {
+      record(swimResult(id.current, next.joey === 1, next.elapsed));
+    }
+    ref.current = next;
+    set(next);
+  }, []);
   const act = useCallback(() => {
     const now = performance.now();
     if (ref.current.phase === "finished" || ref.current.phase === "ready") {
-      ref.current = {
+      id.current = matchId();
+      update({
         ...readyRace(),
         phase: "count",
         elapsed: -countdown,
         start: now,
-      };
-    } else ref.current = stroke(ref.current, now);
-    set(ref.current);
-  }, []);
+      });
+    } else update(stroke(ref.current, now));
+  }, [update]);
   useEffect(() => {
     let frame = 0,
       hidden = 0;
     const key = (e: KeyboardEvent) => {
+      if (document.querySelector(".club-book[open]")) return;
       if (e.code === "Space" || e.code === "KeyW" || e.code === "ArrowUp") {
         e.preventDefault();
         if (!e.repeat) act();
@@ -53,8 +64,7 @@ export function PoolRace({
     const tick = (now: number) => {
       const r = ref.current;
       if (!hidden && (r.phase === "count" || r.phase === "swim")) {
-        ref.current = advance(r, now);
-        set(ref.current);
+        update(advance(r, now));
       }
       drive.current?.race(ref.current.joey, ref.current.alex);
       frame = requestAnimationFrame(tick);
@@ -68,9 +78,11 @@ export function PoolRace({
       window.removeEventListener("keydown", key);
       document.removeEventListener("visibilitychange", visibility);
     };
-  }, [act, drive]);
+  }, [act, drive, update]);
   const { phase, elapsed, combo } = race;
   const done = phase === "finished";
+  const tears =
+    done && cries({ rival: "alex", outcome: race.joey === 1 ? "win" : "loss" });
   return (
     <section
       className={"race" + (live ? "" : " flat-race")}
@@ -96,6 +108,24 @@ export function PoolRace({
           </div>
         ))}
       </div>
+      {(done || phase === "ready") && (
+        <>
+          <div className="rival-says">
+            <Portrait id="alex" cry={tears} />
+            <div>
+              <b>Alex</b>
+              {tears
+                ? "I’m such a loser. Is this pool saltwater now?"
+                : done
+                  ? "You lost to a loser. That makes me… still a loser."
+                  : profiles.alex.intro}
+            </div>
+          </div>
+          <div className="pool-club">
+            <Club />
+          </div>
+        </>
+      )}
       {!live && (
         <div className="lanes">
           {[race.alex, race.joey].map((v, i) => (

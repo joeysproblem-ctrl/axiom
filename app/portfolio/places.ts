@@ -71,6 +71,18 @@ export const stops = [
     ink: "#136884",
     park: [-4, 22],
   },
+  {
+    id: "bowling",
+    name: "JIL Bowling",
+    tag: "Hannah’s Revenge",
+    sign: "JIL BOWLING",
+    x: 15,
+    z: -39,
+    yaw: -Math.PI / 2,
+    color: "#ffa4db",
+    ink: "#653992",
+    park: [4, -38],
+  },
 ] as const;
 export type Place = (typeof stops)[number]["id"];
 export const github = "https://github.com/joeysproblem-ctrl";
@@ -110,6 +122,9 @@ export function near(x: number, z: number) {
 }
 // Keep the open blocks drivable while separating the bumper from solid storefronts.
 export const footprint = { width: 7.95, depth: 6.2 };
+export function footprintOf(id: Place) {
+  return id === "bowling" ? { width: 5.6, depth: 6.2 } : footprint;
+}
 export function move(car: Vehicle, keys: Set<string>, dt: number) {
   const pressed = (name: string) => Number(keys.has(name));
   const steer = pressed("left") - pressed("right"),
@@ -134,8 +149,8 @@ export function move(car: Vehicle, keys: Set<string>, dt: number) {
   car.x = Math.min(bounds.x, Math.max(-bounds.x, x));
   car.z = Math.min(bounds.z, Math.max(-bounds.z, z));
   if (car.x !== x || car.z !== z) car.speed *= 0.62;
-  const { width, depth } = footprint;
   for (const s of stops) {
+    const { width, depth } = footprintOf(s.id);
     const c = Math.cos(s.yaw),
       sn = Math.sin(s.yaw);
     let u = (car.x - s.x) * c - (car.z - s.z) * sn,

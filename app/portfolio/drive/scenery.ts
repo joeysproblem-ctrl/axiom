@@ -18,6 +18,7 @@ import {
   shade,
   batch,
 } from "./art";
+import { marquee } from "./marquee";
 import { poolDeck } from "./pool";
 import { stops, hearts } from "../places";
 const cream = "#ffe5bc",
@@ -156,6 +157,8 @@ function lamp(g: T.Object3D, x: number, z: number, dir: number) {
 }
 function shop(parent: T.Group, s: (typeof stops)[number]) {
   const g = group(parent, s.x, 0.16, s.z, s.yaw);
+  const bowling = s.id === "bowling";
+  if (bowling) g.scale.x = 0.695;
   const gym = s.id === "gym",
     arcade = s.id === "arcade",
     home = s.id === "joey",
@@ -169,13 +172,15 @@ function shop(parent: T.Group, s: (typeof stops)[number]) {
       : arcade
         ? "#fb7fd4"
         : "#b1f1ef";
-  const facade = gym
-    ? "#ffa063"
-    : home
-      ? "#ffd2b5"
-      : arcade
-        ? "#884ca5"
-        : "#88cbe0";
+  const facade = bowling
+    ? "#cf9aff"
+    : gym
+      ? "#ffa063"
+      : home
+        ? "#ffd2b5"
+        : arcade
+          ? "#884ca5"
+          : "#88cbe0";
   box(g, 0, 2.47, 0, 12.5, 4.98, 9, facade, 0.35);
   box(g, 0, 0.46, 0, 12.79, 0.88, 9.24, b, 0.16);
   box(g, 0, 0.87, 0, 12.92, 0.19, 9.37, cream, 0.08);
@@ -296,7 +301,9 @@ function shop(parent: T.Group, s: (typeof stops)[number]) {
     arcade ? "#ffb6ea" : "#fff3c4",
     arcade ? "#c633ac" : b,
   );
-  if (gym) {
+  if (bowling) {
+    box(g, 0, 3.93, 5.73, 13, 0.18, 0.12, ink("#ff98ec"));
+  } else if (gym) {
     const w = group(g, 0, 8.2, 4.517);
     w.rotation.z = 0.16;
     cylinder(w, 0, 0, 0, 0.196, 5.956, cream, 14).rotation.z = pi / 2;
@@ -362,16 +369,16 @@ function shop(parent: T.Group, s: (typeof stops)[number]) {
         k ? mint : "#ff74aa",
       ).rotation.x = pi / 2;
   }
-  if (!arcade && !gym)
+  if (!arcade && !gym && !bowling)
     for (const j of [-1, 1])
       box(g, j * 4.78, 6.625, -2.931, 1.303, 3.411, 2.65, s.color, 0.24);
   const hit = box(
     g,
     0,
-    3.82,
+    bowling ? 5.6 : 3.82,
     0,
     13.28,
-    7.68,
+    bowling ? 11.6 : 7.68,
     10.49,
     new T.MeshBasicMaterial({ visible: false }),
   );
@@ -481,6 +488,7 @@ export function scenery(scene: T.Scene) {
     }
     for (let j = 0; j < 12; j++) {
       const x = (j - 5.5) * 5.62;
+      if (side < 0 && x > 9 && x < 21) continue;
       box(town, x, 0.347, side * 43.28, 5.597, 0.69, 0.36, "#ffbda4");
       box(town, x, 0.77, side * 43.28, 5.62, 0.22, 0.47, cream);
     }
@@ -525,9 +533,18 @@ export function scenery(scene: T.Scene) {
       box(town, j * 1.126, 0.022, z, 0.641, 0.023, 1.812, "#fff3d9");
   }
   const pool = poolDeck(scene);
+  const pin = marquee(scene);
   const hits = stops.map((s) => {
     if (s.id === "pool") return pool.hit;
-    panel(town, s.x, 0.227, s.z, 20, 18.731, ao).rotation.x = -pi / 2;
+    panel(
+      town,
+      s.x,
+      0.227,
+      s.z,
+      s.id === "bowling" ? 15 : 20,
+      s.id === "bowling" ? 11 : 18.731,
+      ao,
+    ).rotation.x = -pi / 2;
     return shop(town, s);
   });
   // A tiny seafront funfair with a turning wheel.
@@ -591,5 +608,5 @@ export function scenery(scene: T.Scene) {
     return o;
   });
   batch(town);
-  return { hits, pickups, wheel, cabins, pool };
+  return { hits, pickups, wheel, cabins, pool, pin };
 }

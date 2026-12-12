@@ -63,6 +63,44 @@ export function soundscape() {
         note(hz, hz, time + 0.05, 0.16);
       }
     },
+    bowl(action: "roll" | "strike" | "hit" | "final" | "win", value = 0) {
+      if (!enabled) return;
+      const now = audio.currentTime;
+      function tone(
+        start: number,
+        end: number,
+        gain: number,
+        offset: number,
+        duration: number,
+        type: OscillatorType = "triangle",
+      ) {
+        const voice = audio.createOscillator(),
+          level = audio.createGain(),
+          at = now + offset;
+        voice.type = type;
+        voice.frequency.setValueAtTime(start, at);
+        voice.frequency.exponentialRampToValueAtTime(end, at + duration);
+        level.gain.setValueAtTime(0.0001, at);
+        level.gain.linearRampToValueAtTime(gain, at + 0.005);
+        level.gain.exponentialRampToValueAtTime(0.0001, at + duration);
+        voice.connect(level).connect(master);
+        voice.start(at);
+        voice.stop(at + duration + 0.01);
+      }
+      if (action === "roll") tone(128, 40, 0.26, 0, 0.7);
+      if (action === "hit" || action === "strike")
+        for (let i = 0; i < Math.min(10, value); i++)
+          tone(660 + Math.random() * 420, 97, 0.16, i * 0.023, 0.118, "sine");
+      if (action === "strike" || action === "win")
+        [392, 494, 587, 784, 988, 1175].forEach((v, i) =>
+          tone(v, v, 0.18, 0.14 + i * 0.063, 0.48),
+        );
+      if (action === "final") {
+        const f = [110, 110, 98, 82.4][Math.floor(value / 8) % 4];
+        tone(f, f * 0.96, 0.2, 0, 0.29);
+        tone(f * [2, 3, 4, 6, 4, 3, 6, 8][value % 8], f * 2, 0.077, 0, 0.23);
+      }
+    },
     dispose() {
       window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", visibility);

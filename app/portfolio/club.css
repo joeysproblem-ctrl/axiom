@@ -1,0 +1,183 @@
+.jil .club-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 18px Lilita;
+  padding: 9px 15px;
+  background: #ffdd7d;
+  color: #49244d;
+  border: 2px solid #49244d;
+  border-radius: 30px;
+  box-shadow: 0 3px #49244d;
+}
+.map-layout + .club-trigger,
+.joey-projects + .club-trigger {
+  margin-top: 16px;
+}
+.jil .club-book {
+  width: min(520px, 95vw);
+  text-align: left;
+  white-space: normal;
+  letter-spacing: normal;
+  font:
+    600 15px/1.4 "DM Sans Variable",
+    sans-serif;
+  color: #49244d;
+  --ink: #49244d;
+  --paper: #fff4db;
+}
+.jil .club-book .sheet {
+  padding: 0 19px 25px;
+}
+.jil .club-book h2 {
+  color: #49244d;
+  text-shadow: none;
+  font: 30px/1.1 Lilita;
+}
+.club-crown,
+.club-head,
+.club-loot,
+.club-goal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.club-crown,
+.club-loot {
+  background: #f5d8ef;
+  padding: 11px 15px;
+  border-radius: 16px;
+  margin-top: 12px;
+}
+.club-crown.unlocked,
+.club-loot:has(svg[aria-label]) {
+  background: #ffe49b;
+}
+.club-member {
+  margin: 16px 0;
+  padding: 14px;
+  border-radius: 21px;
+  border: 2px solid #49244d;
+  background: #fffaf0;
+  box-shadow: 0 4px #49244d;
+}
+.club-head .club-face {
+  width: 70px;
+  flex: none;
+}
+.club-numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 12px 0;
+  gap: 4px;
+}
+.club-numbers div {
+  text-align: center;
+  border-radius: 10px;
+  background: #dbf4ed;
+  padding: 6px 0;
+  font-size: 12px;
+}
+.club-numbers b {
+  display: block;
+  font: 18px Lilita;
+}
+.club-goal {
+  margin: 4px 0;
+}
+.club-loot svg:last-child {
+  margin-left: auto;
+}
+.rival-says {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px auto;
+  width: max-content;
+  max-width: min(95%, 420px);
+  background: #fff2d9;
+  border: 2px solid #49244d;
+  box-shadow: 0 4px #49244d;
+  padding: 5px 13px 5px 6px;
+  color: #49244d;
+  font:
+    750 15px/1.18 "DM Sans Variable",
+    sans-serif;
+  border-radius: 19px;
+  text-align: left;
+}
+.rival-says .club-face {
+  width: 52px;
+  flex: none;
+}
+.rival-says b {
+  display: block;
+  font: 19px Lilita;
+  color: #a02b65;
+}
+.rival-says .sob {
+  width: 75px;
+}
+.rival-says:has(.sob) {
+  background: linear-gradient(140deg, #fff7d7, #92eeff);
+}
+.jil .pool-club {
+  position: absolute;
+  bottom: 24px;
+  right: var(--pad);
+}
+.town-cameo {
+  position: absolute;
+  top: 19%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sob {
+    animation: sobbing 0.47s ease-in-out infinite alternate;
+  }
+  .tears {
+    animation: weep 0.66s ease-in infinite;
+  }
+  @keyframes sobbing {
+    to {
+      transform: translateY(-5px) rotate(5deg);
+    }
+  }
+  @keyframes weep {
+    to {
+      transform: translateY(9px) scaleX(1.04);
+      opacity: 0.55;
+    }
+  }
+}
+@media (max-width: 760px), (max-height: 540px) {
+  .jil .pool-club .club-trigger span {
+    display: none;
+  }
+  .jil .pool-club .club-trigger {
+    padding: 9px;
+  }
+  .jil .pool-club {
+    bottom: 14px;
+    right: 8px;
+  }
+  .race .rival-says {
+    font-size: 13px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .race .rival-says {
+    position: absolute;
+    left: 7px;
+    bottom: 8px;
+    max-width: 28%;
+    padding: 4px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .race .rival-says .club-face {
+    width: 40px;
+  }
+}

@@ -3,6 +3,8 @@ import { makeBedroom } from "./bedroom";
 import { makeRooftop } from "./rooftop";
 import type { RooftopState } from "../hanukkah";
 import { scenery } from "./scenery";
+import { rivals } from "./rivals";
+import type { Rival } from "../rivalry";
 import { entrance, follow, routeTo, type Route } from "./navigation";
 import { sky } from "./sky";
 import { bubbleCar } from "./bubble";
@@ -22,6 +24,7 @@ type Events = {
   status: (p: Dashboard) => void;
   pick: (id: number) => void;
   visit: (id: Place) => void;
+  greet: (id: Rival) => void;
   loss: () => void;
 };
 export function launch(
@@ -59,10 +62,11 @@ export function launch(
   sun.shadow.normalBias = 0.035;
   sun.shadow.bias = -0.00017;
   const clouds = sky(scene);
-  const { hits, pickups, wheel, cabins, pool } = scenery(scene);
+  const { hits, pickups, wheel, cabins, pool, pin } = scenery(scene);
   const model = bubbleCar(scene);
+  const waveToCar = rivals(scene, events.greet);
   // Only bake the town. The wheel shadows on the car travel with it.
-  for (const obj of [model.root, wheel, ...pickups])
+  for (const obj of [model.root, wheel, pin, ...pickups])
     obj.traverse((m) => (m.castShadow = false));
   const car: Vehicle = { ...spawn, speed: 0, steer: 0 };
   const keys = new Set<string>();
@@ -335,6 +339,7 @@ export function launch(
         pose *= Math.exp(-dt * 6);
       }
       angle += (car.angle - angle) * (1 - Math.exp(-dt * 7.5));
+      waveToCar(car, clock);
       model.body.rotation.z = car.steer * car.speed * 0.0032;
       model.wheels.forEach(
         (w, i) => (w.rotation.z += ((i < 2 ? 1 : -1) * distance) / 0.559),
@@ -352,6 +357,7 @@ export function launch(
     }
     model.root.position.set(car.x, 0, car.z);
     model.root.rotation.y = car.angle + pose;
+    pin.rotation.y = clock * 1.1;
     wheel.rotation.z = clock * 0.126;
     cabins.forEach((g) => (g.rotation.z = -wheel.rotation.z));
     pickups.forEach((o, i) => {

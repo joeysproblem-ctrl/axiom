@@ -8,6 +8,7 @@ import {
   AudioLines,
   Camera,
   CircleHelp,
+  Disc3,
   Dumbbell,
   FlaskConical,
   Gamepad2,
@@ -27,6 +28,9 @@ import { asset } from "@/lib/assets";
 import { stops, hearts, byId, spawn, type Place } from "./places";
 import type { Drive, Dashboard } from "./drive/engine";
 import { soundscape } from "./sound";
+import { Club, Portrait } from "./Club";
+import { Bowling } from "./Bowling";
+import { history, standings, type Rival } from "./rivalry";
 import { PoolRace } from "./PoolRace";
 import { Gym, Story } from "./Destinations";
 import Arcade from "./Arcade";
@@ -42,6 +46,7 @@ const icons = {
   arcade: Gamepad2,
   gym: Dumbbell,
   pool: Waves,
+  bowling: Disc3,
 };
 const cameras = ["Boulevard", "Overhead", "Close-up"];
 const driving: Record<string, string> = {
@@ -190,6 +195,27 @@ export default function Town() {
   const music = useRef<ReturnType<typeof soundscape> | null>(null);
   const timer = useRef<number>(0);
   const collected = useRef<number[]>([]);
+  const [cameo, showCameo] = useState<{ id: Rival; line: string } | null>(null);
+  const greet = useCallback((id: Rival) => {
+    const won = standings(history()).stats.find((s) => s.id === id)?.wins;
+    showCameo({
+      id,
+      line:
+        id === "alex"
+          ? won
+            ? "Rematch? My tears filled the pool."
+            : "Last one in is a loser. It’s me."
+          : won
+            ? "I’ve been practicing. Rematch?"
+            : "Meet me at the north pier. Bring that confidence!",
+    });
+  }, []);
+  useEffect(() => {
+    if (!cameo || note) return;
+    const id = setTimeout(() => showCameo(null), 3600);
+    return () => clearTimeout(id);
+  }, [cameo, note]);
+
   const panel = useRef<Sheet>(null);
   const live = state === "live",
     win = found.length === hearts.length;
@@ -200,6 +226,7 @@ export default function Town() {
   }, []);
   const open = useCallback((id: Sheet) => {
     const scene = engine.current;
+    showCameo(null);
     panel.current = id;
     if (id && id !== "map" && id !== "help" && id !== "garage")
       scene?.reset(id);
@@ -238,6 +265,7 @@ export default function Town() {
           canvas.current,
           {
             status: setHud,
+            greet,
             visit: open,
             loss: fallback,
             pick: (i) => {
@@ -280,7 +308,7 @@ export default function Town() {
       music.current = null;
       clearTimeout(timer.current);
     };
-  }, [open, toast]);
+  }, [open, toast, greet]);
   const cycle = useCallback(() => {
     const n = (view + 1) % 3;
     engine.current?.camera(n);
@@ -302,6 +330,7 @@ export default function Town() {
         if (action) engine.current?.keys.delete(action);
         return;
       }
+      if (document.querySelector(".club-book[open]")) return;
       if (panel.current) {
         if (e.key === "Escape" && panel.current === "pool") open(null);
         if (e.code === "KeyM" && panel.current === "map") open(null);
@@ -336,7 +365,7 @@ export default function Town() {
   }, [hud.place, live, cycle, open, reset]);
   useEffect(() => {
     const d = dialog.current;
-    if (sheet && sheet !== "pool" && sheet !== "joey") {
+    if (sheet && sheet !== "bowling" && sheet !== "pool" && sheet !== "joey") {
       if (!d?.open) d?.showModal();
       d?.scrollTo(0, 0);
     } else d?.close();
@@ -385,7 +414,15 @@ export default function Town() {
           className={live ? "running" : ""}
         />
       </div>
-      {sheet === "joey" ? (
+      {sheet === "bowling" ? (
+        <Bowling
+          close={() => open(null)}
+          map={() => open("map")}
+          sound={sound}
+          toggle={audio}
+          music={music}
+        />
+      ) : sheet === "joey" ? (
         <JoeysPlace
           live={live}
           drive={engine}
@@ -553,6 +590,15 @@ export default function Town() {
               </div>
             </div>
           )}
+          {cameo && !note && (
+            <div className="town-cameo rival-says">
+              <Portrait id={cameo.id} />
+              <div>
+                <b>{cameo.id === "alex" ? "Alex" : "Hannah"}</b>
+                {cameo.line}
+              </div>
+            </div>
+          )}
           <div className="jil-toast" role="status">
             {note}
           </div>
@@ -610,6 +656,7 @@ export default function Town() {
                   })}
                 </div>
               </div>
+              <Club />
               {live && (
                 <button className="j-action" onClick={reset}>
                   <RotateCcw size={17} /> Reset car

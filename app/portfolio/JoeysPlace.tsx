@@ -18,6 +18,7 @@ import { github, type Place } from "./places";
 import { notes, solves, type RoomPage } from "./room";
 import type { Drive } from "./drive/engine";
 import { Sticker } from "./Sticker";
+import { Club } from "./Club";
 import { Hanukkah } from "./Festival";
 import "./bedroom.css";
 
@@ -168,29 +169,32 @@ function Computer({
           </a>
         </div>
       ) : (
-        <div className="joey-projects">
-          <button onClick={() => visit("axiom")}>
-            <img alt="" src={asset("/dream.webp")} />
-            <span>
-              <b>Axiom</b>Interactive math and AI labs
-            </span>
-            <ChevronRight />
-          </button>
-          <button onClick={() => visit("battle")}>
-            <img alt="" src={asset("/portfolio/game.webp")} />
-            <span>
-              <b>Battle Lab</b>Reinforcement learning experiments
-            </span>
-            <ChevronRight />
-          </button>
-          <a href={asset("/portfolio/studio/")}>
-            <img alt="" src={asset("/portfolio/joey.jpg")} />
-            <span>
-              <b>3D Studio</b>Three interactive sculptures
-            </span>
-            <ArrowUpRight />
-          </a>
-        </div>
+        <>
+          <div className="joey-projects">
+            <button onClick={() => visit("axiom")}>
+              <img alt="" src={asset("/dream.webp")} />
+              <span>
+                <b>Axiom</b>Interactive math and AI labs
+              </span>
+              <ChevronRight />
+            </button>
+            <button onClick={() => visit("battle")}>
+              <img alt="" src={asset("/portfolio/game.webp")} />
+              <span>
+                <b>Battle Lab</b>Reinforcement learning experiments
+              </span>
+              <ChevronRight />
+            </button>
+            <a href={asset("/portfolio/studio/")}>
+              <img alt="" src={asset("/portfolio/joey.jpg")} />
+              <span>
+                <b>3D Studio</b>Three interactive sculptures
+              </span>
+              <ArrowUpRight />
+            </a>
+          </div>
+          <Club />
+        </>
       )}
     </>
   );
