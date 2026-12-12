@@ -16,7 +16,7 @@ test("JIL gallery responds to motion preferences, dragging, keyboard and sound c
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("./portfolio/");
+  await page.goto("./portfolio/studio/");
   await expect(
     page.getByRole("heading", { name: "Joey", exact: true }),
   ).toBeVisible();
@@ -82,7 +82,7 @@ test("mobile portfolio keeps the artwork and both projects available without Web
       },
     });
   });
-  await page.goto("./portfolio/");
+  await page.goto("./portfolio/studio/");
   const poster = page.locator(".exhibit.static img");
   for (const index of [0, 2, 1]) {
     if (index !== 0) await page.getByLabel("Previous sculpture").click();
@@ -104,7 +104,7 @@ test("mobile portfolio keeps the artwork and both projects available without Web
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText("Launch Axiom")).toHaveAttribute(
     "href",
-    new URL(page.url()).pathname.replace(/portfolio\/?$/, ""),
+    new URL(page.url()).pathname.replace(/portfolio\/studio\/?$/, ""),
   );
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: /Pokémon Battle/ }).click();

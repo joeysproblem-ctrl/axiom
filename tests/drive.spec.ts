@@ -1,0 +1,141 @@
+import { test, expect } from "@playwright/test";
+import { existsSync } from "node:fs";
+test.use({
+  launchOptions: {
+    executablePath: existsSync("/usr/bin/chromium")
+      ? "/usr/bin/chromium"
+      : undefined,
+    args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"],
+  },
+  reducedMotion: "reduce",
+  viewport: { width: 880, height: 605 },
+});
+test("Driving, changing cameras, collecting hearts, entering the 3D pool and racing Alex", async ({
+  page: p,
+}) => {
+  test.setTimeout(110000);
+  const errors: string[] = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  await p.goto("./portfolio/");
+  await expect(p.locator("canvas.running")).toBeVisible({ timeout: 30000 });
+  await p.keyboard.press("c");
+  await expect(
+    p.getByRole("button", { name: "Change camera, Overhead" }),
+  ).toBeVisible({ timeout: 12000 });
+  await p.keyboard.press("r");
+  await p.keyboard.down("w");
+  try {
+    await expect(p.locator(".heart-count")).not.toHaveAccessibleName(
+      "Garage, 0 of 8 hearts",
+      { timeout: 32000 },
+    );
+  } finally {
+    await p.keyboard.up("w");
+  }
+  await p.keyboard.press("r");
+  await p.keyboard.press("m");
+  await p.getByRole("button", { name: /JIL Pool/ }).click();
+  await expect(p.getByRole("heading", { name: /Joey vs. Alex/ })).toBeVisible();
+  await p.getByText("Start race").click();
+  await expect(
+    p.getByRole("button", { name: "Stroke", exact: true }),
+  ).toBeVisible({ timeout: 11000 });
+  await p.evaluate(() => {
+    const t = setInterval(() => {
+      const b = document.querySelector<HTMLButtonElement>(
+        ".race-actions button",
+      );
+      if (!b || b.textContent !== "Stroke") {
+        clearInterval(t);
+        return;
+      }
+      b.click();
+    }, 475);
+  });
+  await expect(p.getByRole("button", { name: "Rematch" })).toBeVisible({
+    timeout: 20500,
+  });
+  await expect(p.getByRole("status").last()).toContainText(
+    /beat the boss|Alex wins/,
+  );
+  await p.getByLabel("Leave pool").click();
+  await expect(p.getByText("Enter JIL Pool")).toBeVisible({ timeout: 12000 });
+  await p.keyboard.press("e");
+  await expect(p.getByText("Start race")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+test("Mobile map, private logs, project demos and three arcade games also work without WebGL", async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+      value: function (kind: string, ...args: unknown[]) {
+        if (kind === "webgl2") return null;
+        return Reflect.apply(original, this, [kind, ...args]);
+      },
+    });
+  });
+  const jump = async (name: RegExp) => {
+    if (await p.locator("dialog[open]").count())
+      await p.getByText("Town map", { exact: true }).click();
+    else await p.getByRole("button", { name: "Town map", exact: true }).click();
+    await p.getByRole("button", { name }).click();
+  };
+  await p.goto("./portfolio/");
+  await expect(p.getByText("Explore by map")).toBeVisible({ timeout: 12000 });
+  await jump(/JIL Gym/);
+  await p.getByRole("button", { name: "Squat 205 lb" }).click();
+  await expect(p.getByText(/Squat up 60/)).toBeVisible();
+  await p.getByText("Device log").click();
+  await p.getByLabel("Exercise").fill("Press test");
+  await p.getByText("Save set").click();
+  await expect(p.getByRole("heading", { name: "Press test" })).toBeVisible();
+  await p.reload();
+  await p.getByText("Explore by map").click();
+  await p.getByRole("button", { name: /JIL Gym/ }).click();
+  await expect(p.getByText("Press test")).toHaveCount(0);
+  await p.getByText("Device log").click();
+  await p.getByLabel("Remove Press test").click();
+  await p.getByText("Delete", { exact: true }).click();
+  await expect(p.getByText("Press test")).toHaveCount(0);
+  await jump(/The Arcade/);
+  for (const name of ["Jawbreaker", "Mog Shot", "Hairline Hotline"]) {
+    await p.getByText(name).click();
+    await p.getByText("Start game").click();
+    if (name === "Jawbreaker") {
+      await p.getByLabel("Bonk candy").click();
+      await expect(p.getByText("Score 1")).toBeVisible();
+    } else if (name === "Mog Shot") {
+      for (let k = 0; k < 7; k++)
+        await p.getByRole("button", { name: "Snap" }).click();
+      await expect(p.getByText(/Final score/)).toBeVisible();
+    } else {
+      await expect(p.getByText("Your turn")).toBeVisible();
+      await p.getByText("Fluff").click();
+      await expect(p.getByText(/Nice!|Final score/)).toBeVisible();
+    }
+    await p.getByText(/Choose another game/).click();
+  }
+  await jump(/Axiom/);
+  await expect(p.getByText("Launch Axiom")).toHaveAttribute(
+    "href",
+    new URL(p.url()).pathname.replace(/portfolio\/?$/, ""),
+  );
+  await jump(/Battle Lab/);
+  await p.getByRole("slider").press("Home");
+  await expect(p.getByText("Attacking has the higher value.")).toBeVisible();
+  await jump(/Joey’s Place/);
+  await expect(p.getByText("Find me on GitHub")).toHaveAttribute(
+    "href",
+    "https://github.com/joeysproblem-ctrl",
+  );
+  await jump(/JIL Pool/);
+  await p.getByRole("button", { name: "Start race" }).click();
+  await expect(
+    p.getByRole("button", { name: "Stroke", exact: true }),
+  ).toBeVisible();
+  await p.keyboard.press("Escape");
+  await expect(p.getByText("Explore by map")).toBeVisible();
+});

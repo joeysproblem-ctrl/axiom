@@ -1,0 +1,649 @@
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  AudioLines,
+  Camera,
+  CircleHelp,
+  Dumbbell,
+  FlaskConical,
+  Gamepad2,
+  Heart,
+  House,
+  Map as MapIcon,
+  Navigation,
+  Palette,
+  RotateCcw,
+  Telescope,
+  VolumeX,
+  Waves,
+  X,
+  ChevronRight,
+} from "lucide-react";
+import { asset } from "@/lib/assets";
+import { stops, hearts, byId, spawn, type Place } from "./places";
+import type { Drive, Dashboard } from "./drive/engine";
+import { soundscape } from "./sound";
+import { PoolRace } from "./PoolRace";
+import { Gym, Story } from "./Destinations";
+import Arcade from "./Arcade";
+
+type Sheet = Place | "map" | "help" | "garage" | null;
+const icons = {
+  joey: House,
+  axiom: Telescope,
+  battle: FlaskConical,
+  arcade: Gamepad2,
+  gym: Dumbbell,
+  pool: Waves,
+};
+const cameras = ["Boulevard", "Overhead", "Close-up"];
+const driving: Record<string, string> = {
+  KeyW: "gas",
+  ArrowUp: "gas",
+  KeyS: "reverse",
+  ArrowDown: "reverse",
+  KeyA: "left",
+  ArrowLeft: "left",
+  KeyD: "right",
+  ArrowRight: "right",
+  Space: "brake",
+};
+const prize = "jil.sunset-hearts.v1";
+function save(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {}
+}
+function Radar({
+  p,
+  found,
+  large = false,
+}: {
+  p: Dashboard;
+  found: number[];
+  large?: boolean;
+}) {
+  return (
+    <svg className="radar" viewBox="-43 -49 86 98" aria-hidden="true">
+      <rect x="-50" y="-65" width="100" height="130" fill="#7bdadb" />
+      <rect
+        x="-36"
+        y="-45"
+        width="72"
+        height="90"
+        rx="8"
+        fill="#fff1c4"
+        stroke="#fffadc"
+        strokeWidth="1.6"
+      />
+      {[-1, 1].map((side) => (
+        <g key={side}>
+          <path
+            d={
+              "M" +
+              side * 28 +
+              " -37v75H0M" +
+              side * 28 +
+              " -37H0M0 -11.5H" +
+              side * 28 +
+              "M0 13H" +
+              side * 28
+            }
+            fill="none"
+            stroke="#b494ad"
+            strokeWidth="7"
+            strokeLinejoin="round"
+          />
+        </g>
+      ))}
+      <path d="M0 -40V41" stroke="#b494ad" strokeWidth="8" />
+      {stops.map((s, i) => (
+        <g key={s.id} transform={"translate(" + s.x + " " + s.z + ")"}>
+          <rect
+            x="-8.5"
+            y="-7.4"
+            width="17"
+            height="14.8"
+            rx="3"
+            fill={s.color}
+            stroke={s.ink}
+            strokeWidth=".8"
+          />
+          {large && (
+            <text
+              y="2.6"
+              fontSize="7.5"
+              fontFamily="Lilita"
+              textAnchor="middle"
+              fill="#492444"
+            >
+              {i + 1}
+            </text>
+          )}
+        </g>
+      ))}
+      {hearts.map(
+        ([x, z], i) =>
+          !found.includes(i) && (
+            <path
+              key={i}
+              d="M0 2.7Q-4.7 -.6 -2 -2 Q-.6 -2.6 0 -1.3Q.7 -2.6 2 -2 Q4.7 -.6 0 2.7"
+              fill="#ff367f"
+              stroke="#fff1df"
+              strokeWidth=".5"
+              transform={"translate(" + x + " " + z + ")"}
+            />
+          ),
+      )}
+      <path
+        d="M0 -5.4L4 4L0 2.7L-4 4Z"
+        fill="#452039"
+        stroke="#fff"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+        transform={
+          "translate(" +
+          p.x +
+          " " +
+          p.z +
+          ") rotate(" +
+          (-p.angle * 180) / Math.PI +
+          ")"
+        }
+      />
+    </svg>
+  );
+}
+export default function Town() {
+  const canvas = useRef<HTMLCanvasElement>(null),
+    engine = useRef<Drive | null>(null),
+    dialog = useRef<HTMLDialogElement>(null);
+  const [sheet, setSheet] = useState<Sheet>(null),
+    [state, ready] = useState<"loading" | "live" | "still">("loading");
+  const [hud, setHud] = useState<Dashboard>({ ...spawn, speed: 0, steer: 0 });
+  const [found, collect] = useState<number[]>([]),
+    [gold, paint] = useState(false),
+    [view, setView] = useState(0);
+  const [sound, mute] = useState(false),
+    [note, announce] = useState("");
+  const music = useRef<ReturnType<typeof soundscape> | null>(null);
+  const timer = useRef<number>(0);
+  const collected = useRef<number[]>([]);
+  const panel = useRef<Sheet>(null);
+  const live = state === "live",
+    win = found.length === hearts.length;
+  const toast = useCallback((label: string) => {
+    announce(label);
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => announce(""), 2250);
+  }, []);
+  const open = useCallback((id: Sheet) => {
+    const scene = engine.current;
+    panel.current = id;
+    if (id && id !== "map" && id !== "help" && id !== "garage")
+      scene?.reset(id);
+    scene?.mode(id === "pool" ? "pool" : id ? "pause" : "drive");
+    setSheet(id);
+    if (!id) canvas.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => {
+    let dead = false;
+    let owned: number[] = [];
+    try {
+      const v = JSON.parse(localStorage.getItem(prize) || "[]");
+      if (Array.isArray(v))
+        owned = hearts.flatMap((_, i) => (v.includes(i) ? [i] : []));
+    } catch {}
+    collected.current = owned;
+    collect(owned);
+    const fallback = () => {
+      if (!dead) ready("still");
+    };
+    Promise.all([import("./drive/engine"), document.fonts.load("24px Lilita")])
+      .then(([mod]) => {
+        if (dead || !canvas.current) return;
+        const drive = mod.launch(
+          canvas.current,
+          {
+            status: setHud,
+            visit: open,
+            loss: fallback,
+            pick: (i) => {
+              const set = [...collected.current, i];
+              collected.current = set;
+              collect(set);
+              save(prize, JSON.stringify(set));
+              if (set.length === hearts.length) {
+                paint(true);
+                engine.current?.paint(true);
+                save("jil.paint", "gold");
+                toast("Sunrise Gold unlocked!");
+              } else toast("+1 heart");
+            },
+          },
+          owned,
+        );
+        engine.current = drive;
+        if (owned.length === hearts.length) {
+          try {
+            if (localStorage.getItem("jil.paint") === "gold") {
+              drive.paint(true);
+              paint(true);
+            }
+          } catch {}
+        }
+        if (panel.current) open(panel.current);
+        ready("live");
+      })
+      .catch((error) => {
+        console.warn("Town unavailable", error);
+        fallback();
+      });
+    return () => {
+      dead = true;
+      engine.current?.dispose();
+      engine.current = null;
+      music.current?.dispose();
+      music.current = null;
+      clearTimeout(timer.current);
+    };
+  }, [open, toast]);
+  const cycle = useCallback(() => {
+    const n = (view + 1) % 3;
+    engine.current?.camera(n);
+    setView(n);
+    toast(cameras[n]);
+  }, [view, toast]);
+  const reset = useCallback(() => {
+    engine.current?.reset();
+    engine.current?.camera(0);
+    setView(0);
+    open(null);
+    toast("Sunset Boulevard");
+  }, [open, toast]);
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const action = driving[e.code];
+      if (e.type === "keyup") {
+        if (action) engine.current?.keys.delete(action);
+        return;
+      }
+      if (panel.current) {
+        if (e.key === "Escape" && panel.current === "pool") open(null);
+        if (e.code === "KeyM" && panel.current === "map") open(null);
+        return;
+      }
+      if (e.code === "Space" && e.target instanceof HTMLButtonElement) return;
+      if (action && live) {
+        e.preventDefault();
+        engine.current?.keys.add(action);
+        return;
+      }
+      if (e.repeat) return;
+      if (e.code === "KeyM") open("map");
+      if (e.code === "KeyH") open("help");
+      if (live) {
+        if (e.code === "KeyC") cycle();
+        if (e.code === "KeyR") reset();
+        if (e.code === "KeyE" && hud.place) open(hud.place);
+      }
+    }
+    function blur() {
+      engine.current?.stop();
+    }
+    window.addEventListener("keydown", key);
+    window.addEventListener("keyup", key);
+    window.addEventListener("blur", blur);
+    return () => {
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("keyup", key);
+      window.removeEventListener("blur", blur);
+    };
+  }, [hud.place, live, cycle, open, reset]);
+  useEffect(() => {
+    const d = dialog.current;
+    if (sheet && sheet !== "pool") {
+      if (!d?.open) d?.showModal();
+      d?.scrollTo(0, 0);
+    } else d?.close();
+  }, [sheet]);
+  function audio() {
+    const a = (music.current ??= soundscape());
+    a.play(!sound);
+    mute(!sound);
+  }
+  function pedal(name: string, label: string, Icon: typeof ArrowLeft) {
+    return (
+      <button
+        aria-label={label}
+        className="pedal"
+        onPointerDown={(e) => {
+          e.preventDefault();
+          e.currentTarget.setPointerCapture(e.pointerId);
+          engine.current?.keys.add(name);
+        }}
+        onLostPointerCapture={() => engine.current?.keys.delete(name)}
+        onContextMenu={(e) => e.preventDefault()}
+      >
+        <Icon />
+      </button>
+    );
+  }
+  const current =
+    sheet && sheet !== "map" && sheet !== "garage" && sheet !== "help"
+      ? byId(sheet)
+      : null;
+  return (
+    <main
+      className="jil"
+      aria-label="Joes in Love, Joey’s interactive portfolio"
+    >
+      <div
+        className="town-view"
+        style={{
+          backgroundImage: 'url("' + asset("/portfolio/boulevard.jpg") + '")',
+        }}
+      >
+        <canvas
+          ref={canvas}
+          tabIndex={0}
+          aria-label="Drive around JIL with arrows or WASD. Press M for the town map."
+          className={live ? "running" : ""}
+        />
+      </div>
+      {sheet === "pool" ? (
+        <PoolRace
+          drive={engine}
+          live={live}
+          close={() => open(null)}
+          map={() => open("map")}
+        />
+      ) : (
+        <>
+          <header className="hud-top">
+            <button
+              className="jil-logo"
+              aria-label="About Joey"
+              onClick={() => open("joey")}
+            >
+              <span>
+                JIL
+                <Heart fill="currentColor" />
+              </span>
+              <strong>JOES IN LOVE</strong>
+            </button>
+            <div className="tools">
+              <button
+                className="candy heart-count"
+                onClick={() => open("garage")}
+                aria-label={"Garage, " + found.length + " of 8 hearts"}
+              >
+                <Heart fill="#fc5186" stroke="#b22b64" />
+                {found.length}
+                <small>/8</small>
+              </button>
+              <button
+                className="candy map-btn"
+                onClick={() => open("map")}
+                aria-label="Town map"
+                title="Town map (M)"
+              >
+                <MapIcon /> <span>Map</span>
+              </button>
+              {live && (
+                <button
+                  className="candy"
+                  title="Change view (C)"
+                  aria-label={"Change camera, " + cameras[view]}
+                  onClick={cycle}
+                >
+                  <Camera />
+                </button>
+              )}
+              <button
+                className="candy"
+                title="Sound"
+                aria-label={sound ? "Mute sound" : "Play sound"}
+                aria-pressed={sound}
+                onClick={audio}
+              >
+                {sound ? <AudioLines /> : <VolumeX />}
+              </button>
+              <button
+                className="candy"
+                aria-label="How to play"
+                title="How to play (H)"
+                onClick={() => open("help")}
+              >
+                <CircleHelp />
+              </button>
+            </div>
+          </header>
+          <footer className="hud-foot">
+            <button
+              className="mini-map"
+              aria-label="Open mini-map"
+              onClick={() => open("map")}
+            >
+              <Radar p={hud} found={found} />
+            </button>
+            <div className="drive-info">
+              {live ? (
+                hud.place ? (
+                  <button
+                    className="candy enter"
+                    onClick={() => open(hud.place!)}
+                  >
+                    <kbd>E</kbd> Enter {byId(hud.place).name}
+                    <ChevronRight />
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      className="key-hints"
+                      onClick={() => open("help")}
+                      aria-label="Driving instructions"
+                    >
+                      <span>
+                        <kbd>W</kbd>
+                        <kbd>A</kbd>
+                        <kbd>S</kbd>
+                        <kbd>D</kbd> Drive
+                      </span>
+                      <span>
+                        <kbd>Space</kbd> Brake
+                      </span>
+                      <span>
+                        <kbd>E</kbd> Enter
+                      </span>
+                    </button>
+                    <button
+                      className="mobile-hint candy"
+                      onClick={() => open("map")}
+                    >
+                      Choose a stop <ChevronRight />
+                    </button>
+                  </>
+                )
+              ) : (
+                <button className="candy enter" onClick={() => open("map")}>
+                  {state === "loading" ? "Loading town…" : "Explore by map"}
+                  <MapIcon />
+                </button>
+              )}
+            </div>
+            {live && (
+              <div className="speed">
+                <strong>
+                  {hud.speed < -0.15 ? "R " : ""}
+                  {Math.round(Math.abs(hud.speed) * 3.6)
+                    .toString()
+                    .padStart(2, "0")}
+                </strong>
+                <b>KM/H</b>
+                <div>
+                  {Array.from({ length: 12 }, (_, i) => (
+                    <i
+                      className={Math.abs(hud.speed) * 0.72 > i ? "hot" : ""}
+                      key={i}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </footer>
+          {live && (
+            <div className="pedals">
+              <div>
+                {pedal("left", "Steer left", ArrowLeft)}
+                {pedal("right", "Steer right", ArrowRight)}
+              </div>
+              <div>
+                {pedal("reverse", "Reverse", ArrowDown)}
+                {pedal("gas", "Accelerate", ArrowUp)}
+              </div>
+            </div>
+          )}
+          <div className="jil-toast" role="status">
+            {note}
+          </div>
+        </>
+      )}
+      <dialog
+        className="town-dialog"
+        ref={dialog}
+        aria-label={current?.name || sheet || "Town"}
+        onCancel={(e) => {
+          e.preventDefault();
+          open(null);
+        }}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) open(null);
+        }}
+      >
+        <div className="sheet" key={sheet}>
+          <div className="sheet-nav">
+            <button onClick={() => open(sheet === "map" ? null : "map")}>
+              <MapIcon size={18} />
+              {sheet === "map" ? "Back to town" : "Town map"}
+            </button>
+            <button aria-label="Close" onClick={() => open(null)}>
+              <X size={22} />
+            </button>
+          </div>
+          {sheet === "map" && (
+            <>
+              <h1>Town map</h1>
+              <p>
+                {state === "still"
+                  ? "3D is unavailable here. Choose any stop to explore it."
+                  : "Choose a stop to park there, or drive to it yourself."}
+              </p>
+              <div className="map-layout">
+                <Radar large p={hud} found={found} />
+                <div className="route-list">
+                  {stops.map((s, i) => {
+                    const Icon = icons[s.id];
+                    return (
+                      <button key={s.id} onClick={() => open(s.id)}>
+                        <span style={{ background: s.color }}>
+                          <Icon />
+                        </span>
+                        <div>
+                          <b>
+                            {i + 1}. {s.name}
+                          </b>
+                          <small>{s.tag}</small>
+                        </div>
+                        <ChevronRight size={18} />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              {live && (
+                <button className="j-action" onClick={reset}>
+                  <RotateCcw size={17} /> Reset car
+                </button>
+              )}
+            </>
+          )}
+          {sheet === "help" && (
+            <>
+              <h1>How to play</h1>
+              <p>
+                Drive up to a building and press E to enter. You can also tap
+                the building or pick any stop on the map.
+              </p>
+              <div className="controls-list">
+                {[
+                  ["WASD / arrows", "Drive, steer and reverse"],
+                  ["Space", "Brake"],
+                  ["Drag", "Look around the car"],
+                  ["M", "Open the town map"],
+                  ["C", "Change the camera"],
+                  ["R", "Return to the boulevard"],
+                  ["Esc", "Leave a stop"],
+                ].map(([key, desc]) => (
+                  <div key={key}>
+                    <kbd>{key}</kbd>
+                    {desc}
+                  </div>
+                ))}
+              </div>
+              <p>
+                On touchscreens, hold the arrows to drive. Hold the opposite
+                pedal to slow down. Collect eight hearts for a new paint color.
+              </p>
+              <button className="j-action" onClick={reset}>
+                <Navigation size={17} /> Return to start
+              </button>
+            </>
+          )}
+          {sheet === "garage" && (
+            <>
+              <h1>Heart garage</h1>
+              <p>
+                Collect all eight hearts marked on the map to unlock Sunrise
+                Gold.
+              </p>
+              <div className="prize">
+                {hearts.map((_, i) => (
+                  <Heart key={i} fill={i < found.length ? "#fc5186" : "none"} />
+                ))}
+              </div>
+              <p>{found.length} of 8 collected on this device</p>
+              <button
+                className="j-action"
+                disabled={!win}
+                onClick={() => {
+                  save("jil.paint", gold ? "pink" : "gold");
+                  engine.current?.paint(!gold);
+                  paint(!gold);
+                  open(null);
+                }}
+              >
+                <Palette size={20} />
+                {!win
+                  ? "Sunrise Gold locked"
+                  : gold
+                    ? "Paint it pink"
+                    : "Use Sunrise Gold"}
+              </button>
+            </>
+          )}
+          {sheet === "gym" && <Gym />}
+          {sheet === "arcade" && <Arcade />}
+          {(sheet === "battle" || sheet === "joey" || sheet === "axiom") && (
+            <Story id={sheet} visit={open} />
+          )}
+        </div>
+      </dialog>
+    </main>
+  );
+}

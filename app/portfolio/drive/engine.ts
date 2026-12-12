@@ -1,0 +1,350 @@
+import { T, pi } from "./art";
+import { scenery } from "./scenery";
+import { sky } from "./sky";
+import { bubbleCar } from "./bubble";
+import {
+  byId,
+  spawn,
+  move,
+  near,
+  stops,
+  type Place,
+  type Vehicle,
+} from "../places";
+
+export type Drive = ReturnType<typeof launch>;
+export type Dashboard = Vehicle & { place?: Place };
+type Events = {
+  status: (p: Dashboard) => void;
+  pick: (id: number) => void;
+  visit: (id: Place) => void;
+  loss: () => void;
+};
+export function launch(
+  canvas: HTMLCanvasElement,
+  events: Events,
+  owned: number[],
+) {
+  const context = canvas.getContext("webgl2", {
+    antialias: true,
+    alpha: false,
+  });
+  if (!context) throw Error("WebGL unavailable");
+  const renderer = new T.WebGLRenderer({ canvas, context, antialias: true });
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
+  const scene = new T.Scene();
+  scene.fog = new T.FogExp2("#ffc1b4", 0.0135);
+  const camera = new T.PerspectiveCamera(57, 1, 0.12, 550);
+  scene.add(new T.HemisphereLight("#ffeaff", "#ffb6ed", 2.12));
+  const sun = new T.DirectionalLight("#ffdaa2", 2.13);
+  sun.position.set(-33, 50, -47);
+  sun.castShadow = true;
+  scene.add(sun);
+  Object.assign(sun.shadow.camera, {
+    left: -59,
+    right: 59,
+    top: 59,
+    bottom: -59,
+    near: 0.1,
+    far: 190,
+  });
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.normalBias = 0.035;
+  sun.shadow.bias = -0.00017;
+  const clouds = sky(scene);
+  const { hits, pickups, wheel, cabins, pool } = scenery(scene);
+  const model = bubbleCar(scene);
+  // Only bake the town. The wheel shadows on the car travel with it.
+  for (const obj of [model.root, wheel, ...pickups])
+    obj.traverse((m) => (m.castShadow = false));
+  const car: Vehicle = { ...spawn, speed: 0, steer: 0 };
+  const keys = new Set<string>();
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let angle = 0,
+    pose = -0.43,
+    look = 0,
+    view = 0,
+    clock = 0,
+    frame = 0,
+    last = 0,
+    lastHud = 0;
+  let active = true,
+    mode: "drive" | "pool" | "pause" = "drive",
+    dirty = true;
+  let racers = [0, 0],
+    progress = [0, 0],
+    resolution = 1,
+    slow = 0;
+  const saved = new Set(owned);
+  const ray = new T.Raycaster();
+  const onLoss = () => {
+    active = false;
+    events.loss();
+  };
+  canvas.addEventListener("webglcontextlost", onLoss);
+  function resize() {
+    const w = canvas.clientWidth || 1,
+      h = canvas.clientHeight || 1;
+    const ratio =
+      Math.min(devicePixelRatio, 1.65, Math.sqrt(1620000 / (w * h))) *
+      resolution;
+    renderer.setSize(Math.round(w * ratio), Math.round(h * ratio), false);
+    camera.aspect = w / h;
+    dirty = true;
+  }
+  function HUD() {
+    events.status({ ...car, place: near(car.x, car.z) });
+  }
+  function stop() {
+    keys.clear();
+    car.speed = 0;
+    car.steer = 0;
+    dirty = true;
+  }
+  function reset(id?: Place) {
+    stop();
+    if (id) {
+      const s = byId(id);
+      car.x = s.park[0];
+      car.z = s.park[1];
+      car.angle = Math.atan2(car.x - s.x, car.z - s.z);
+    } else Object.assign(car, spawn);
+    look = 0;
+    angle = car.angle;
+    pose = id ? 0 : -0.43;
+    HUD();
+  }
+  function paint(gold: boolean) {
+    model.pink.color.set(gold ? "#ffad23" : "#ff62ad");
+    model.blush.color.set(gold ? "#ffdf63" : "#ff9bbd");
+    dirty = true;
+  }
+  function placeCamera() {
+    const aspect = camera.aspect;
+    if (mode === "pool") {
+      const center = byId("pool");
+      camera.position.set(center.x, 11.51, center.z + 10.6);
+      camera.lookAt(center.x, 0.21, center.z - 0.75);
+      camera.fov = Math.max(54, (2 * Math.atan(0.563 / aspect) * 180) / pi);
+    } else {
+      const high = view === 1,
+        close = view === 2;
+      const narrow = Math.min(1, Math.max(0, (1.3 - aspect) / 0.84));
+      const yaw = angle + look;
+      let behind = high ? 18.41 : close ? 6.51 : 8.49;
+      let elevation = high ? 21.09 : close ? 3.59 : 4.44;
+      let pitch = high ? 0.686 : close ? 0.178 : 0.215;
+      behind += narrow * (high ? 3 : 3.4);
+      elevation += narrow * (high ? 3 : 1.98);
+      pitch += narrow * 0.049;
+      const offsetX = Math.sin(yaw),
+        offsetZ = Math.cos(yaw);
+      // Lift the camera above the car if the regular chase view intersects a shop.
+      let wall = 0;
+      for (const stop of stops) {
+        if (stop.id === "pool") continue;
+        const c = Math.cos(stop.yaw),
+          s = Math.sin(stop.yaw);
+        for (let i = 1; i <= Math.min(behind, 12); i += 1) {
+          const x = car.x + i * offsetX - stop.x,
+            z = car.z + i * offsetZ - stop.z;
+          if (Math.abs(x * c - z * s) < 6.67 && Math.abs(x * s + z * c) < 5.3) {
+            wall = Math.max(
+              wall,
+              Math.min(1, ((behind - i + 1.1) / behind) * 1.32),
+            );
+            break;
+          }
+        }
+      }
+      if (wall > 0) {
+        elevation += 9 * wall;
+        behind *= 1 - wall * 0.88;
+        pitch = Math.atan2(elevation - 1.28, behind) - 0.105;
+      }
+      camera.position.set(
+        car.x + behind * offsetX,
+        elevation,
+        car.z + behind * offsetZ,
+      );
+      camera.rotation.set(-pitch, yaw, 0, "YXZ");
+      camera.fov = (high ? 46 : close ? 59 : 57) + narrow * (high ? 22 : 19);
+    }
+    camera.updateProjectionMatrix();
+    clouds.position.copy(camera.position);
+  }
+  function render(now: number) {
+    if (!active) return;
+    frame = requestAnimationFrame(render);
+    if (document.hidden || (!dirty && mode === "pause")) {
+      last = now;
+      return;
+    }
+    const moving =
+      keys.size ||
+      Math.abs(car.speed) > 0.01 ||
+      Math.abs(angle - car.angle) > 0.001 ||
+      mode === "pool";
+    const delta = last ? now - last : 16;
+    if (!dirty && !moving && (reduced.matches || delta < 65)) return;
+    if (!dirty && moving && delta < 14) return;
+    if (moving && delta > 60 && delta < 700 && resolution > 0.61) {
+      if (++slow > 9) {
+        resolution *= 0.77;
+        slow = 0;
+        resize();
+      }
+    }
+    last = now;
+    dirty = false;
+    const dt = Math.min(0.15, delta * 0.001);
+    if (!reduced.matches) clock += dt;
+    if (mode === "drive") {
+      let distance = 0;
+      for (let left = dt; left > 0; left -= 1 / 90)
+        distance += move(car, keys, Math.min(left, 1 / 90));
+      if (moving) {
+        look *= Math.exp(-dt * 6);
+        pose *= Math.exp(-dt * 6);
+      }
+      angle += (car.angle - angle) * (1 - Math.exp(-dt * 7.5));
+      model.body.rotation.z = car.steer * car.speed * 0.0032;
+      model.wheels.forEach(
+        (w, i) => (w.rotation.z += ((i < 2 ? 1 : -1) * distance) / 0.559),
+      );
+      model.pivots.forEach(
+        (w, i) => (w.rotation.y = ((i ? 1 : -1) * pi) / 2 + car.steer * 0.46),
+      );
+      model.aerial.rotation.z =
+        0.115 * Math.sin(clock * 4.2) + car.steer * 0.17;
+      model.lamps.color.set(keys.has("brake") ? "#fff392" : "#ff245e");
+      if (now - lastHud > 50 || !moving) {
+        HUD();
+        lastHud = now;
+      }
+    }
+    model.root.position.set(car.x, 0, car.z);
+    model.root.rotation.y = car.angle + pose;
+    wheel.rotation.z = clock * 0.126;
+    cabins.forEach((g) => (g.rotation.z = -wheel.rotation.z));
+    pickups.forEach((o, i) => {
+      if (
+        mode === "drive" &&
+        !saved.has(i) &&
+        Math.hypot(o.position.x - car.x, o.position.z - car.z) < 2.15
+      ) {
+        saved.add(i);
+        events.pick(i);
+      }
+      o.visible = !saved.has(i);
+      o.children
+        .slice(0, 4)
+        .forEach(
+          (m) =>
+            (m.position.y =
+              (m.userData.base ??= m.position.y) +
+              0.136 * Math.sin(clock * 2 + i)),
+        );
+      o.rotation.y = 0.51 * Math.sin(clock + i);
+    });
+    for (let i = 0; i < 2; i++)
+      racers[i] +=
+        (progress[i] - racers[i]) *
+        (reduced.matches || progress[i] === 0 ? 1 : 1 - Math.exp(-dt * 16));
+    pool.update(clock, racers);
+    placeCamera();
+    renderer.render(scene, camera);
+  }
+  let drag: { x: number; y: number; start: number } | undefined;
+  function down(e: PointerEvent) {
+    if (mode !== "drive") return;
+    drag = { x: e.clientX, y: e.clientY, start: look };
+    canvas.setPointerCapture(e.pointerId);
+  }
+  function rayHit(e: PointerEvent) {
+    const b = canvas.getBoundingClientRect();
+    ray.setFromCamera(
+      new T.Vector2(
+        ((e.clientX - b.left) / b.width) * 2 - 1,
+        1 - ((e.clientY - b.top) / b.height) * 2,
+      ),
+      camera,
+    );
+    return ray.intersectObjects(hits, false)[0]?.object.userData.stop as
+      Place | undefined;
+  }
+  function pointer(e: PointerEvent) {
+    if (drag) {
+      look = drag.start - (e.clientX - drag.x) * 0.008;
+      dirty = true;
+    }
+    canvas.style.cursor = drag ? "grabbing" : rayHit(e) ? "pointer" : "grab";
+  }
+  function up(e: PointerEvent) {
+    if (!drag) return;
+    const click = Math.hypot(drag.x - e.clientX, drag.y - e.clientY) < 8;
+    drag = undefined;
+    if (click && mode === "drive") {
+      const id = rayHit(e);
+      if (id) events.visit(id);
+    }
+  }
+  const cancel = () => {
+    drag = undefined;
+  };
+  canvas.addEventListener("pointerdown", down);
+  canvas.addEventListener("pointermove", pointer);
+  canvas.addEventListener("pointerup", up);
+  canvas.addEventListener("lostpointercapture", cancel);
+  const observer = new ResizeObserver(resize);
+  observer.observe(canvas);
+  resize();
+  HUD();
+  render(performance.now());
+  return {
+    keys,
+    reset,
+    stop,
+    paint,
+    camera(n: number) {
+      view = n;
+      look = 0;
+      dirty = true;
+    },
+    race(a: number, b: number) {
+      progress = [a, b];
+      dirty = true;
+    },
+    mode(next: typeof mode) {
+      mode = next;
+      stop();
+      last = 0;
+      drag = undefined;
+    },
+    dispose() {
+      active = false;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      canvas.removeEventListener("webglcontextlost", onLoss);
+      canvas.removeEventListener("pointerdown", down);
+      canvas.removeEventListener("pointermove", pointer);
+      canvas.removeEventListener("pointerup", up);
+      canvas.removeEventListener("lostpointercapture", cancel);
+      const disposed = new Set<T.Material>();
+      scene.traverse((m) => {
+        if (!(m instanceof T.Mesh)) return;
+        m.geometry.dispose();
+        if (disposed.has(m.material)) return;
+        disposed.add(m.material);
+        m.material.map?.dispose();
+        m.material.uniforms?.sky?.value?.dispose();
+        m.material.dispose();
+      });
+      sun.shadow.dispose();
+      renderer.dispose();
+    },
+  };
+}
