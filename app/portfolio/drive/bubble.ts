@@ -12,6 +12,7 @@ import {
   ink,
   panel,
   shade,
+  texture,
   sign,
   tube,
 } from "./art";
@@ -266,5 +267,55 @@ export function bubbleCar(scene: T.Scene) {
       plum,
       0.006,
     );
-  return { root, body, wheels, pivots, aerial, lamps, pink, blush };
+  const wings = group(body, 0, 2.54, -0.39);
+  wings.visible = false;
+  cylinder(wings, 0, 0, 0, 0.206, 0.146, glaze, 22);
+  cylinder(wings, 0, 0.14, 0, 0.071, 0.22, glaze, 18);
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 3; i++) {
+      const feather = ball(
+        wings,
+        side * (0.56 - 0.066 * i),
+        0.61 - 0.134 * i,
+        0,
+        0.43 - 0.059 * i,
+        0.113,
+        0.087,
+        glossy(white, 78),
+        18,
+      );
+      feather.rotation.z = side * (0.57 - 0.218 * i);
+    }
+  }
+  heart(wings, 0, 0.469, 0, 0.863, glossy("#ffd06e", 72));
+  const aura = new T.MeshBasicMaterial({
+    map: texture(128, 128, (c) => {
+      const light = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+      light.addColorStop(0, "#ffaeba96");
+      light.addColorStop(0.44, "#ff589c69");
+      light.addColorStop(1, "#f8818c00");
+      c.fillStyle = light;
+      c.fillRect(0, 0, 128, 128);
+    }),
+    transparent: true,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+  });
+  for (const dir of [-1, 1]) {
+    const face = group(wings, 0, 0.469, dir * 0.127, dir > 0 ? 0 : pi);
+    panel(face, 0, 0, 0.199, 1.48, 1.46, aura);
+    heart(face, 0, 0, 0, 0.717, ink("#ff297a"));
+    heart(face, 0, 0, 0.103, 0.464, ink("#ffbbce"));
+    ball(
+      face,
+      -0.131,
+      0.133,
+      0.164,
+      0.069,
+      0.035,
+      0.024,
+      ink("#fff8d6"),
+    ).rotation.z = 0.54;
+  }
+  return { root, body, wheels, pivots, aerial, lamps, pink, blush, wings };
 }

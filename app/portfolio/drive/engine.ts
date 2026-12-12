@@ -1,4 +1,5 @@
 import { T, pi } from "./art";
+import { makeBedroom } from "./bedroom";
 import { scenery } from "./scenery";
 import { entrance, follow, routeTo, type Route } from "./navigation";
 import { sky } from "./sky";
@@ -73,12 +74,16 @@ export function launch(
     last = 0,
     lastHud = 0;
   let active = true,
-    mode: "drive" | "pool" | "pause" = "drive",
+    mode: "drive" | "pool" | "room" | "pause" = "drive",
     dirty = true;
   let racers = [0, 0],
     progress = [0, 0],
     resolution = 1,
     slow = 0;
+  let room: ReturnType<typeof makeBedroom> | undefined;
+  let arrived = 0,
+    roomShadow = false,
+    settled = false;
   const saved = new Set(owned);
   const ray = new T.Raycaster();
   let route: Route | undefined;
@@ -200,6 +205,47 @@ export function launch(
     camera.updateProjectionMatrix();
     clouds.position.copy(camera.position);
   }
+  // Follow the car into Joey’s storefront, then continue forward inside.
+  function inside(now: number, dt: number) {
+    if (!room) return;
+    const elapsed = (now - arrived) / 1000;
+    const ease = (p: number) => T.MathUtils.smoothstep(p, 0, 1);
+    if (!reduced.matches && elapsed < 0.64) {
+      const house = byId("joey");
+      const eye = new T.Vector3(Math.sin(house.yaw), 0, Math.cos(house.yaw));
+      const end = eye
+        .clone()
+        .multiplyScalar(5.74)
+        .add(new T.Vector3(house.x, 1.95, house.z));
+      model.root.position.set(car.x, 0, car.z);
+      model.root.rotation.y = car.angle;
+      const start = new T.Vector3(
+        car.x + Math.sin(car.angle) * 8.5,
+        5.29,
+        car.z + Math.cos(car.angle) * 8.5,
+      );
+      camera.position.lerpVectors(start, end, ease(elapsed / 0.74));
+      camera.lookAt(house.x + eye.x * 4.88, 1.86, house.z + eye.z * 4.88);
+      camera.fov = 58;
+      camera.updateProjectionMatrix();
+      clouds.position.copy(camera.position);
+      renderer.render(scene, camera);
+      return;
+    }
+    // Freeze just this light's map after the first pass. The town keeps its own.
+    if (!roomShadow) {
+      renderer.shadowMap.needsUpdate = true;
+      roomShadow = true;
+    }
+    settled = reduced.matches || elapsed >= 1.4;
+    room.render(
+      renderer,
+      camera.aspect,
+      dt,
+      reduced.matches,
+      reduced.matches ? 1 : ease((elapsed - 0.64) / 0.75),
+    );
+  }
   function render(now: number) {
     if (!active) return;
     frame = requestAnimationFrame(render);
@@ -207,7 +253,11 @@ export function launch(
       last = now;
       return;
     }
+    if (mode === "room" && !dirty && !room?.moving && settled) {
+      if (!room?.night || reduced.matches || now - last < 65) return;
+    }
     const moving =
+      mode === "room" ||
       !!route ||
       keys.size ||
       Math.abs(car.speed) > 0.01 ||
@@ -216,7 +266,13 @@ export function launch(
     const delta = last ? now - last : 16;
     if (!dirty && !moving && (reduced.matches || delta < 65)) return;
     if (!dirty && moving && delta < 14) return;
-    if (moving && delta > 60 && delta < 700 && resolution > 0.61) {
+    if (
+      mode !== "room" &&
+      moving &&
+      delta > 60 &&
+      delta < 700 &&
+      resolution > 0.61
+    ) {
       if (++slow > 9) {
         resolution *= 0.77;
         slow = 0;
@@ -226,6 +282,10 @@ export function launch(
     last = now;
     dirty = false;
     const dt = Math.min(0.15, delta * 0.001);
+    if (mode === "room") {
+      inside(now, dt);
+      return;
+    }
     if (!reduced.matches) clock += dt;
     if (mode === "drive") {
       let distance = 0;
@@ -383,6 +443,29 @@ export function launch(
     reset,
     stop,
     paint,
+    wings(equipped: boolean) {
+      model.wings.visible = equipped;
+      dirty = true;
+    },
+    lights(night: boolean) {
+      room?.setNight(night);
+      dirty = true;
+    },
+    wave() {
+      room?.wave();
+      dirty = true;
+    },
+    roomMarkers(els: HTMLButtonElement[]) {
+      room?.markers(els);
+      dirty = true;
+    },
+    panRoom(side: number) {
+      room?.turn(side);
+      dirty = true;
+    },
+    roomTarget(x: number, y: number) {
+      return room?.pick(x, y);
+    },
     camera(n: number) {
       view = n;
       look = 0;
@@ -393,6 +476,12 @@ export function launch(
       dirty = true;
     },
     mode(next: typeof mode) {
+      if (next === "room") {
+        room ??= makeBedroom();
+        room.reset();
+        settled = false;
+        arrived = performance.now();
+      }
       mode = next;
       stop();
       last = 0;
@@ -409,15 +498,17 @@ export function launch(
       canvas.removeEventListener("pointerup", up);
       canvas.removeEventListener("lostpointercapture", cancel);
       const disposed = new Set<T.Material>();
-      scene.traverse((m) => {
-        if (!(m instanceof T.Mesh)) return;
-        m.geometry.dispose();
-        if (disposed.has(m.material)) return;
-        disposed.add(m.material);
-        m.material.map?.dispose();
-        m.material.uniforms?.sky?.value?.dispose();
-        m.material.dispose();
-      });
+      for (const environment of [scene, room?.scene])
+        environment?.traverse((m) => {
+          if (!(m instanceof T.Mesh)) return;
+          m.geometry.dispose();
+          if (disposed.has(m.material)) return;
+          disposed.add(m.material);
+          m.material.map?.dispose();
+          m.material.uniforms?.sky?.value?.dispose();
+          m.material.dispose();
+        });
+      room?.light.shadow.dispose();
       sun.shadow.dispose();
       renderer.dispose();
     },

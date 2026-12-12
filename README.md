@@ -10,8 +10,11 @@ Tap or click a road, heart or building to drive there. Drive into a stop to open
 
 At JIL Pool, choose Start race. After the countdown, tap Stroke or press Space roughly twice per second. Alex is a computer opponent. The gym, arcade, Axiom, Battle Lab and Joey’s Place occupy the other five blocks.
 
+Tap the JIL logo or drive to Joey’s Place. Swipe or use the arrows to look around the bedroom. Tap the lamp to switch between sunset and a starry night. Open My PC → Inbox and type the secret word for each of three riddles. Reading all three letters unlocks a winged heart for the car. Use the heart counter in town to equip or remove it. Your letters and reward stay in this browser.
+
 - Edit the public training highlights in `app/portfolio/journal.ts`. Set `sample` to false once the example numbers have been replaced. The private log is stored on the current browser profile and origin only. Save a copy in Device log before clearing browser data or switching origins. The app never publishes log entries.
-- The profile and project descriptions live in `app/portfolio/Destinations.tsx`. Change the GitHub handle, stop coordinates or heart locations in `app/portfolio/places.ts`.
+- Edit Joey’s story, résumé, stereo and scrapbook in `app/portfolio/JoeysPlace.tsx`. The riddles and letters live in `app/portfolio/room.ts`.
+- The project descriptions live in `app/portfolio/Destinations.tsx`. Change the GitHub handle, stop coordinates or heart locations in `app/portfolio/places.ts`.
 - The Three.js scene lives in `app/portfolio/drive/`. The pool race rules live in `race.ts` and the two arcade games in `Arcade.tsx`. In Jawbreaker, chain gold stars to earn bonus aura as Mogbert transforms. In Mog Shot, time seven selfies to hit the pink zone. Hearts, paint and high scores are stored locally.
 - Update the social image URLs in both portfolio page files when changing the public URL. The typeface licenses are in `app/portfolio/fonts/`.
 

@@ -30,6 +30,9 @@ import { soundscape } from "./sound";
 import { PoolRace } from "./PoolRace";
 import { Gym, Story } from "./Destinations";
 import Arcade from "./Arcade";
+import { JoeysPlace } from "./JoeysPlace";
+import { notes, letterKey, readLetters, wingKey } from "./room";
+import { Sticker } from "./Sticker";
 
 type Sheet = Place | "map" | "help" | "garage" | null;
 const icons = {
@@ -168,6 +171,20 @@ export default function Town() {
   const [found, collect] = useState<number[]>([]),
     [gold, paint] = useState(false),
     [view, setView] = useState(0);
+  const [letters, setLetters] = useState<number[]>([]),
+    [wings, setWings] = useState(false);
+  function equip(value: boolean) {
+    setWings(value);
+    engine.current?.wings(value);
+    save(wingKey, value ? "on" : "off");
+  }
+  function readNote(index: number) {
+    if (letters.includes(index)) return;
+    const next = [...letters, index];
+    setLetters(next);
+    save(letterKey, JSON.stringify(next.map((i) => notes[i].id)));
+    if (next.length === notes.length) equip(true);
+  }
   const [sound, mute] = useState(false),
     [note, announce] = useState("");
   const music = useRef<ReturnType<typeof soundscape> | null>(null);
@@ -186,13 +203,24 @@ export default function Town() {
     panel.current = id;
     if (id && id !== "map" && id !== "help" && id !== "garage")
       scene?.reset(id);
-    scene?.mode(id === "pool" ? "pool" : id ? "pause" : "drive");
+    scene?.mode(
+      id === "pool" ? "pool" : id === "joey" ? "room" : id ? "pause" : "drive",
+    );
     setSheet(id);
     if (!id) canvas.current?.focus({ preventScroll: true });
   }, []);
   useEffect(() => {
     let dead = false;
     let owned: number[] = [];
+    let equipped = false;
+    try {
+      const saved = readLetters(localStorage.getItem(letterKey));
+      setLetters(saved);
+      equipped =
+        saved.length === notes.length &&
+        localStorage.getItem(wingKey) !== "off";
+      setWings(equipped);
+    } catch {}
     try {
       const v = JSON.parse(localStorage.getItem(prize) || "[]");
       if (Array.isArray(v))
@@ -228,6 +256,7 @@ export default function Town() {
           owned,
         );
         engine.current = drive;
+        drive.wings(equipped);
         if (owned.length === hearts.length) {
           try {
             if (localStorage.getItem("jil.paint") === "gold") {
@@ -307,7 +336,7 @@ export default function Town() {
   }, [hud.place, live, cycle, open, reset]);
   useEffect(() => {
     const d = dialog.current;
-    if (sheet && sheet !== "pool") {
+    if (sheet && sheet !== "pool" && sheet !== "joey") {
       if (!d?.open) d?.showModal();
       d?.scrollTo(0, 0);
     } else d?.close();
@@ -356,7 +385,15 @@ export default function Town() {
           className={live ? "running" : ""}
         />
       </div>
-      {sheet === "pool" ? (
+      {sheet === "joey" ? (
+        <JoeysPlace
+          live={live}
+          drive={engine}
+          visit={open}
+          found={letters}
+          collect={readNote}
+        />
+      ) : sheet === "pool" ? (
         <PoolRace
           drive={engine}
           live={live}
@@ -644,6 +681,32 @@ export default function Town() {
                     ? "Paint it pink"
                     : "Use Sunrise Gold"}
               </button>
+              <div className="wing-prize">
+                <Sticker type="wings" />
+                <div>
+                  <h3>Winged heart</h3>
+                  <p>
+                    {letters.length === notes.length
+                      ? "Three love letters found"
+                      : letters.length + " / 3 love letters at Joey’s Place"}
+                  </p>
+                </div>
+                {letters.length === notes.length ? (
+                  <button
+                    className="j-action"
+                    onClick={() => {
+                      equip(!wings);
+                      open(null);
+                    }}
+                  >
+                    {wings ? "Remove wings" : "Equip wings"}
+                  </button>
+                ) : (
+                  <button className="j-action" onClick={() => open("joey")}>
+                    Visit Joey’s Place
+                  </button>
+                )}
+              </div>
             </>
           )}
           {sheet === "gym" && <Gym />}
@@ -652,9 +715,7 @@ export default function Town() {
               onBonk={(streak, finish) => music.current?.bonk(streak, finish)}
             />
           )}
-          {(sheet === "battle" || sheet === "joey" || sheet === "axiom") && (
-            <Story id={sheet} visit={open} />
-          )}
+          {(sheet === "battle" || sheet === "axiom") && <Story id={sheet} />}
         </div>
       </dialog>
     </main>

@@ -506,36 +506,6 @@ body:has(.jil) {
 .best button[aria-pressed="true"] {
   background: #ffa5b6;
 }
-.licence {
-  margin-bottom: 24px;
-  padding: 20px 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border: 3px solid var(--ink);
-  border-radius: 24px;
-  text-align: center;
-  background: repeating-linear-gradient(
-    125deg,
-    #ffc2ae,
-    #ffc2ae 40px,
-    #ffd9b0 40px,
-    #ffd9b0 80px
-  );
-  font: 80px/0.88 Lilita;
-}
-.licence small {
-  font: 18px/1 Lilita;
-  display: block;
-  margin-top: 6px;
-  letter-spacing: 0.044em;
-}
-.licence svg,
-.licence span {
-  width: 36px;
-  height: 36px;
-  font-size: 36px;
-}
 .experiment {
   padding: 18px;
   background: #ffded3;

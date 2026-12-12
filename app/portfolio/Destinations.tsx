@@ -3,11 +3,10 @@ import {
   ArrowUpRight,
   Download,
   Dumbbell,
-  Heart,
   NotebookPen,
   Trash2,
 } from "lucide-react";
-import { github, type Place } from "./places";
+import { github } from "./places";
 import { highlights as h, localKey, parseLog, type Lift } from "./journal";
 import { asset } from "@/lib/assets";
 function Log() {
@@ -240,49 +239,8 @@ export function Gym() {
     </>
   );
 }
-export function Story({
-  id,
-  visit,
-}: {
-  id: Place;
-  visit: (id: Place) => void;
-}) {
+export function Story({ id }: { id: "axiom" | "battle" }) {
   const [value, set] = useState(80);
-  if (id === "joey")
-    return (
-      <>
-        <div className="licence">
-          <Heart fill="#ff6694" />
-          <div>
-            JIL
-            <br />
-            <small>JOES IN LOVE</small>
-          </div>
-          <HouseMark />
-        </div>
-        <span className="eyebrow">AI engineer · Joes in Love</span>
-        <h1>Hey, I’m Joey.</h1>
-        <p>
-          I studied data science with a minor in math, then went on to graduate
-          work in computer science. When I’m curious about something, I like to
-          build a version I can play with.
-        </p>
-        <p>
-          That’s how I ended up with a math lab, a battle simulator experiment
-          and a pink car you can drive between them.
-        </p>
-        <div className="switches">
-          <button onClick={() => visit("axiom")}>Axiom</button>
-          <button onClick={() => visit("battle")}>Battle Lab</button>
-          <a href={asset("/portfolio/studio/")}>
-            3D Studio <ArrowUpRight />
-          </a>
-        </div>
-        <a className="j-action" target="_blank" rel="noreferrer" href={github}>
-          Find me on GitHub <ArrowUpRight />
-        </a>
-      </>
-    );
   if (id === "axiom")
     return (
       <>
@@ -364,7 +322,4 @@ export function Story({
       </div>
     </>
   );
-}
-function HouseMark() {
-  return <span>♥</span>;
 }

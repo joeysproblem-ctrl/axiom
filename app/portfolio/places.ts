@@ -50,7 +50,7 @@ export const stops = [
   {
     id: "joey",
     name: "Joey’s Place",
-    tag: "About & contact",
+    tag: "Bedroom, projects & love letters",
     sign: "JOEY’S",
     x: 15,
     z: 27,

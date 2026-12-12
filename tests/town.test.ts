@@ -82,3 +82,14 @@ test("A tap reaches every stop and heart without crossing a storefront", () => {
     }
   }
 });
+
+import { solves, readLetters } from "../app/portfolio/room";
+test("The inbox accepts equivalent answers and ignores corrupt or duplicate local progress", () => {
+  expect(solves(0, " Infinite   Loop! ")).toBe(true);
+  expect(solves(1, "Paper Crane")).toBe(true);
+  expect(solves(2, "gravity")).toBe(true);
+  expect(solves(1, "gravity")).toBe(false);
+  expect(solves(3, "")).toBe(false);
+  expect(readLetters("not json")).toEqual([]);
+  expect(readLetters('["bed","desk","desk",null]')).toEqual([0, 2]);
+});

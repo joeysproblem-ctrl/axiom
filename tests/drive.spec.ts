@@ -128,10 +128,12 @@ test("Mobile map, private logs, project demos and both arcade games also work wi
   await p.getByRole("slider").press("Home");
   await expect(p.getByText("Attacking has the higher value.")).toBeVisible();
   await jump(/Joey’s Place/);
+  await p.getByRole("button", { name: "Contact", exact: true }).click();
   await expect(p.getByText("Find me on GitHub")).toHaveAttribute(
     "href",
     "https://github.com/joeysproblem-ctrl",
   );
+  await p.getByText("Back to room").click();
   await jump(/JIL Pool/);
   await p.getByRole("button", { name: "Start race" }).click();
   await expect(
