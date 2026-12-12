@@ -1,0 +1,450 @@
+# Course atlas
+A track is a course. Each chapter groups a sequence of concepts. Prerequisites indicate suggested preparation, never locks. A topic becomes published only with a complete content record. The initial path highlights vectors because they bridge algebra and ML.
+
+## 1 Mathematical Foundations and Algebra
+- 1.1 Arithmetic and numerical reasoning ← entry
+- 1.2 Fractions and exponents ← 1.1
+- 1.3 Radicals ← 1.2
+- 1.4 Logarithms ← 1.2
+- 1.5 Algebraic manipulation ← 1.2
+- 1.6 Linear equations ← 1.5
+- 1.7 Systems of equations ← 1.6
+- 1.8 Inequalities ← 1.6
+- 1.9 Absolute values ← 1.8
+- 1.10 Quadratic equations ← 1.6, 1.3
+- 1.11 Polynomials ← 1.5
+- 1.12 Rational functions ← 1.11
+- 1.13 Functions and inverse functions ← 1.6
+- 1.14 Function composition ← 1.13
+- 1.15 Exponential growth and decay ← 1.4, 1.13
+- 1.16 Sequences and series ← 1.13
+- 1.17 Complex numbers ← 1.10
+- 1.18 Trigonometry ← 1.13
+- 1.19 Precalculus ← 1.18, 1.15
+
+## 2 Logic and Mathematical Proofs
+- 2.1 Propositional logic ← entry
+- 2.2 Predicate logic ← 2.1
+- 2.3 Truth tables ← 2.1
+- 2.4 Quantifiers ← 2.2
+- 2.5 Set theory ← 2.1
+- 2.6 Relations and functions ← 2.5, 1.13
+- 2.7 Direct proofs ← 2.4
+- 2.8 Contrapositive proofs ← 2.7
+- 2.9 Proof by contradiction ← 2.7
+- 2.10 Mathematical induction ← 2.7, 1.16
+- 2.11 Necessary and sufficient conditions ← 2.3
+- 2.12 Counterexamples ← 2.11
+- 2.13 Mathematical notation ← 2.5
+- 2.14 Reading and constructing rigorous proofs ← 2.9, 2.10, 2.12, 2.13
+
+## 3 Calculus I
+- 3.1 Limits ← 1.13
+- 3.2 Continuity ← 3.1
+- 3.3 Derivatives ← 3.1
+- 3.4 Derivatives from first principles ← 3.3
+- 3.5 Product and quotient rules ← 3.4
+- 3.6 Chain rule ← 3.3, 1.14
+- 3.7 Implicit differentiation ← 3.6
+- 3.8 Related rates ← 3.7
+- 3.9 Optimization ← 3.3
+- 3.10 Taylor approximations ← 3.5
+- 3.11 Antiderivatives ← 3.3
+- 3.12 Definite and indefinite integrals ← 3.1, 1.13
+- 3.13 Fundamental theorem of calculus ← 3.11, 3.12
+
+## 4 Calculus II
+- 4.1 Integration techniques ← 3.13
+- 4.2 Integration by parts ← 4.1
+- 4.3 Trigonometric substitution ← 4.1, 1.18
+- 4.4 Partial fractions ← 4.1, 1.12
+- 4.5 Improper integrals ← 4.1, 3.1
+- 4.6 Applications of integration ← 4.1
+- 4.7 Infinite sequences ← 1.16, 3.1
+- 4.8 Convergence tests ← 4.7
+- 4.9 Infinite series ← 4.8
+- 4.10 Power series ← 4.9
+- 4.11 Taylor and Maclaurin series ← 4.10, 3.10
+- 4.12 Parametric equations ← 3.3
+- 4.13 Polar coordinates ← 4.12, 1.18
+
+## 5 Multivariable Calculus
+- 5.1 Multivariable functions ← 1.13, 6.1
+- 5.2 Partial derivatives ← 5.1, 3.3
+- 5.3 Directional derivatives ← 5.2, 6.3
+- 5.4 Gradients ← 5.3
+- 5.5 Jacobian matrices ← 5.4, 6.7
+- 5.6 Hessian matrices ← 5.5
+- 5.7 Multivariable chain rule ← 5.5, 3.6
+- 5.8 Multiple integrals ← 5.1, 3.12
+- 5.9 Vector fields ← 5.4
+- 5.10 Divergence and curl ← 5.9
+- 5.11 Constrained optimization ← 5.4, 3.9
+- 5.12 Lagrange multipliers ← 5.11
+- 5.13 Vector calculus ← 5.10, 5.8
+
+## 6 Linear Algebra
+- 6.1 Vectors ← 1.5
+- 6.2 Vector operations ← 6.1
+- 6.3 Dot products ← 6.1
+- 6.4 Cross products ← 6.2
+- 6.5 Norms and distances ← 6.3
+- 6.6 Matrices ← 6.1
+- 6.7 Matrix multiplication ← 6.3
+- 6.8 Gaussian elimination ← 6.6, 1.7
+- 6.9 Linear systems ← 6.8
+- 6.10 Linear combinations ← 6.2
+- 6.11 Span ← 6.10
+- 6.12 Linear independence ← 6.11
+- 6.13 Basis and dimension ← 6.12
+- 6.14 Vector spaces ← 6.10
+- 6.15 Subspaces ← 6.14
+- 6.16 Column space ← 6.15, 6.7
+- 6.17 Row space ← 6.15, 6.7
+- 6.18 Null space and kernels ← 6.9, 6.15
+- 6.19 Rank ← 6.16, 6.17
+- 6.20 Rank-nullity theorem ← 6.18, 6.19
+- 6.21 Linear transformations ← 6.7, 6.10
+- 6.22 Change of basis ← 6.21, 6.13
+- 6.23 Determinants ← 6.7
+- 6.24 Invertibility ← 6.23, 6.19
+- 6.25 Orthogonality ← 6.3
+- 6.26 Projections ← 6.25
+- 6.27 Gram-Schmidt process ← 6.26
+- 6.28 Eigenvalues and eigenvectors ← 6.7
+- 6.29 Diagonalization ← 6.28, 6.22
+- 6.30 Positive definite matrices ← 6.28, 6.25
+- 6.31 Singular value decomposition ← 6.30
+- 6.32 Principal component analysis ← 6.31, 8.1
+- 6.33 Matrix calculus ← 5.5
+- 6.34 Tensors and tensor operations ← 6.7
+
+## 7 Probability Theory
+- 7.1 Counting principles ← 1.2
+- 7.2 Permutations and combinations ← 7.1
+- 7.3 Sample spaces ← 7.1
+- 7.4 Probability axioms ← 1.2
+- 7.5 Conditional probability ← 7.4
+- 7.6 Independence ← 7.5
+- 7.7 Bayes' theorem ← 7.5
+- 7.8 Random variables ← 7.4, 1.13
+- 7.9 Probability mass functions ← 7.8
+- 7.10 Probability density functions ← 7.8, 3.12
+- 7.11 Cumulative distribution functions ← 7.9
+- 7.12 Expectation ← 7.4
+- 7.13 Variance ← 7.12
+- 7.14 Covariance ← 7.13
+- 7.15 Correlation ← 7.14
+- 7.16 Joint and marginal distributions ← 7.9
+- 7.17 Conditional distributions ← 7.16, 7.5
+- 7.18 Bernoulli distribution ← 7.9
+- 7.19 Binomial distribution ← 7.18, 7.2
+- 7.20 Poisson distribution ← 7.9
+- 7.21 Uniform distribution ← 7.10
+- 7.22 Normal distribution ← 7.21, 7.13
+- 7.23 Exponential distribution ← 7.10
+- 7.24 Beta and Gamma distributions ← 7.10
+- 7.25 Law of large numbers ← 7.13
+- 7.26 Central limit theorem ← 7.25
+- 7.27 Monte Carlo methods ← 7.12
+- 7.28 Markov chains ← 7.5, 6.7
+- 7.29 Stochastic processes ← 7.28
+
+## 8 Statistics
+- 8.1 Descriptive statistics ← 1.5
+- 8.2 Sampling methods ← 7.4
+- 8.3 Sampling distributions ← 8.1, 7.12
+- 8.4 Population parameters ← 8.2
+- 8.5 Estimation ← 8.4, 8.1
+- 8.6 Bias and variance of estimators ← 8.3
+- 8.7 Maximum likelihood estimation ← 8.5, 3.9
+- 8.8 Maximum a posteriori estimation ← 8.7, 7.7
+- 8.9 Confidence intervals ← 8.3
+- 8.10 Hypothesis testing ← 8.9
+- 8.11 P-values ← 8.10
+- 8.12 Statistical significance ← 8.11
+- 8.13 Effect sizes ← 8.1
+- 8.14 Statistical power ← 8.13, 8.10
+- 8.15 Type I and Type II errors ← 8.10
+- 8.16 T-tests ← 8.10
+- 8.17 Chi-square tests ← 8.10
+- 8.18 ANOVA ← 8.16
+- 8.19 Bootstrapping ← 8.3
+- 8.20 Bayesian statistics ← 7.7
+- 8.21 Experimental design ← 8.2
+- 8.22 A/B testing ← 8.21, 8.10
+- 8.23 Causal inference ← 8.21
+- 8.24 Multiple comparisons ← 8.11
+- 8.25 Statistical interpretation of research papers ← 8.24, 8.14
+
+## 9 Regression Analysis
+- 9.1 Simple linear regression ← 1.6, 8.1
+- 9.2 Multiple linear regression ← 9.1, 6.7
+- 9.3 Ordinary least squares ← 9.1
+- 9.4 Geometric interpretation of regression ← 9.3, 6.26
+- 9.5 Residual analysis ← 9.3
+- 9.6 Regression assumptions ← 9.5
+- 9.7 R-squared and adjusted R-squared ← 9.5
+- 9.8 Regression inference ← 9.6, 8.9
+- 9.9 Multicollinearity ← 9.2
+- 9.10 Heteroscedasticity ← 9.6
+- 9.11 Polynomial regression ← 9.2, 1.11
+- 9.12 Logistic regression ← 9.1, 7.5
+- 9.13 Generalized linear models ← 9.12
+- 9.14 Ridge regression ← 9.2, 6.5
+- 9.15 Lasso regression ← 9.14
+- 9.16 Elastic net ← 9.15
+- 9.17 Feature selection ← 9.16
+- 9.18 Model diagnostics ← 9.6, 9.7
+- 9.19 Time-series regression ← 9.3, 7.29
+- 9.20 Nonlinear regression ← 9.3, 10.4
+
+## 10 Optimization
+- 10.1 Objective functions ← 1.13
+- 10.2 Convexity ← 10.1
+- 10.3 Local and global minima ← 10.1, 3.9
+- 10.4 Gradient descent ← 10.1, 3.3
+- 10.5 Stochastic gradient descent ← 10.4, 7.12
+- 10.6 Mini-batch gradient descent ← 10.5
+- 10.7 Momentum ← 10.5
+- 10.8 RMSProp ← 10.6
+- 10.9 Adam ← 10.8, 10.7
+- 10.10 AdamW ← 10.9
+- 10.11 Learning rate schedules ← 10.5
+- 10.12 Newton's method ← 10.4, 5.6
+- 10.13 Quasi-Newton methods ← 10.12
+- 10.14 Constrained optimization ← 5.11
+- 10.15 Linear programming ← 10.14
+- 10.16 Convex optimization ← 10.2, 10.14
+- 10.17 Duality ← 10.16
+- 10.18 KKT conditions ← 10.17
+- 10.19 Numerical stability ← 10.1
+
+## 11 Machine Learning
+- 11.1 Supervised learning ← 1.13
+- 11.2 Unsupervised learning ← 6.1
+- 11.3 Semi-supervised learning ← 11.1, 11.2
+- 11.4 Self-supervised learning ← 11.1
+- 11.5 Data preprocessing ← 11.1
+- 11.6 Feature engineering ← 11.5
+- 11.7 Train, validation, and test splits ← 11.1
+- 11.8 Cross-validation ← 11.7
+- 11.9 Data leakage ← 11.7
+- 11.10 Bias-variance tradeoff ← 11.1, 8.6
+- 11.11 Overfitting and underfitting ← 11.7
+- 11.12 Evaluation metrics ← 11.1, 7.5
+- 11.13 Decision trees ← 11.1
+- 11.14 Random forests ← 11.13
+- 11.15 Gradient boosting ← 11.13, 9.5
+- 11.16 XGBoost concepts ← 11.15
+- 11.17 K-nearest neighbors ← 11.1, 6.5
+- 11.18 Naive Bayes ← 11.1, 7.7
+- 11.19 Support vector machines ← 11.1, 10.16
+- 11.20 K-means clustering ← 11.2, 6.5
+- 11.21 DBSCAN ← 11.2
+- 11.22 Hierarchical clustering ← 11.2
+- 11.23 Dimensionality reduction ← 11.2, 6.32
+- 11.24 Ensemble learning ← 11.14, 11.15
+- 11.25 Imbalanced classification ← 11.12
+- 11.26 Hyperparameter optimization ← 11.8
+- 11.27 Model calibration ← 11.12
+- 11.28 Uncertainty estimation ← 11.27
+- 11.29 Explainable AI ← 11.12
+- 11.30 Model deployment and monitoring ← 11.12, 11.9
+
+## 12 Deep Learning
+- 12.1 Biological inspiration and artificial neurons ← 6.3, 11.1
+- 12.2 Perceptrons ← 12.1
+- 12.3 Activation functions ← 12.1
+- 12.4 Multilayer perceptrons ← 12.3, 6.7
+- 12.5 Forward propagation ← 12.3
+- 12.6 Loss functions ← 12.5, 9.5
+- 12.7 Computational graphs ← 12.5, 1.14
+- 12.8 Backpropagation ← 12.5, 3.6
+- 12.9 Automatic differentiation ← 12.8
+- 12.10 Weight initialization ← 12.4, 7.13
+- 12.11 Vanishing and exploding gradients ← 12.8
+- 12.12 Batch normalization ← 12.6, 8.1
+- 12.13 Layer normalization ← 12.12
+- 12.14 Dropout ← 12.4
+- 12.15 Regularization ← 12.14
+- 12.16 Convolutional neural networks ← 12.4
+- 12.17 Pooling ← 12.16
+- 12.18 ResNet architectures ← 12.16, 12.8
+- 12.19 Recurrent neural networks ← 12.5
+- 12.20 LSTMs and GRUs ← 12.19
+- 12.21 Embeddings ← 6.7
+- 12.22 Attention mechanisms ← 12.21, 6.3
+- 12.23 Transformers ← 12.22
+- 12.24 Positional encoding ← 12.23
+- 12.25 Vision transformers ← 12.23, 12.16
+- 12.26 Autoencoders ← 12.5
+- 12.27 Variational autoencoders ← 12.26, 15.5
+- 12.28 Generative adversarial networks ← 12.6
+- 12.29 Diffusion models ← 12.6, 7.22
+- 12.30 Graph neural networks ← 12.4, 16.8
+- 12.31 Contrastive learning ← 12.21
+- 12.32 Transfer learning ← 12.4
+
+## 13 Reinforcement Learning
+- 13.1 Agents and environments ← 7.4
+- 13.2 States, actions, and rewards ← 13.1
+- 13.3 Policies ← 7.4
+- 13.4 Return ← 13.3, 7.12
+- 13.5 Discount factors ← 13.4
+- 13.6 Multi-armed bandits ← 7.12
+- 13.7 Exploration versus exploitation ← 13.6
+- 13.8 Markov decision processes ← 13.3, 7.28
+- 13.9 State-value functions ← 13.4
+- 13.10 Action-value functions ← 13.9
+- 13.11 Bellman equations ← 13.4
+- 13.12 Bellman optimality equations ← 13.11
+- 13.13 Dynamic programming ← 13.12, 16.15
+- 13.14 Policy evaluation ← 13.13
+- 13.15 Policy iteration ← 13.14
+- 13.16 Value iteration ← 13.13
+- 13.17 Monte Carlo learning ← 13.9, 7.27
+- 13.18 Temporal difference learning ← 13.9
+- 13.19 SARSA ← 13.18
+- 13.20 Q-learning ← 13.11
+- 13.21 Eligibility traces ← 13.18
+- 13.22 Function approximation ← 13.10, 9.1
+- 13.23 Deep Q-networks ← 13.20, 12.8
+- 13.24 Double DQN ← 13.23
+- 13.25 Dueling DQN ← 13.23
+- 13.26 Experience replay ← 13.23
+- 13.27 Policy gradient methods ← 13.4, 5.4
+- 13.28 REINFORCE ← 13.27
+- 13.29 Actor-critic methods ← 13.27, 13.18
+- 13.30 Advantage estimation ← 13.29
+- 13.31 Generalized advantage estimation ← 13.30
+- 13.32 A2C and A3C ← 13.30
+- 13.33 Proximal policy optimization ← 13.30
+- 13.34 TRPO ← 13.27, 15.5
+- 13.35 DDPG ← 13.29
+- 13.36 TD3 ← 13.35
+- 13.37 Soft actor-critic ← 13.29, 15.2
+- 13.38 Model-based reinforcement learning ← 13.8
+- 13.39 Offline reinforcement learning ← 13.20
+- 13.40 Multi-agent reinforcement learning ← 13.8
+- 13.41 MAPPO ← 13.40, 13.33
+- 13.42 Inverse reinforcement learning ← 13.8
+- 13.43 Imitation learning ← 13.3, 11.1
+- 13.44 Reward shaping ← 13.8
+- 13.45 Reward hacking ← 13.44
+- 13.46 Curriculum learning ← 13.3
+- 13.47 Generalization ← 13.3, 11.11
+- 13.48 Partial observability ← 13.1
+- 13.49 POMDPs ← 13.48, 13.8
+- 13.50 Hierarchical reinforcement learning ← 13.8
+- 13.51 Distributional reinforcement learning ← 13.10, 7.11
+- 13.52 Reinforcement learning from human feedback ← 13.33, 14.12
+
+## 14 Large Language Models and Generative AI
+- 14.1 Tokenization ← 16.4
+- 14.2 Byte pair encoding ← 14.1
+- 14.3 Embedding spaces ← 14.1, 12.21
+- 14.4 Self-attention ← 14.3, 12.22
+- 14.5 Multi-head attention ← 14.4
+- 14.6 Query, key, and value matrices ← 14.4, 6.7
+- 14.7 Transformer encoders and decoders ← 14.5, 14.6
+- 14.8 Autoregressive modeling ← 14.7
+- 14.9 Language modeling objectives ← 14.8, 15.4
+- 14.10 Pretraining ← 14.9
+- 14.11 Fine-tuning ← 14.10
+- 14.12 Instruction tuning ← 14.11
+- 14.13 LoRA and parameter-efficient fine-tuning ← 14.11, 6.19
+- 14.14 Quantization ← 6.7
+- 14.15 Sampling strategies ← 14.9
+- 14.16 Temperature ← 14.15
+- 14.17 Top-k and top-p sampling ← 14.16
+- 14.18 Preference optimization ← 14.12
+- 14.19 RLHF ← 14.18, 13.33
+- 14.20 DPO ← 14.18, 15.5
+- 14.21 GRPO ← 14.18, 13.27
+- 14.22 Retrieval-augmented generation ← 14.3, 11.17
+- 14.23 Vector databases ← 14.3
+- 14.24 Mixture of experts ← 14.7
+- 14.25 Inference optimization ← 14.7
+- 14.26 KV caching ← 14.25
+- 14.27 AI agents ← 14.7
+- 14.28 Tool use ← 14.27
+- 14.29 Evaluation ← 14.9, 11.12
+- 14.30 Hallucinations and reliability ← 14.29, 14.22
+
+## 15 Information Theory
+- 15.1 Information and uncertainty ← 7.12, 1.4
+- 15.2 Shannon entropy ← 15.1
+- 15.3 Joint and conditional entropy ← 15.2, 7.16
+- 15.4 Cross-entropy ← 15.2
+- 15.5 KL divergence ← 15.4
+- 15.6 Mutual information ← 15.3
+- 15.7 Jensen-Shannon divergence ← 15.5
+- 15.8 Maximum entropy principle ← 15.2
+- 15.9 Information gain ← 15.3
+- 15.10 Compression ← 15.2
+- 15.11 Minimum description length ← 15.10
+- 15.12 Applications to machine learning and reinforcement learning ← 15.5
+
+## 16 Computer Science and Algorithms
+- 16.1 Computational complexity ← 1.13
+- 16.2 Big O notation ← 16.1
+- 16.3 Recursion ← 1.13
+- 16.4 Arrays and linked lists ← 1.1
+- 16.5 Stacks and queues ← 16.4
+- 16.6 Hash tables ← 16.4
+- 16.7 Trees ← 16.3
+- 16.8 Graphs ← 16.7
+- 16.9 Searching ← 16.4
+- 16.10 Sorting ← 16.9
+- 16.11 Breadth-first search ← 16.8, 16.5
+- 16.12 Depth-first search ← 16.8, 16.3
+- 16.13 Dijkstra's algorithm ← 16.11
+- 16.14 A* search ← 16.13
+- 16.15 Dynamic programming ← 16.3
+- 16.16 Greedy algorithms ← 16.1
+- 16.17 Divide and conquer ← 16.3
+- 16.18 Computational complexity classes ← 16.2, 2.14
+- 16.19 P versus NP ← 16.18
+- 16.20 Parallel programming ← 16.2
+- 16.21 GPU computing ← 16.20
+- 16.22 CUDA fundamentals ← 16.21
+- 16.23 Memory management ← 16.4
+- 16.24 Numerical computing ← 1.2
+
+## 17 Advanced Mathematics
+- 17.1 Discrete mathematics ← 2.7
+- 17.2 Combinatorics ← 17.1, 7.1
+- 17.3 Graph theory ← 17.1
+- 17.4 Real analysis ← 2.14, 3.1
+- 17.5 Metric spaces ← 17.4, 6.5
+- 17.6 Measure theory ← 17.4
+- 17.7 Abstract algebra ← 17.1
+- 17.8 Numerical analysis ← 6.7, 3.10
+- 17.9 Differential equations ← 3.13
+- 17.10 Dynamical systems ← 17.9
+- 17.11 Stochastic calculus ← 17.9, 7.29
+- 17.12 Fourier analysis ← 4.9
+- 17.13 Laplace transforms ← 4.5
+- 17.14 Functional analysis ← 17.5, 6.14
+- 17.15 Mathematical foundations of machine learning ← 17.14, 11.10
+
+## 18 Scientific Research and Experimental Reasoning
+- 18.1 Scientific method ← entry
+- 18.2 Constructing research hypotheses ← 18.1
+- 18.3 Reading academic papers ← 18.1
+- 18.4 Reproducing experiments ← 18.3, 11.7
+- 18.5 Literature reviews ← 18.3
+- 18.6 Designing controlled experiments ← 18.2, 8.21
+- 18.7 Ablation studies ← 18.6
+- 18.8 Baseline comparisons ← 18.6
+- 18.9 Random seeds and reproducibility ← 18.4
+- 18.10 Statistical significance in ML research ← 8.10, 18.9
+- 18.11 Confidence intervals across experiments ← 8.9, 18.9
+- 18.12 Avoiding cherry-picking ← 18.6
+- 18.13 Scientific visualization ← 8.1
+- 18.14 Writing research papers ← 18.3, 18.6
+- 18.15 LaTeX ← 18.14
+- 18.16 Peer review ← 18.14
+- 18.17 Identifying research gaps ← 18.5
+- 18.18 Developing novel research questions ← 18.17, 18.2

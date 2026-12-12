@@ -1,0 +1,42 @@
+{
+  "1707.06347": {
+    "title": "Proximal Policy Optimization Algorithms",
+    "authors": "John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov",
+    "url": "https://arxiv.org/abs/1707.06347"
+  },
+  "1406.2661": {
+    "title": "Generative Adversarial Networks",
+    "authors": "Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, Yoshua Bengio",
+    "url": "https://arxiv.org/abs/1406.2661"
+  },
+  "1801.01290": {
+    "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+    "authors": "Tuomas Haarnoja, Aurick Zhou, Pieter Abbeel, Sergey Levine",
+    "url": "https://arxiv.org/abs/1801.01290"
+  },
+  "1312.6114": {
+    "title": "Auto-Encoding Variational Bayes",
+    "authors": "Diederik P Kingma, Max Welling",
+    "url": "https://arxiv.org/abs/1312.6114"
+  },
+  "1706.03762": {
+    "title": "Attention Is All You Need",
+    "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin",
+    "url": "https://arxiv.org/abs/1706.03762"
+  },
+  "1512.03385": {
+    "title": "Deep Residual Learning for Image Recognition",
+    "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun",
+    "url": "https://arxiv.org/abs/1512.03385"
+  },
+  "2006.11239": {
+    "title": "Denoising Diffusion Probabilistic Models",
+    "authors": "Jonathan Ho, Ajay Jain, Pieter Abbeel",
+    "url": "https://arxiv.org/abs/2006.11239"
+  },
+  "dqn": {
+    "title": "Human-level control through deep reinforcement learning",
+    "authors": "Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Andrei A. Rusu, Joel Veness, Marc G. Bellemare, Alex Graves, Martin Riedmiller, Andreas K. Fidjeland, Georg Ostrovski, Stig Petersen, Charles Beattie, Amir Sadik, Ioannis Antonoglou, Helen King, Dharshan Kumaran, Daan Wierstra, Shane Legg, Demis Hassabis",
+    "url": "https://doi.org/10.1038/nature14236"
+  }
+}

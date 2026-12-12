@@ -1,0 +1,3559 @@
+[
+  {
+    "id": "1",
+    "name": "Mathematical Foundations and Algebra",
+    "chapters": [
+      {
+        "name": "Arithmetic and numerical reasoning",
+        "topics": [
+          {
+            "id": "1.1",
+            "name": "Arithmetic and numerical reasoning",
+            "requires": []
+          },
+          {
+            "id": "1.2",
+            "name": "Fractions and exponents",
+            "requires": [
+              "1.1"
+            ]
+          },
+          {
+            "id": "1.3",
+            "name": "Radicals",
+            "requires": [
+              "1.2"
+            ]
+          },
+          {
+            "id": "1.4",
+            "name": "Logarithms",
+            "requires": [
+              "1.2"
+            ]
+          },
+          {
+            "id": "1.5",
+            "name": "Algebraic manipulation",
+            "requires": [
+              "1.2"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Linear equations",
+        "topics": [
+          {
+            "id": "1.6",
+            "name": "Linear equations",
+            "requires": [
+              "1.5"
+            ]
+          },
+          {
+            "id": "1.7",
+            "name": "Systems of equations",
+            "requires": [
+              "1.6"
+            ]
+          },
+          {
+            "id": "1.8",
+            "name": "Inequalities",
+            "requires": [
+              "1.6"
+            ]
+          },
+          {
+            "id": "1.9",
+            "name": "Absolute values",
+            "requires": [
+              "1.8"
+            ]
+          },
+          {
+            "id": "1.10",
+            "name": "Quadratic equations",
+            "requires": [
+              "1.6",
+              "1.3"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Polynomials",
+        "topics": [
+          {
+            "id": "1.11",
+            "name": "Polynomials",
+            "requires": [
+              "1.5"
+            ]
+          },
+          {
+            "id": "1.12",
+            "name": "Rational functions",
+            "requires": [
+              "1.11"
+            ]
+          },
+          {
+            "id": "1.13",
+            "name": "Functions and inverse functions",
+            "requires": [
+              "1.6"
+            ]
+          },
+          {
+            "id": "1.14",
+            "name": "Function composition",
+            "requires": [
+              "1.13"
+            ]
+          },
+          {
+            "id": "1.15",
+            "name": "Exponential growth and decay",
+            "requires": [
+              "1.4",
+              "1.13"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sequences and series",
+        "topics": [
+          {
+            "id": "1.16",
+            "name": "Sequences and series",
+            "requires": [
+              "1.13"
+            ]
+          },
+          {
+            "id": "1.17",
+            "name": "Complex numbers",
+            "requires": [
+              "1.10"
+            ]
+          },
+          {
+            "id": "1.18",
+            "name": "Trigonometry",
+            "requires": [
+              "1.13"
+            ]
+          },
+          {
+            "id": "1.19",
+            "name": "Precalculus",
+            "requires": [
+              "1.18",
+              "1.15"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "name": "Logic and Mathematical Proofs",
+    "chapters": [
+      {
+        "name": "Propositional logic",
+        "topics": [
+          {
+            "id": "2.1",
+            "name": "Propositional logic",
+            "requires": []
+          },
+          {
+            "id": "2.2",
+            "name": "Predicate logic",
+            "requires": [
+              "2.1"
+            ]
+          },
+          {
+            "id": "2.3",
+            "name": "Truth tables",
+            "requires": [
+              "2.1"
+            ]
+          },
+          {
+            "id": "2.4",
+            "name": "Quantifiers",
+            "requires": [
+              "2.2"
+            ]
+          },
+          {
+            "id": "2.5",
+            "name": "Set theory",
+            "requires": [
+              "2.1"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Relations and functions",
+        "topics": [
+          {
+            "id": "2.6",
+            "name": "Relations and functions",
+            "requires": [
+              "2.5",
+              "1.13"
+            ]
+          },
+          {
+            "id": "2.7",
+            "name": "Direct proofs",
+            "requires": [
+              "2.4"
+            ]
+          },
+          {
+            "id": "2.8",
+            "name": "Contrapositive proofs",
+            "requires": [
+              "2.7"
+            ]
+          },
+          {
+            "id": "2.9",
+            "name": "Proof by contradiction",
+            "requires": [
+              "2.7"
+            ]
+          },
+          {
+            "id": "2.10",
+            "name": "Mathematical induction",
+            "requires": [
+              "2.7",
+              "1.16"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Necessary and sufficient conditions",
+        "topics": [
+          {
+            "id": "2.11",
+            "name": "Necessary and sufficient conditions",
+            "requires": [
+              "2.3"
+            ]
+          },
+          {
+            "id": "2.12",
+            "name": "Counterexamples",
+            "requires": [
+              "2.11"
+            ]
+          },
+          {
+            "id": "2.13",
+            "name": "Mathematical notation",
+            "requires": [
+              "2.5"
+            ]
+          },
+          {
+            "id": "2.14",
+            "name": "Reading and constructing rigorous proofs",
+            "requires": [
+              "2.9",
+              "2.10",
+              "2.12",
+              "2.13"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "name": "Calculus I",
+    "chapters": [
+      {
+        "name": "Limits",
+        "topics": [
+          {
+            "id": "3.1",
+            "name": "Limits",
+            "requires": [
+              "1.13"
+            ]
+          },
+          {
+            "id": "3.2",
+            "name": "Continuity",
+            "requires": [
+              "3.1"
+            ]
+          },
+          {
+            "id": "3.3",
+            "name": "Derivatives",
+            "requires": [
+              "3.1"
+            ]
+          },
+          {
+            "id": "3.4",
+            "name": "Derivatives from first principles",
+            "requires": [
+              "3.3"
+            ]
+          },
+          {
+            "id": "3.5",
+            "name": "Product and quotient rules",
+            "requires": [
+              "3.4"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chain rule",
+        "topics": [
+          {
+            "id": "3.6",
+            "name": "Chain rule",
+            "requires": [
+              "3.3",
+              "1.14"
+            ]
+          },
+          {
+            "id": "3.7",
+            "name": "Implicit differentiation",
+            "requires": [
+              "3.6"
+            ]
+          },
+          {
+            "id": "3.8",
+            "name": "Related rates",
+            "requires": [
+              "3.7"
+            ]
+          },
+          {
+            "id": "3.9",
+            "name": "Optimization",
+            "requires": [
+              "3.3"
+            ]
+          },
+          {
+            "id": "3.10",
+            "name": "Taylor approximations",
+            "requires": [
+              "3.5"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Antiderivatives",
+        "topics": [
+          {
+            "id": "3.11",
+            "name": "Antiderivatives",
+            "requires": [
+              "3.3"
+            ]
+          },
+          {
+            "id": "3.12",
+            "name": "Definite and indefinite integrals",
+            "requires": [
+              "3.1",
+              "1.13"
+            ]
+          },
+          {
+            "id": "3.13",
+            "name": "Fundamental theorem of calculus",
+            "requires": [
+              "3.11",
+              "3.12"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "name": "Calculus II",
+    "chapters": [
+      {
+        "name": "Integration techniques",
+        "topics": [
+          {
+            "id": "4.1",
+            "name": "Integration techniques",
+            "requires": [
+              "3.13"
+            ]
+          },
+          {
+            "id": "4.2",
+            "name": "Integration by parts",
+            "requires": [
+              "4.1"
+            ]
+          },
+          {
+            "id": "4.3",
+            "name": "Trigonometric substitution",
+            "requires": [
+              "4.1",
+              "1.18"
+            ]
+          },
+          {
+            "id": "4.4",
+            "name": "Partial fractions",
+            "requires": [
+              "4.1",
+              "1.12"
+            ]
+          },
+          {
+            "id": "4.5",
+            "name": "Improper integrals",
+            "requires": [
+              "4.1",
+              "3.1"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Applications of integration",
+        "topics": [
+          {
+            "id": "4.6",
+            "name": "Applications of integration",
+            "requires": [
+              "4.1"
+            ]
+          },
+          {
+            "id": "4.7",
+            "name": "Infinite sequences",
+            "requires": [
+              "1.16",
+              "3.1"
+            ]
+          },
+          {
+            "id": "4.8",
+            "name": "Convergence tests",
+            "requires": [
+              "4.7"
+            ]
+          },
+          {
+            "id": "4.9",
+            "name": "Infinite series",
+            "requires": [
+              "4.8"
+            ]
+          },
+          {
+            "id": "4.10",
+            "name": "Power series",
+            "requires": [
+              "4.9"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Taylor and Maclaurin series",
+        "topics": [
+          {
+            "id": "4.11",
+            "name": "Taylor and Maclaurin series",
+            "requires": [
+              "4.10",
+              "3.10"
+            ]
+          },
+          {
+            "id": "4.12",
+            "name": "Parametric equations",
+            "requires": [
+              "3.3"
+            ]
+          },
+          {
+            "id": "4.13",
+            "name": "Polar coordinates",
+            "requires": [
+              "4.12",
+              "1.18"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "name": "Multivariable Calculus",
+    "chapters": [
+      {
+        "name": "Multivariable functions",
+        "topics": [
+          {
+            "id": "5.1",
+            "name": "Multivariable functions",
+            "requires": [
+              "1.13",
+              "6.1"
+            ]
+          },
+          {
+            "id": "5.2",
+            "name": "Partial derivatives",
+            "requires": [
+              "5.1",
+              "3.3"
+            ]
+          },
+          {
+            "id": "5.3",
+            "name": "Directional derivatives",
+            "requires": [
+              "5.2",
+              "6.3"
+            ]
+          },
+          {
+            "id": "5.4",
+            "name": "Gradients",
+            "requires": [
+              "5.3"
+            ]
+          },
+          {
+            "id": "5.5",
+            "name": "Jacobian matrices",
+            "requires": [
+              "5.4",
+              "6.7"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Hessian matrices",
+        "topics": [
+          {
+            "id": "5.6",
+            "name": "Hessian matrices",
+            "requires": [
+              "5.5"
+            ]
+          },
+          {
+            "id": "5.7",
+            "name": "Multivariable chain rule",
+            "requires": [
+              "5.5",
+              "3.6"
+            ]
+          },
+          {
+            "id": "5.8",
+            "name": "Multiple integrals",
+            "requires": [
+              "5.1",
+              "3.12"
+            ]
+          },
+          {
+            "id": "5.9",
+            "name": "Vector fields",
+            "requires": [
+              "5.4"
+            ]
+          },
+          {
+            "id": "5.10",
+            "name": "Divergence and curl",
+            "requires": [
+              "5.9"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Constrained optimization",
+        "topics": [
+          {
+            "id": "5.11",
+            "name": "Constrained optimization",
+            "requires": [
+              "5.4",
+              "3.9"
+            ]
+          },
+          {
+            "id": "5.12",
+            "name": "Lagrange multipliers",
+            "requires": [
+              "5.11"
+            ]
+          },
+          {
+            "id": "5.13",
+            "name": "Vector calculus",
+            "requires": [
+              "5.10",
+              "5.8"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "6",
+    "name": "Linear Algebra",
+    "chapters": [
+      {
+        "name": "Vectors",
+        "topics": [
+          {
+            "id": "6.1",
+            "name": "Vectors",
+            "requires": [
+              "1.5"
+            ]
+          },
+          {
+            "id": "6.2",
+            "name": "Vector operations",
+            "requires": [
+              "6.1"
+            ]
+          },
+          {
+            "id": "6.3",
+            "name": "Dot products",
+            "requires": [
+              "6.1"
+            ]
+          },
+          {
+            "id": "6.4",
+            "name": "Cross products",
+            "requires": [
+              "6.2"
+            ]
+          },
+          {
+            "id": "6.5",
+            "name": "Norms and distances",
+            "requires": [
+              "6.3"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Matrices",
+        "topics": [
+          {
+            "id": "6.6",
+            "name": "Matrices",
+            "requires": [
+              "6.1"
+            ]
+          },
+          {
+            "id": "6.7",
+            "name": "Matrix multiplication",
+            "requires": [
+              "6.3"
+            ]
+          },
+          {
+            "id": "6.8",
+            "name": "Gaussian elimination",
+            "requires": [
+              "6.6",
+              "1.7"
+            ]
+          },
+          {
+            "id": "6.9",
+            "name": "Linear systems",
+            "requires": [
+              "6.8"
+            ]
+          },
+          {
+            "id": "6.10",
+            "name": "Linear combinations",
+            "requires": [
+              "6.2"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Span",
+        "topics": [
+          {
+            "id": "6.11",
+            "name": "Span",
+            "requires": [
+              "6.10"
+            ]
+          },
+          {
+            "id": "6.12",
+            "name": "Linear independence",
+            "requires": [
+              "6.11"
+            ]
+          },
+          {
+            "id": "6.13",
+            "name": "Basis and dimension",
+            "requires": [
+              "6.12"
+            ]
+          },
+          {
+            "id": "6.14",
+            "name": "Vector spaces",
+            "requires": [
+              "6.10"
+            ]
+          },
+          {
+            "id": "6.15",
+            "name": "Subspaces",
+            "requires": [
+              "6.14"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Column space",
+        "topics": [
+          {
+            "id": "6.16",
+            "name": "Column space",
+            "requires": [
+              "6.15",
+              "6.7"
+            ]
+          },
+          {
+            "id": "6.17",
+            "name": "Row space",
+            "requires": [
+              "6.15",
+              "6.7"
+            ]
+          },
+          {
+            "id": "6.18",
+            "name": "Null space and kernels",
+            "requires": [
+              "6.9",
+              "6.15"
+            ]
+          },
+          {
+            "id": "6.19",
+            "name": "Rank",
+            "requires": [
+              "6.16",
+              "6.17"
+            ]
+          },
+          {
+            "id": "6.20",
+            "name": "Rank-nullity theorem",
+            "requires": [
+              "6.18",
+              "6.19"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Linear transformations",
+        "topics": [
+          {
+            "id": "6.21",
+            "name": "Linear transformations",
+            "requires": [
+              "6.7",
+              "6.10"
+            ]
+          },
+          {
+            "id": "6.22",
+            "name": "Change of basis",
+            "requires": [
+              "6.21",
+              "6.13"
+            ]
+          },
+          {
+            "id": "6.23",
+            "name": "Determinants",
+            "requires": [
+              "6.7"
+            ]
+          },
+          {
+            "id": "6.24",
+            "name": "Invertibility",
+            "requires": [
+              "6.23",
+              "6.19"
+            ]
+          },
+          {
+            "id": "6.25",
+            "name": "Orthogonality",
+            "requires": [
+              "6.3"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Projections",
+        "topics": [
+          {
+            "id": "6.26",
+            "name": "Projections",
+            "requires": [
+              "6.25"
+            ]
+          },
+          {
+            "id": "6.27",
+            "name": "Gram-Schmidt process",
+            "requires": [
+              "6.26"
+            ]
+          },
+          {
+            "id": "6.28",
+            "name": "Eigenvalues and eigenvectors",
+            "requires": [
+              "6.7"
+            ]
+          },
+          {
+            "id": "6.29",
+            "name": "Diagonalization",
+            "requires": [
+              "6.28",
+              "6.22"
+            ]
+          },
+          {
+            "id": "6.30",
+            "name": "Positive definite matrices",
+            "requires": [
+              "6.28",
+              "6.25"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Singular value decomposition",
+        "topics": [
+          {
+            "id": "6.31",
+            "name": "Singular value decomposition",
+            "requires": [
+              "6.30"
+            ]
+          },
+          {
+            "id": "6.32",
+            "name": "Principal component analysis",
+            "requires": [
+              "6.31",
+              "8.1"
+            ]
+          },
+          {
+            "id": "6.33",
+            "name": "Matrix calculus",
+            "requires": [
+              "5.5"
+            ]
+          },
+          {
+            "id": "6.34",
+            "name": "Tensors and tensor operations",
+            "requires": [
+              "6.7"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7",
+    "name": "Probability Theory",
+    "chapters": [
+      {
+        "name": "Counting principles",
+        "topics": [
+          {
+            "id": "7.1",
+            "name": "Counting principles",
+            "requires": [
+              "1.2"
+            ]
+          },
+          {
+            "id": "7.2",
+            "name": "Permutations and combinations",
+            "requires": [
+              "7.1"
+            ]
+          },
+          {
+            "id": "7.3",
+            "name": "Sample spaces",
+            "requires": [
+              "7.1"
+            ]
+          },
+          {
+            "id": "7.4",
+            "name": "Probability axioms",
+            "requires": [
+              "1.2"
+            ]
+          },
+          {
+            "id": "7.5",
+            "name": "Conditional probability",
+            "requires": [
+              "7.4"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Independence",
+        "topics": [
+          {
+            "id": "7.6",
+            "name": "Independence",
+            "requires": [
+              "7.5"
+            ]
+          },
+          {
+            "id": "7.7",
+            "name": "Bayes' theorem",
+            "requires": [
+              "7.5"
+            ]
+          },
+          {
+            "id": "7.8",
+            "name": "Random variables",
+            "requires": [
+              "7.4",
+              "1.13"
+            ]
+          },
+          {
+            "id": "7.9",
+            "name": "Probability mass functions",
+            "requires": [
+              "7.8"
+            ]
+          },
+          {
+            "id": "7.10",
+            "name": "Probability density functions",
+            "requires": [
+              "7.8",
+              "3.12"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cumulative distribution functions",
+        "topics": [
+          {
+            "id": "7.11",
+            "name": "Cumulative distribution functions",
+            "requires": [
+              "7.9"
+            ]
+          },
+          {
+            "id": "7.12",
+            "name": "Expectation",
+            "requires": [
+              "7.4"
+            ]
+          },
+          {
+            "id": "7.13",
+            "name": "Variance",
+            "requires": [
+              "7.12"
+            ]
+          },
+          {
+            "id": "7.14",
+            "name": "Covariance",
+            "requires": [
+              "7.13"
+            ]
+          },
+          {
+            "id": "7.15",
+            "name": "Correlation",
+            "requires": [
+              "7.14"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Joint and marginal distributions",
+        "topics": [
+          {
+            "id": "7.16",
+            "name": "Joint and marginal distributions",
+            "requires": [
+              "7.9"
+            ]
+          },
+          {
+            "id": "7.17",
+            "name": "Conditional distributions",
+            "requires": [
+              "7.16",
+              "7.5"
+            ]
+          },
+          {
+            "id": "7.18",
+            "name": "Bernoulli distribution",
+            "requires": [
+              "7.9"
+            ]
+          },
+          {
+            "id": "7.19",
+            "name": "Binomial distribution",
+            "requires": [
+              "7.18",
+              "7.2"
+            ]
+          },
+          {
+            "id": "7.20",
+            "name": "Poisson distribution",
+            "requires": [
+              "7.9"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Uniform distribution",
+        "topics": [
+          {
+            "id": "7.21",
+            "name": "Uniform distribution",
+            "requires": [
+              "7.10"
+            ]
+          },
+          {
+            "id": "7.22",
+            "name": "Normal distribution",
+            "requires": [
+              "7.21",
+              "7.13"
+            ]
+          },
+          {
+            "id": "7.23",
+            "name": "Exponential distribution",
+            "requires": [
+              "7.10"
+            ]
+          },
+          {
+            "id": "7.24",
+            "name": "Beta and Gamma distributions",
+            "requires": [
+              "7.10"
+            ]
+          },
+          {
+            "id": "7.25",
+            "name": "Law of large numbers",
+            "requires": [
+              "7.13"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Central limit theorem",
+        "topics": [
+          {
+            "id": "7.26",
+            "name": "Central limit theorem",
+            "requires": [
+              "7.25"
+            ]
+          },
+          {
+            "id": "7.27",
+            "name": "Monte Carlo methods",
+            "requires": [
+              "7.12"
+            ]
+          },
+          {
+            "id": "7.28",
+            "name": "Markov chains",
+            "requires": [
+              "7.5",
+              "6.7"
+            ]
+          },
+          {
+            "id": "7.29",
+            "name": "Stochastic processes",
+            "requires": [
+              "7.28"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "name": "Statistics",
+    "chapters": [
+      {
+        "name": "Descriptive statistics",
+        "topics": [
+          {
+            "id": "8.1",
+            "name": "Descriptive statistics",
+            "requires": [
+              "1.5"
+            ]
+          },
+          {
+            "id": "8.2",
+            "name": "Sampling methods",
+            "requires": [
+              "7.4"
+            ]
+          },
+          {
+            "id": "8.3",
+            "name": "Sampling distributions",
+            "requires": [
+              "8.1",
+              "7.12"
+            ]
+          },
+          {
+            "id": "8.4",
+            "name": "Population parameters",
+            "requires": [
+              "8.2"
+            ]
+          },
+          {
+            "id": "8.5",
+            "name": "Estimation",
+            "requires": [
+              "8.4",
+              "8.1"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Bias and variance of estimators",
+        "topics": [
+          {
+            "id": "8.6",
+            "name": "Bias and variance of estimators",
+            "requires": [
+              "8.3"
+            ]
+          },
+          {
+            "id": "8.7",
+            "name": "Maximum likelihood estimation",
+            "requires": [
+              "8.5",
+              "3.9"
+            ]
+          },
+          {
+            "id": "8.8",
+            "name": "Maximum a posteriori estimation",
+            "requires": [
+              "8.7",
+              "7.7"
+            ]
+          },
+          {
+            "id": "8.9",
+            "name": "Confidence intervals",
+            "requires": [
+              "8.3"
+            ]
+          },
+          {
+            "id": "8.10",
+            "name": "Hypothesis testing",
+            "requires": [
+              "8.9"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "P-values",
+        "topics": [
+          {
+            "id": "8.11",
+            "name": "P-values",
+            "requires": [
+              "8.10"
+            ]
+          },
+          {
+            "id": "8.12",
+            "name": "Statistical significance",
+            "requires": [
+              "8.11"
+            ]
+          },
+          {
+            "id": "8.13",
+            "name": "Effect sizes",
+            "requires": [
+              "8.1"
+            ]
+          },
+          {
+            "id": "8.14",
+            "name": "Statistical power",
+            "requires": [
+              "8.13",
+              "8.10"
+            ]
+          },
+          {
+            "id": "8.15",
+            "name": "Type I and Type II errors",
+            "requires": [
+              "8.10"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "T-tests",
+        "topics": [
+          {
+            "id": "8.16",
+            "name": "T-tests",
+            "requires": [
+              "8.10"
+            ]
+          },
+          {
+            "id": "8.17",
+            "name": "Chi-square tests",
+            "requires": [
+              "8.10"
+            ]
+          },
+          {
+            "id": "8.18",
+            "name": "ANOVA",
+            "requires": [
+              "8.16"
+            ]
+          },
+          {
+            "id": "8.19",
+            "name": "Bootstrapping",
+            "requires": [
+              "8.3"
+            ]
+          },
+          {
+            "id": "8.20",
+            "name": "Bayesian statistics",
+            "requires": [
+              "7.7"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Experimental design",
+        "topics": [
+          {
+            "id": "8.21",
+            "name": "Experimental design",
+            "requires": [
+              "8.2"
+            ]
+          },
+          {
+            "id": "8.22",
+            "name": "A/B testing",
+            "requires": [
+              "8.21",
+              "8.10"
+            ]
+          },
+          {
+            "id": "8.23",
+            "name": "Causal inference",
+            "requires": [
+              "8.21"
+            ]
+          },
+          {
+            "id": "8.24",
+            "name": "Multiple comparisons",
+            "requires": [
+              "8.11"
+            ]
+          },
+          {
+            "id": "8.25",
+            "name": "Statistical interpretation of research papers",
+            "requires": [
+              "8.24",
+              "8.14"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "9",
+    "name": "Regression Analysis",
+    "chapters": [
+      {
+        "name": "Simple linear regression",
+        "topics": [
+          {
+            "id": "9.1",
+            "name": "Simple linear regression",
+            "requires": [
+              "1.6",
+              "8.1"
+            ]
+          },
+          {
+            "id": "9.2",
+            "name": "Multiple linear regression",
+            "requires": [
+              "9.1",
+              "6.7"
+            ]
+          },
+          {
+            "id": "9.3",
+            "name": "Ordinary least squares",
+            "requires": [
+              "9.1"
+            ]
+          },
+          {
+            "id": "9.4",
+            "name": "Geometric interpretation of regression",
+            "requires": [
+              "9.3",
+              "6.26"
+            ]
+          },
+          {
+            "id": "9.5",
+            "name": "Residual analysis",
+            "requires": [
+              "9.3"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Regression assumptions",
+        "topics": [
+          {
+            "id": "9.6",
+            "name": "Regression assumptions",
+            "requires": [
+              "9.5"
+            ]
+          },
+          {
+            "id": "9.7",
+            "name": "R-squared and adjusted R-squared",
+            "requires": [
+              "9.5"
+            ]
+          },
+          {
+            "id": "9.8",
+            "name": "Regression inference",
+            "requires": [
+              "9.6",
+              "8.9"
+            ]
+          },
+          {
+            "id": "9.9",
+            "name": "Multicollinearity",
+            "requires": [
+              "9.2"
+            ]
+          },
+          {
+            "id": "9.10",
+            "name": "Heteroscedasticity",
+            "requires": [
+              "9.6"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Polynomial regression",
+        "topics": [
+          {
+            "id": "9.11",
+            "name": "Polynomial regression",
+            "requires": [
+              "9.2",
+              "1.11"
+            ]
+          },
+          {
+            "id": "9.12",
+            "name": "Logistic regression",
+            "requires": [
+              "9.1",
+              "7.5"
+            ]
+          },
+          {
+            "id": "9.13",
+            "name": "Generalized linear models",
+            "requires": [
+              "9.12"
+            ]
+          },
+          {
+            "id": "9.14",
+            "name": "Ridge regression",
+            "requires": [
+              "9.2",
+              "6.5"
+            ]
+          },
+          {
+            "id": "9.15",
+            "name": "Lasso regression",
+            "requires": [
+              "9.14"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Elastic net",
+        "topics": [
+          {
+            "id": "9.16",
+            "name": "Elastic net",
+            "requires": [
+              "9.15"
+            ]
+          },
+          {
+            "id": "9.17",
+            "name": "Feature selection",
+            "requires": [
+              "9.16"
+            ]
+          },
+          {
+            "id": "9.18",
+            "name": "Model diagnostics",
+            "requires": [
+              "9.6",
+              "9.7"
+            ]
+          },
+          {
+            "id": "9.19",
+            "name": "Time-series regression",
+            "requires": [
+              "9.3",
+              "7.29"
+            ]
+          },
+          {
+            "id": "9.20",
+            "name": "Nonlinear regression",
+            "requires": [
+              "9.3",
+              "10.4"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "name": "Optimization",
+    "chapters": [
+      {
+        "name": "Objective functions",
+        "topics": [
+          {
+            "id": "10.1",
+            "name": "Objective functions",
+            "requires": [
+              "1.13"
+            ]
+          },
+          {
+            "id": "10.2",
+            "name": "Convexity",
+            "requires": [
+              "10.1"
+            ]
+          },
+          {
+            "id": "10.3",
+            "name": "Local and global minima",
+            "requires": [
+              "10.1",
+              "3.9"
+            ]
+          },
+          {
+            "id": "10.4",
+            "name": "Gradient descent",
+            "requires": [
+              "10.1",
+              "3.3"
+            ]
+          },
+          {
+            "id": "10.5",
+            "name": "Stochastic gradient descent",
+            "requires": [
+              "10.4",
+              "7.12"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Mini-batch gradient descent",
+        "topics": [
+          {
+            "id": "10.6",
+            "name": "Mini-batch gradient descent",
+            "requires": [
+              "10.5"
+            ]
+          },
+          {
+            "id": "10.7",
+            "name": "Momentum",
+            "requires": [
+              "10.5"
+            ]
+          },
+          {
+            "id": "10.8",
+            "name": "RMSProp",
+            "requires": [
+              "10.6"
+            ]
+          },
+          {
+            "id": "10.9",
+            "name": "Adam",
+            "requires": [
+              "10.8",
+              "10.7"
+            ]
+          },
+          {
+            "id": "10.10",
+            "name": "AdamW",
+            "requires": [
+              "10.9"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Learning rate schedules",
+        "topics": [
+          {
+            "id": "10.11",
+            "name": "Learning rate schedules",
+            "requires": [
+              "10.5"
+            ]
+          },
+          {
+            "id": "10.12",
+            "name": "Newton's method",
+            "requires": [
+              "10.4",
+              "5.6"
+            ]
+          },
+          {
+            "id": "10.13",
+            "name": "Quasi-Newton methods",
+            "requires": [
+              "10.12"
+            ]
+          },
+          {
+            "id": "10.14",
+            "name": "Constrained optimization",
+            "requires": [
+              "5.11"
+            ]
+          },
+          {
+            "id": "10.15",
+            "name": "Linear programming",
+            "requires": [
+              "10.14"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Convex optimization",
+        "topics": [
+          {
+            "id": "10.16",
+            "name": "Convex optimization",
+            "requires": [
+              "10.2",
+              "10.14"
+            ]
+          },
+          {
+            "id": "10.17",
+            "name": "Duality",
+            "requires": [
+              "10.16"
+            ]
+          },
+          {
+            "id": "10.18",
+            "name": "KKT conditions",
+            "requires": [
+              "10.17"
+            ]
+          },
+          {
+            "id": "10.19",
+            "name": "Numerical stability",
+            "requires": [
+              "10.1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "name": "Machine Learning",
+    "chapters": [
+      {
+        "name": "Supervised learning",
+        "topics": [
+          {
+            "id": "11.1",
+            "name": "Supervised learning",
+            "requires": [
+              "1.13"
+            ]
+          },
+          {
+            "id": "11.2",
+            "name": "Unsupervised learning",
+            "requires": [
+              "6.1"
+            ]
+          },
+          {
+            "id": "11.3",
+            "name": "Semi-supervised learning",
+            "requires": [
+              "11.1",
+              "11.2"
+            ]
+          },
+          {
+            "id": "11.4",
+            "name": "Self-supervised learning",
+            "requires": [
+              "11.1"
+            ]
+          },
+          {
+            "id": "11.5",
+            "name": "Data preprocessing",
+            "requires": [
+              "11.1"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Feature engineering",
+        "topics": [
+          {
+            "id": "11.6",
+            "name": "Feature engineering",
+            "requires": [
+              "11.5"
+            ]
+          },
+          {
+            "id": "11.7",
+            "name": "Train, validation, and test splits",
+            "requires": [
+              "11.1"
+            ]
+          },
+          {
+            "id": "11.8",
+            "name": "Cross-validation",
+            "requires": [
+              "11.7"
+            ]
+          },
+          {
+            "id": "11.9",
+            "name": "Data leakage",
+            "requires": [
+              "11.7"
+            ]
+          },
+          {
+            "id": "11.10",
+            "name": "Bias-variance tradeoff",
+            "requires": [
+              "11.1",
+              "8.6"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Overfitting and underfitting",
+        "topics": [
+          {
+            "id": "11.11",
+            "name": "Overfitting and underfitting",
+            "requires": [
+              "11.7"
+            ]
+          },
+          {
+            "id": "11.12",
+            "name": "Evaluation metrics",
+            "requires": [
+              "11.1",
+              "7.5"
+            ]
+          },
+          {
+            "id": "11.13",
+            "name": "Decision trees",
+            "requires": [
+              "11.1"
+            ]
+          },
+          {
+            "id": "11.14",
+            "name": "Random forests",
+            "requires": [
+              "11.13"
+            ]
+          },
+          {
+            "id": "11.15",
+            "name": "Gradient boosting",
+            "requires": [
+              "11.13",
+              "9.5"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "XGBoost concepts",
+        "topics": [
+          {
+            "id": "11.16",
+            "name": "XGBoost concepts",
+            "requires": [
+              "11.15"
+            ]
+          },
+          {
+            "id": "11.17",
+            "name": "K-nearest neighbors",
+            "requires": [
+              "11.1",
+              "6.5"
+            ]
+          },
+          {
+            "id": "11.18",
+            "name": "Naive Bayes",
+            "requires": [
+              "11.1",
+              "7.7"
+            ]
+          },
+          {
+            "id": "11.19",
+            "name": "Support vector machines",
+            "requires": [
+              "11.1",
+              "10.16"
+            ]
+          },
+          {
+            "id": "11.20",
+            "name": "K-means clustering",
+            "requires": [
+              "11.2",
+              "6.5"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DBSCAN",
+        "topics": [
+          {
+            "id": "11.21",
+            "name": "DBSCAN",
+            "requires": [
+              "11.2"
+            ]
+          },
+          {
+            "id": "11.22",
+            "name": "Hierarchical clustering",
+            "requires": [
+              "11.2"
+            ]
+          },
+          {
+            "id": "11.23",
+            "name": "Dimensionality reduction",
+            "requires": [
+              "11.2",
+              "6.32"
+            ]
+          },
+          {
+            "id": "11.24",
+            "name": "Ensemble learning",
+            "requires": [
+              "11.14",
+              "11.15"
+            ]
+          },
+          {
+            "id": "11.25",
+            "name": "Imbalanced classification",
+            "requires": [
+              "11.12"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Hyperparameter optimization",
+        "topics": [
+          {
+            "id": "11.26",
+            "name": "Hyperparameter optimization",
+            "requires": [
+              "11.8"
+            ]
+          },
+          {
+            "id": "11.27",
+            "name": "Model calibration",
+            "requires": [
+              "11.12"
+            ]
+          },
+          {
+            "id": "11.28",
+            "name": "Uncertainty estimation",
+            "requires": [
+              "11.27"
+            ]
+          },
+          {
+            "id": "11.29",
+            "name": "Explainable AI",
+            "requires": [
+              "11.12"
+            ]
+          },
+          {
+            "id": "11.30",
+            "name": "Model deployment and monitoring",
+            "requires": [
+              "11.12",
+              "11.9"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "name": "Deep Learning",
+    "chapters": [
+      {
+        "name": "Biological inspiration and artificial neurons",
+        "topics": [
+          {
+            "id": "12.1",
+            "name": "Biological inspiration and artificial neurons",
+            "requires": [
+              "6.3",
+              "11.1"
+            ]
+          },
+          {
+            "id": "12.2",
+            "name": "Perceptrons",
+            "requires": [
+              "12.1"
+            ]
+          },
+          {
+            "id": "12.3",
+            "name": "Activation functions",
+            "requires": [
+              "12.1"
+            ]
+          },
+          {
+            "id": "12.4",
+            "name": "Multilayer perceptrons",
+            "requires": [
+              "12.3",
+              "6.7"
+            ]
+          },
+          {
+            "id": "12.5",
+            "name": "Forward propagation",
+            "requires": [
+              "12.3"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Loss functions",
+        "topics": [
+          {
+            "id": "12.6",
+            "name": "Loss functions",
+            "requires": [
+              "12.5",
+              "9.5"
+            ]
+          },
+          {
+            "id": "12.7",
+            "name": "Computational graphs",
+            "requires": [
+              "12.5",
+              "1.14"
+            ]
+          },
+          {
+            "id": "12.8",
+            "name": "Backpropagation",
+            "requires": [
+              "12.5",
+              "3.6"
+            ]
+          },
+          {
+            "id": "12.9",
+            "name": "Automatic differentiation",
+            "requires": [
+              "12.8"
+            ]
+          },
+          {
+            "id": "12.10",
+            "name": "Weight initialization",
+            "requires": [
+              "12.4",
+              "7.13"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Vanishing and exploding gradients",
+        "topics": [
+          {
+            "id": "12.11",
+            "name": "Vanishing and exploding gradients",
+            "requires": [
+              "12.8"
+            ]
+          },
+          {
+            "id": "12.12",
+            "name": "Batch normalization",
+            "requires": [
+              "12.6",
+              "8.1"
+            ]
+          },
+          {
+            "id": "12.13",
+            "name": "Layer normalization",
+            "requires": [
+              "12.12"
+            ]
+          },
+          {
+            "id": "12.14",
+            "name": "Dropout",
+            "requires": [
+              "12.4"
+            ]
+          },
+          {
+            "id": "12.15",
+            "name": "Regularization",
+            "requires": [
+              "12.14"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Convolutional neural networks",
+        "topics": [
+          {
+            "id": "12.16",
+            "name": "Convolutional neural networks",
+            "requires": [
+              "12.4"
+            ]
+          },
+          {
+            "id": "12.17",
+            "name": "Pooling",
+            "requires": [
+              "12.16"
+            ]
+          },
+          {
+            "id": "12.18",
+            "name": "ResNet architectures",
+            "requires": [
+              "12.16",
+              "12.8"
+            ]
+          },
+          {
+            "id": "12.19",
+            "name": "Recurrent neural networks",
+            "requires": [
+              "12.5"
+            ]
+          },
+          {
+            "id": "12.20",
+            "name": "LSTMs and GRUs",
+            "requires": [
+              "12.19"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Embeddings",
+        "topics": [
+          {
+            "id": "12.21",
+            "name": "Embeddings",
+            "requires": [
+              "6.7"
+            ]
+          },
+          {
+            "id": "12.22",
+            "name": "Attention mechanisms",
+            "requires": [
+              "12.21",
+              "6.3"
+            ]
+          },
+          {
+            "id": "12.23",
+            "name": "Transformers",
+            "requires": [
+              "12.22"
+            ]
+          },
+          {
+            "id": "12.24",
+            "name": "Positional encoding",
+            "requires": [
+              "12.23"
+            ]
+          },
+          {
+            "id": "12.25",
+            "name": "Vision transformers",
+            "requires": [
+              "12.23",
+              "12.16"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Autoencoders",
+        "topics": [
+          {
+            "id": "12.26",
+            "name": "Autoencoders",
+            "requires": [
+              "12.5"
+            ]
+          },
+          {
+            "id": "12.27",
+            "name": "Variational autoencoders",
+            "requires": [
+              "12.26",
+              "15.5"
+            ]
+          },
+          {
+            "id": "12.28",
+            "name": "Generative adversarial networks",
+            "requires": [
+              "12.6"
+            ]
+          },
+          {
+            "id": "12.29",
+            "name": "Diffusion models",
+            "requires": [
+              "12.6",
+              "7.22"
+            ]
+          },
+          {
+            "id": "12.30",
+            "name": "Graph neural networks",
+            "requires": [
+              "12.4",
+              "16.8"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Contrastive learning",
+        "topics": [
+          {
+            "id": "12.31",
+            "name": "Contrastive learning",
+            "requires": [
+              "12.21"
+            ]
+          },
+          {
+            "id": "12.32",
+            "name": "Transfer learning",
+            "requires": [
+              "12.4"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "name": "Reinforcement Learning",
+    "chapters": [
+      {
+        "name": "Agents and environments",
+        "topics": [
+          {
+            "id": "13.1",
+            "name": "Agents and environments",
+            "requires": [
+              "7.4"
+            ]
+          },
+          {
+            "id": "13.2",
+            "name": "States, actions, and rewards",
+            "requires": [
+              "13.1"
+            ]
+          },
+          {
+            "id": "13.3",
+            "name": "Policies",
+            "requires": [
+              "7.4"
+            ]
+          },
+          {
+            "id": "13.4",
+            "name": "Return",
+            "requires": [
+              "13.3",
+              "7.12"
+            ]
+          },
+          {
+            "id": "13.5",
+            "name": "Discount factors",
+            "requires": [
+              "13.4"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Multi-armed bandits",
+        "topics": [
+          {
+            "id": "13.6",
+            "name": "Multi-armed bandits",
+            "requires": [
+              "7.12"
+            ]
+          },
+          {
+            "id": "13.7",
+            "name": "Exploration versus exploitation",
+            "requires": [
+              "13.6"
+            ]
+          },
+          {
+            "id": "13.8",
+            "name": "Markov decision processes",
+            "requires": [
+              "13.3",
+              "7.28"
+            ]
+          },
+          {
+            "id": "13.9",
+            "name": "State-value functions",
+            "requires": [
+              "13.4"
+            ]
+          },
+          {
+            "id": "13.10",
+            "name": "Action-value functions",
+            "requires": [
+              "13.9"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Bellman equations",
+        "topics": [
+          {
+            "id": "13.11",
+            "name": "Bellman equations",
+            "requires": [
+              "13.4"
+            ]
+          },
+          {
+            "id": "13.12",
+            "name": "Bellman optimality equations",
+            "requires": [
+              "13.11"
+            ]
+          },
+          {
+            "id": "13.13",
+            "name": "Dynamic programming",
+            "requires": [
+              "13.12",
+              "16.15"
+            ]
+          },
+          {
+            "id": "13.14",
+            "name": "Policy evaluation",
+            "requires": [
+              "13.13"
+            ]
+          },
+          {
+            "id": "13.15",
+            "name": "Policy iteration",
+            "requires": [
+              "13.14"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Value iteration",
+        "topics": [
+          {
+            "id": "13.16",
+            "name": "Value iteration",
+            "requires": [
+              "13.13"
+            ]
+          },
+          {
+            "id": "13.17",
+            "name": "Monte Carlo learning",
+            "requires": [
+              "13.9",
+              "7.27"
+            ]
+          },
+          {
+            "id": "13.18",
+            "name": "Temporal difference learning",
+            "requires": [
+              "13.9"
+            ]
+          },
+          {
+            "id": "13.19",
+            "name": "SARSA",
+            "requires": [
+              "13.18"
+            ]
+          },
+          {
+            "id": "13.20",
+            "name": "Q-learning",
+            "requires": [
+              "13.11"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Eligibility traces",
+        "topics": [
+          {
+            "id": "13.21",
+            "name": "Eligibility traces",
+            "requires": [
+              "13.18"
+            ]
+          },
+          {
+            "id": "13.22",
+            "name": "Function approximation",
+            "requires": [
+              "13.10",
+              "9.1"
+            ]
+          },
+          {
+            "id": "13.23",
+            "name": "Deep Q-networks",
+            "requires": [
+              "13.20",
+              "12.8"
+            ]
+          },
+          {
+            "id": "13.24",
+            "name": "Double DQN",
+            "requires": [
+              "13.23"
+            ]
+          },
+          {
+            "id": "13.25",
+            "name": "Dueling DQN",
+            "requires": [
+              "13.23"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Experience replay",
+        "topics": [
+          {
+            "id": "13.26",
+            "name": "Experience replay",
+            "requires": [
+              "13.23"
+            ]
+          },
+          {
+            "id": "13.27",
+            "name": "Policy gradient methods",
+            "requires": [
+              "13.4",
+              "5.4"
+            ]
+          },
+          {
+            "id": "13.28",
+            "name": "REINFORCE",
+            "requires": [
+              "13.27"
+            ]
+          },
+          {
+            "id": "13.29",
+            "name": "Actor-critic methods",
+            "requires": [
+              "13.27",
+              "13.18"
+            ]
+          },
+          {
+            "id": "13.30",
+            "name": "Advantage estimation",
+            "requires": [
+              "13.29"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Generalized advantage estimation",
+        "topics": [
+          {
+            "id": "13.31",
+            "name": "Generalized advantage estimation",
+            "requires": [
+              "13.30"
+            ]
+          },
+          {
+            "id": "13.32",
+            "name": "A2C and A3C",
+            "requires": [
+              "13.30"
+            ]
+          },
+          {
+            "id": "13.33",
+            "name": "Proximal policy optimization",
+            "requires": [
+              "13.30"
+            ]
+          },
+          {
+            "id": "13.34",
+            "name": "TRPO",
+            "requires": [
+              "13.27",
+              "15.5"
+            ]
+          },
+          {
+            "id": "13.35",
+            "name": "DDPG",
+            "requires": [
+              "13.29"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "TD3",
+        "topics": [
+          {
+            "id": "13.36",
+            "name": "TD3",
+            "requires": [
+              "13.35"
+            ]
+          },
+          {
+            "id": "13.37",
+            "name": "Soft actor-critic",
+            "requires": [
+              "13.29",
+              "15.2"
+            ]
+          },
+          {
+            "id": "13.38",
+            "name": "Model-based reinforcement learning",
+            "requires": [
+              "13.8"
+            ]
+          },
+          {
+            "id": "13.39",
+            "name": "Offline reinforcement learning",
+            "requires": [
+              "13.20"
+            ]
+          },
+          {
+            "id": "13.40",
+            "name": "Multi-agent reinforcement learning",
+            "requires": [
+              "13.8"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "MAPPO",
+        "topics": [
+          {
+            "id": "13.41",
+            "name": "MAPPO",
+            "requires": [
+              "13.40",
+              "13.33"
+            ]
+          },
+          {
+            "id": "13.42",
+            "name": "Inverse reinforcement learning",
+            "requires": [
+              "13.8"
+            ]
+          },
+          {
+            "id": "13.43",
+            "name": "Imitation learning",
+            "requires": [
+              "13.3",
+              "11.1"
+            ]
+          },
+          {
+            "id": "13.44",
+            "name": "Reward shaping",
+            "requires": [
+              "13.8"
+            ]
+          },
+          {
+            "id": "13.45",
+            "name": "Reward hacking",
+            "requires": [
+              "13.44"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Curriculum learning",
+        "topics": [
+          {
+            "id": "13.46",
+            "name": "Curriculum learning",
+            "requires": [
+              "13.3"
+            ]
+          },
+          {
+            "id": "13.47",
+            "name": "Generalization",
+            "requires": [
+              "13.3",
+              "11.11"
+            ]
+          },
+          {
+            "id": "13.48",
+            "name": "Partial observability",
+            "requires": [
+              "13.1"
+            ]
+          },
+          {
+            "id": "13.49",
+            "name": "POMDPs",
+            "requires": [
+              "13.48",
+              "13.8"
+            ]
+          },
+          {
+            "id": "13.50",
+            "name": "Hierarchical reinforcement learning",
+            "requires": [
+              "13.8"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Distributional reinforcement learning",
+        "topics": [
+          {
+            "id": "13.51",
+            "name": "Distributional reinforcement learning",
+            "requires": [
+              "13.10",
+              "7.11"
+            ]
+          },
+          {
+            "id": "13.52",
+            "name": "Reinforcement learning from human feedback",
+            "requires": [
+              "13.33",
+              "14.12"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "name": "Large Language Models and Generative AI",
+    "chapters": [
+      {
+        "name": "Tokenization",
+        "topics": [
+          {
+            "id": "14.1",
+            "name": "Tokenization",
+            "requires": [
+              "16.4"
+            ]
+          },
+          {
+            "id": "14.2",
+            "name": "Byte pair encoding",
+            "requires": [
+              "14.1"
+            ]
+          },
+          {
+            "id": "14.3",
+            "name": "Embedding spaces",
+            "requires": [
+              "14.1",
+              "12.21"
+            ]
+          },
+          {
+            "id": "14.4",
+            "name": "Self-attention",
+            "requires": [
+              "14.3",
+              "12.22"
+            ]
+          },
+          {
+            "id": "14.5",
+            "name": "Multi-head attention",
+            "requires": [
+              "14.4"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Query, key, and value matrices",
+        "topics": [
+          {
+            "id": "14.6",
+            "name": "Query, key, and value matrices",
+            "requires": [
+              "14.4",
+              "6.7"
+            ]
+          },
+          {
+            "id": "14.7",
+            "name": "Transformer encoders and decoders",
+            "requires": [
+              "14.5",
+              "14.6"
+            ]
+          },
+          {
+            "id": "14.8",
+            "name": "Autoregressive modeling",
+            "requires": [
+              "14.7"
+            ]
+          },
+          {
+            "id": "14.9",
+            "name": "Language modeling objectives",
+            "requires": [
+              "14.8",
+              "15.4"
+            ]
+          },
+          {
+            "id": "14.10",
+            "name": "Pretraining",
+            "requires": [
+              "14.9"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Fine-tuning",
+        "topics": [
+          {
+            "id": "14.11",
+            "name": "Fine-tuning",
+            "requires": [
+              "14.10"
+            ]
+          },
+          {
+            "id": "14.12",
+            "name": "Instruction tuning",
+            "requires": [
+              "14.11"
+            ]
+          },
+          {
+            "id": "14.13",
+            "name": "LoRA and parameter-efficient fine-tuning",
+            "requires": [
+              "14.11",
+              "6.19"
+            ]
+          },
+          {
+            "id": "14.14",
+            "name": "Quantization",
+            "requires": [
+              "6.7"
+            ]
+          },
+          {
+            "id": "14.15",
+            "name": "Sampling strategies",
+            "requires": [
+              "14.9"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Temperature",
+        "topics": [
+          {
+            "id": "14.16",
+            "name": "Temperature",
+            "requires": [
+              "14.15"
+            ]
+          },
+          {
+            "id": "14.17",
+            "name": "Top-k and top-p sampling",
+            "requires": [
+              "14.16"
+            ]
+          },
+          {
+            "id": "14.18",
+            "name": "Preference optimization",
+            "requires": [
+              "14.12"
+            ]
+          },
+          {
+            "id": "14.19",
+            "name": "RLHF",
+            "requires": [
+              "14.18",
+              "13.33"
+            ]
+          },
+          {
+            "id": "14.20",
+            "name": "DPO",
+            "requires": [
+              "14.18",
+              "15.5"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "GRPO",
+        "topics": [
+          {
+            "id": "14.21",
+            "name": "GRPO",
+            "requires": [
+              "14.18",
+              "13.27"
+            ]
+          },
+          {
+            "id": "14.22",
+            "name": "Retrieval-augmented generation",
+            "requires": [
+              "14.3",
+              "11.17"
+            ]
+          },
+          {
+            "id": "14.23",
+            "name": "Vector databases",
+            "requires": [
+              "14.3"
+            ]
+          },
+          {
+            "id": "14.24",
+            "name": "Mixture of experts",
+            "requires": [
+              "14.7"
+            ]
+          },
+          {
+            "id": "14.25",
+            "name": "Inference optimization",
+            "requires": [
+              "14.7"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "KV caching",
+        "topics": [
+          {
+            "id": "14.26",
+            "name": "KV caching",
+            "requires": [
+              "14.25"
+            ]
+          },
+          {
+            "id": "14.27",
+            "name": "AI agents",
+            "requires": [
+              "14.7"
+            ]
+          },
+          {
+            "id": "14.28",
+            "name": "Tool use",
+            "requires": [
+              "14.27"
+            ]
+          },
+          {
+            "id": "14.29",
+            "name": "Evaluation",
+            "requires": [
+              "14.9",
+              "11.12"
+            ]
+          },
+          {
+            "id": "14.30",
+            "name": "Hallucinations and reliability",
+            "requires": [
+              "14.29",
+              "14.22"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "name": "Information Theory",
+    "chapters": [
+      {
+        "name": "Information and uncertainty",
+        "topics": [
+          {
+            "id": "15.1",
+            "name": "Information and uncertainty",
+            "requires": [
+              "7.12",
+              "1.4"
+            ]
+          },
+          {
+            "id": "15.2",
+            "name": "Shannon entropy",
+            "requires": [
+              "15.1"
+            ]
+          },
+          {
+            "id": "15.3",
+            "name": "Joint and conditional entropy",
+            "requires": [
+              "15.2",
+              "7.16"
+            ]
+          },
+          {
+            "id": "15.4",
+            "name": "Cross-entropy",
+            "requires": [
+              "15.2"
+            ]
+          },
+          {
+            "id": "15.5",
+            "name": "KL divergence",
+            "requires": [
+              "15.4"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Mutual information",
+        "topics": [
+          {
+            "id": "15.6",
+            "name": "Mutual information",
+            "requires": [
+              "15.3"
+            ]
+          },
+          {
+            "id": "15.7",
+            "name": "Jensen-Shannon divergence",
+            "requires": [
+              "15.5"
+            ]
+          },
+          {
+            "id": "15.8",
+            "name": "Maximum entropy principle",
+            "requires": [
+              "15.2"
+            ]
+          },
+          {
+            "id": "15.9",
+            "name": "Information gain",
+            "requires": [
+              "15.3"
+            ]
+          },
+          {
+            "id": "15.10",
+            "name": "Compression",
+            "requires": [
+              "15.2"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Minimum description length",
+        "topics": [
+          {
+            "id": "15.11",
+            "name": "Minimum description length",
+            "requires": [
+              "15.10"
+            ]
+          },
+          {
+            "id": "15.12",
+            "name": "Applications to machine learning and reinforcement learning",
+            "requires": [
+              "15.5"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "name": "Computer Science and Algorithms",
+    "chapters": [
+      {
+        "name": "Computational complexity",
+        "topics": [
+          {
+            "id": "16.1",
+            "name": "Computational complexity",
+            "requires": [
+              "1.13"
+            ]
+          },
+          {
+            "id": "16.2",
+            "name": "Big O notation",
+            "requires": [
+              "16.1"
+            ]
+          },
+          {
+            "id": "16.3",
+            "name": "Recursion",
+            "requires": [
+              "1.13"
+            ]
+          },
+          {
+            "id": "16.4",
+            "name": "Arrays and linked lists",
+            "requires": [
+              "1.1"
+            ]
+          },
+          {
+            "id": "16.5",
+            "name": "Stacks and queues",
+            "requires": [
+              "16.4"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Hash tables",
+        "topics": [
+          {
+            "id": "16.6",
+            "name": "Hash tables",
+            "requires": [
+              "16.4"
+            ]
+          },
+          {
+            "id": "16.7",
+            "name": "Trees",
+            "requires": [
+              "16.3"
+            ]
+          },
+          {
+            "id": "16.8",
+            "name": "Graphs",
+            "requires": [
+              "16.7"
+            ]
+          },
+          {
+            "id": "16.9",
+            "name": "Searching",
+            "requires": [
+              "16.4"
+            ]
+          },
+          {
+            "id": "16.10",
+            "name": "Sorting",
+            "requires": [
+              "16.9"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Breadth-first search",
+        "topics": [
+          {
+            "id": "16.11",
+            "name": "Breadth-first search",
+            "requires": [
+              "16.8",
+              "16.5"
+            ]
+          },
+          {
+            "id": "16.12",
+            "name": "Depth-first search",
+            "requires": [
+              "16.8",
+              "16.3"
+            ]
+          },
+          {
+            "id": "16.13",
+            "name": "Dijkstra's algorithm",
+            "requires": [
+              "16.11"
+            ]
+          },
+          {
+            "id": "16.14",
+            "name": "A* search",
+            "requires": [
+              "16.13"
+            ]
+          },
+          {
+            "id": "16.15",
+            "name": "Dynamic programming",
+            "requires": [
+              "16.3"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Greedy algorithms",
+        "topics": [
+          {
+            "id": "16.16",
+            "name": "Greedy algorithms",
+            "requires": [
+              "16.1"
+            ]
+          },
+          {
+            "id": "16.17",
+            "name": "Divide and conquer",
+            "requires": [
+              "16.3"
+            ]
+          },
+          {
+            "id": "16.18",
+            "name": "Computational complexity classes",
+            "requires": [
+              "16.2",
+              "2.14"
+            ]
+          },
+          {
+            "id": "16.19",
+            "name": "P versus NP",
+            "requires": [
+              "16.18"
+            ]
+          },
+          {
+            "id": "16.20",
+            "name": "Parallel programming",
+            "requires": [
+              "16.2"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "GPU computing",
+        "topics": [
+          {
+            "id": "16.21",
+            "name": "GPU computing",
+            "requires": [
+              "16.20"
+            ]
+          },
+          {
+            "id": "16.22",
+            "name": "CUDA fundamentals",
+            "requires": [
+              "16.21"
+            ]
+          },
+          {
+            "id": "16.23",
+            "name": "Memory management",
+            "requires": [
+              "16.4"
+            ]
+          },
+          {
+            "id": "16.24",
+            "name": "Numerical computing",
+            "requires": [
+              "1.2"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "name": "Advanced Mathematics",
+    "chapters": [
+      {
+        "name": "Discrete mathematics",
+        "topics": [
+          {
+            "id": "17.1",
+            "name": "Discrete mathematics",
+            "requires": [
+              "2.7"
+            ]
+          },
+          {
+            "id": "17.2",
+            "name": "Combinatorics",
+            "requires": [
+              "17.1",
+              "7.1"
+            ]
+          },
+          {
+            "id": "17.3",
+            "name": "Graph theory",
+            "requires": [
+              "17.1"
+            ]
+          },
+          {
+            "id": "17.4",
+            "name": "Real analysis",
+            "requires": [
+              "2.14",
+              "3.1"
+            ]
+          },
+          {
+            "id": "17.5",
+            "name": "Metric spaces",
+            "requires": [
+              "17.4",
+              "6.5"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Measure theory",
+        "topics": [
+          {
+            "id": "17.6",
+            "name": "Measure theory",
+            "requires": [
+              "17.4"
+            ]
+          },
+          {
+            "id": "17.7",
+            "name": "Abstract algebra",
+            "requires": [
+              "17.1"
+            ]
+          },
+          {
+            "id": "17.8",
+            "name": "Numerical analysis",
+            "requires": [
+              "6.7",
+              "3.10"
+            ]
+          },
+          {
+            "id": "17.9",
+            "name": "Differential equations",
+            "requires": [
+              "3.13"
+            ]
+          },
+          {
+            "id": "17.10",
+            "name": "Dynamical systems",
+            "requires": [
+              "17.9"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Stochastic calculus",
+        "topics": [
+          {
+            "id": "17.11",
+            "name": "Stochastic calculus",
+            "requires": [
+              "17.9",
+              "7.29"
+            ]
+          },
+          {
+            "id": "17.12",
+            "name": "Fourier analysis",
+            "requires": [
+              "4.9"
+            ]
+          },
+          {
+            "id": "17.13",
+            "name": "Laplace transforms",
+            "requires": [
+              "4.5"
+            ]
+          },
+          {
+            "id": "17.14",
+            "name": "Functional analysis",
+            "requires": [
+              "17.5",
+              "6.14"
+            ]
+          },
+          {
+            "id": "17.15",
+            "name": "Mathematical foundations of machine learning",
+            "requires": [
+              "17.14",
+              "11.10"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "name": "Scientific Research and Experimental Reasoning",
+    "chapters": [
+      {
+        "name": "Scientific method",
+        "topics": [
+          {
+            "id": "18.1",
+            "name": "Scientific method",
+            "requires": []
+          },
+          {
+            "id": "18.2",
+            "name": "Constructing research hypotheses",
+            "requires": [
+              "18.1"
+            ]
+          },
+          {
+            "id": "18.3",
+            "name": "Reading academic papers",
+            "requires": [
+              "18.1"
+            ]
+          },
+          {
+            "id": "18.4",
+            "name": "Reproducing experiments",
+            "requires": [
+              "18.3",
+              "11.7"
+            ]
+          },
+          {
+            "id": "18.5",
+            "name": "Literature reviews",
+            "requires": [
+              "18.3"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Designing controlled experiments",
+        "topics": [
+          {
+            "id": "18.6",
+            "name": "Designing controlled experiments",
+            "requires": [
+              "18.2",
+              "8.21"
+            ]
+          },
+          {
+            "id": "18.7",
+            "name": "Ablation studies",
+            "requires": [
+              "18.6"
+            ]
+          },
+          {
+            "id": "18.8",
+            "name": "Baseline comparisons",
+            "requires": [
+              "18.6"
+            ]
+          },
+          {
+            "id": "18.9",
+            "name": "Random seeds and reproducibility",
+            "requires": [
+              "18.4"
+            ]
+          },
+          {
+            "id": "18.10",
+            "name": "Statistical significance in ML research",
+            "requires": [
+              "8.10",
+              "18.9"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Confidence intervals across experiments",
+        "topics": [
+          {
+            "id": "18.11",
+            "name": "Confidence intervals across experiments",
+            "requires": [
+              "8.9",
+              "18.9"
+            ]
+          },
+          {
+            "id": "18.12",
+            "name": "Avoiding cherry-picking",
+            "requires": [
+              "18.6"
+            ]
+          },
+          {
+            "id": "18.13",
+            "name": "Scientific visualization",
+            "requires": [
+              "8.1"
+            ]
+          },
+          {
+            "id": "18.14",
+            "name": "Writing research papers",
+            "requires": [
+              "18.3",
+              "18.6"
+            ]
+          },
+          {
+            "id": "18.15",
+            "name": "LaTeX",
+            "requires": [
+              "18.14"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Peer review",
+        "topics": [
+          {
+            "id": "18.16",
+            "name": "Peer review",
+            "requires": [
+              "18.14"
+            ]
+          },
+          {
+            "id": "18.17",
+            "name": "Identifying research gaps",
+            "requires": [
+              "18.5"
+            ]
+          },
+          {
+            "id": "18.18",
+            "name": "Developing novel research questions",
+            "requires": [
+              "18.17",
+              "18.2"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

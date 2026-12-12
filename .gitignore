@@ -1,0 +1,10 @@
+node_modules
+.next
+public/vs
+public/pyodide
+*.tsbuildinfo
+test-results
+public/axiom-source.zip
+out
+.npmrc
+next-env.d.ts
