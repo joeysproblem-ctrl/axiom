@@ -555,3 +555,14 @@
     animation: none;
   }
 }
+@media (max-height: 355px) and (min-width: 545px) {
+  .jil .town-dialog:has(.game-title) {
+    max-height: 95dvh;
+  }
+  .sheet:has(.game-title) .sheet-nav {
+    padding-block: 3px;
+  }
+  .sheet:has(.game-title) {
+    padding-bottom: 10px;
+  }
+}
