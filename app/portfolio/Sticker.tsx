@@ -98,7 +98,20 @@ export function Sticker({
           <path d="M29 26L31 24" stroke="#fff4ef" strokeWidth="5" />
         </g>
       )}
-      {type === "paper" && (
+      {type === "sweater" && (
+        <g transform="rotate(8 40 36)">
+          <path
+            d="M27 8Q40 18 53 8L66 15L77 47L63 54L57 35V64H23V35L17 54L3 47L14 15Z"
+            fill="#78d8cc"
+          />
+          <path
+            d="M27 8Q40 34 53 8M23 56H57M7 39L20 46M60 46L73 39"
+            fill="none"
+          />
+          <path d="M40 48C14 32 36 23 40 33C45 23 66 32 40 48" fill="#ff83ac" />
+        </g>
+      )}
+      {(type === "paper" || type === "fold") && (
         <g>
           <path
             d="M25 45L13 23L6 26L14 15L33 34L59 9L52 37L76 24L44 52Z"
@@ -123,7 +136,7 @@ export function Sticker({
           />
         </g>
       )}
-      {type === "trophy" && (
+      {(type === "trophy" || type === "hall") && (
         <g>
           <path
             d="M19 14H6Q5 36 32 38M61 14H74Q75 36 48 38"

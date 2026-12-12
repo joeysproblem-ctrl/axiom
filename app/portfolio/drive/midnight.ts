@@ -47,6 +47,26 @@ export function midnight() {
         c.fillRect(x - 5, y - 1, 10, 2);
       }
     }
+    // A second paper bird, this one stitched into the sky.
+    const bird = [
+      [291, 171],
+      [314, 146],
+      [343, 181],
+      [364, 95],
+      [398, 168],
+      [466, 128],
+      [386, 206],
+      [343, 181],
+    ];
+    c.beginPath();
+    for (const [x, y] of bird) {
+      c.lineTo(x, y);
+      glow(x, y, 18, "#80eaff99");
+    }
+    c.strokeStyle = "#b6f5ffac";
+    c.lineWidth = 2;
+    c.stroke();
+    for (const [x, y] of bird) dot(x, y, 4.6, "#fff9c9");
     const skyLight = c.createLinearGradient(195, 57, 675, 219);
     skyLight.addColorStop(0, "#fffdc700");
     skyLight.addColorStop(1, "#fffde9");

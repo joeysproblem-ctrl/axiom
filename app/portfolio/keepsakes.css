@@ -1,0 +1,510 @@
+/* Project the prop centers through the same cover crop as the stills. */
+.still-room .spot-fold {
+  left: calc(50% + max(6.73vw, 11.96dvh));
+  top: calc(50% - max(15.52dvh, 8.73vw));
+}
+.still-room .spot-story {
+  left: calc(50% + max(15.42vw, 20.56dvh));
+  top: calc(50% + max(6.32dvh, 4.74vw));
+}
+.still-room .spot-hall {
+  left: calc(50% - max(2.47vw, 3.29dvh));
+  top: max(15%, calc(50% - max(27.58dvh, 20.69vw)));
+}
+.still-room .spot-sweater {
+  left: calc(50% + max(17.13vw, 22.84dvh));
+  top: min(80%, calc(50% + max(19.53dvh, 14.65vw)));
+}
+@media (max-aspect-ratio: 4/5) {
+  .still-room .spot-fold {
+    left: calc(50% + max(19.25vw, 8.89dvh));
+    top: calc(50% - max(11.54dvh, 24.97vw));
+  }
+  .still-room .spot-story {
+    left: calc(50% + max(30vw, 13.86dvh));
+    top: calc(50% + max(3.86dvh, 8.36vw));
+  }
+  .still-room .spot-hall {
+    left: calc(50% - max(4.73vw, 2.19dvh));
+    top: calc(50% - max(18.68dvh, 40.44vw));
+  }
+  .still-room .spot-sweater {
+    left: calc(50% + max(30.42vw, 14.06dvh));
+    top: calc(50% + max(10.83dvh, 23.44vw));
+  }
+}
+.jil .joey-room .keepsake-spot {
+  width: clamp(52px, 11vmin, 125px);
+  height: clamp(56px, 13vmin, 142px);
+  border-radius: 42%;
+}
+.jil .joey-room .spot-hall {
+  width: clamp(74px, 14vmin, 165px);
+  height: clamp(83px, 16vmin, 182px);
+}
+.jil .joey-room .spot-sweater {
+  width: clamp(94px, 19vmin, 254px);
+  height: clamp(72px, 13vmin, 158px);
+}
+.jil .joey-room[data-view="2"] .spot-sweater {
+  width: clamp(96px, 26vmin, 292px);
+  height: clamp(76px, 17vmin, 184px);
+}
+.jil .joey-room[data-view="2"] .spot-hall span {
+  bottom: auto;
+  top: 90%;
+}
+@media (min-aspect-ratio: 3/2) {
+  .jil .joey-room[data-view="2"] .room-header h1 {
+    left: 28%;
+    font-size: min(3.2vw, 48px);
+  }
+  .jil .joey-room[data-view="2"] .spot-hall {
+    width: clamp(62px, 18vmin, 194px);
+    height: clamp(65px, 21vmin, 210px);
+  }
+}
+.jil .keepsake-spot:after {
+  font-size: 18px;
+  color: #fff;
+  text-shadow:
+    0 0 5px #de6796,
+    0 1px 2px #b14474;
+  top: -6px;
+  right: -4px;
+}
+.keepsake-spot span {
+  position: absolute;
+  bottom: 96%;
+  white-space: nowrap;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid;
+  padding: 5px 10px;
+  font: 16px Lilita;
+  border-radius: 14px;
+  box-shadow: 0 3px var(--ink);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+.spot-story span,
+.spot-sweater span {
+  right: 0;
+}
+.jil .keepsake-spot:is(:focus-visible, :hover) {
+  z-index: 1;
+  background: #fff8cf20;
+  box-shadow:
+    0 0 28px 8px #fff9c660,
+    inset 0 0 13px #fffad980;
+}
+.keepsake-spot:is(:focus-visible, :hover) span {
+  opacity: 1;
+}
+.jil .keepsake-spot:focus-visible {
+  outline-color: #fff6aa;
+}
+.joey-room .room-items footer {
+  /* Returning focus to a keepsake must never cover a dock button. */
+  z-index: 2;
+}
+@media (max-height: 555px) and (orientation: landscape) {
+  .jil .joey-room[data-view="2"] .spot-sweater {
+    margin-top: -5dvh;
+    width: 78px;
+    height: 44px;
+  }
+}
+.window-dust {
+  position: absolute;
+  inset: 12% 10% 11% 7%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    #fff9bf10 31%,
+    #fff7c91c 39%,
+    transparent 43%
+  );
+  mask-image: radial-gradient(ellipse closest-side, #000 38%, transparent);
+}
+.midnight .window-dust {
+  display: none;
+}
+.window-dust i {
+  position: absolute;
+  border-radius: 50%;
+  width: 3px;
+  height: 3px;
+  background: #fffadd;
+  box-shadow: 0 0 6px 1px #fff3ab;
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .window-dust i {
+    animation: dust-float 11s ease-in-out infinite alternate;
+  }
+  .window-dust i:nth-child(even) {
+    animation-duration: 7s;
+  }
+  @keyframes dust-float {
+    from {
+      transform: translate(12px, -34px);
+      opacity: 0.08;
+    }
+    55% {
+      opacity: 0.96;
+    }
+    to {
+      transform: translate(-38px, 67px);
+      opacity: 0.13;
+    }
+  }
+  .dream-paper,
+  .os-paper {
+    animation: turn-sheet 0.26s ease-out;
+  }
+  @keyframes turn-sheet {
+    from {
+      opacity: 0.48;
+      transform: translateY(5px) rotate(-1deg);
+    }
+  }
+}
+
+.jil
+  .keepsake:is(
+    .keepsake-story,
+    .keepsake-sweater,
+    .keepsake-fold,
+    .keepsake-hall,
+    .keepsake-pc
+  ) {
+  width: min(594px, 94vw);
+}
+#keepsake-heading:focus {
+  outline: none;
+}
+.journal-turn,
+.fold-grid > div,
+.os-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.journal-turn {
+  margin-bottom: 20px;
+  font-size: 15px;
+  font-weight: 850;
+}
+.jil .journal-turn button,
+.jil .fold-grid button {
+  background: #ffced7;
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 2px var(--ink);
+  border-radius: 13px;
+  gap: 2px;
+  padding: 7px 11px;
+  font: 16px Lilita;
+  min-height: 38px;
+}
+.jil .journal-turn button:disabled {
+  opacity: 0.48;
+}
+.dream-paper {
+  position: relative;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 17px,
+      #ffbacd 17px 18px,
+      transparent 18px
+    ),
+    #fffdf1;
+  border-radius: 4px 10px 14px 4px;
+  box-shadow:
+    0 2px 1px #dcb4ae,
+    0 6px #fff9e3,
+    0 8px 1px #e4bca9;
+  margin: 10px 0 24px;
+  padding: 23px 19px 19px 30px;
+}
+.dream-paper:before,
+.silver-award:before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 39%;
+  width: 74px;
+  height: 21px;
+  background: repeating-linear-gradient(
+    45deg,
+    #ffadc4aa 0 6px,
+    #ffd2d9ba 6px 12px
+  );
+  transform: rotate(-5deg);
+}
+.dream-paper > svg {
+  float: right;
+  width: clamp(52px, 12vw, 81px);
+  transform: rotate(9deg);
+  margin: -3px -5px 0 9px;
+  filter: drop-shadow(1px 3px #dd97b688);
+}
+.jil .dream-paper h2 {
+  color: #863465;
+  font: 25px/26px Lilita;
+  margin: 0 0 13px;
+}
+.jil .dream-paper p {
+  background: repeating-linear-gradient(transparent 0 25px, #d4e3f1 25px 26px);
+  font-size: 16px;
+  line-height: 26px;
+  color: #503650;
+  margin: 0 0 13px;
+}
+.dream-paper strong {
+  display: block;
+  font: 19px/1.45 JilScript;
+  color: #a33560;
+  text-align: right;
+}
+.jil .pocket-paper:before {
+  background: repeating-linear-gradient(
+    45deg,
+    #95e6dfb5 0 6px,
+    #c5fbf5bf 6px 12px
+  );
+}
+.jil .os-bar {
+  background: #402753;
+  padding: 9px 13px;
+  font: 17px Lilita;
+  color: #c8fff2;
+  border-radius: 16px 16px 0 0;
+}
+.jil .os-bar button {
+  background: #ff9fbd;
+  padding: 7px 10px;
+  color: var(--ink);
+  font: 16px Lilita;
+  border-radius: 11px;
+  white-space: nowrap;
+  gap: 5px;
+}
+.jil .joey-system .os-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  background: #dbcef5;
+  border: 2px solid #402753;
+  border-radius: 0 0 16px 16px;
+  padding: 9px;
+  box-shadow: 0 3px #402753;
+}
+.jil .joey-system .os-tabs button {
+  padding: 7px;
+  min-height: 45px;
+  gap: 6px;
+  font-size: 16px;
+  line-height: 1;
+  background: #fff8eb;
+  text-wrap: balance;
+  box-shadow: 0 2px #a47eae;
+}
+.os-tabs svg {
+  flex-shrink: 0;
+}
+.jil .joey-system .os-tabs [aria-pressed="true"] {
+  color: var(--ink);
+  background: #84eadd;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.os-paper {
+  background: #fffcf1;
+  padding: 18px;
+  border-radius: 17px;
+  border: 2px solid #dba9c0;
+}
+.os-paper article + article {
+  border-top: 2px dashed #e0aece;
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.os-paper strong,
+.os-paper small,
+.jil .os-github {
+  display: inline-flex;
+  color: #753a78;
+  font-size: 14px;
+  font-weight: 850;
+  margin: 4px 0;
+}
+.jil .os-paper h2,
+.jil .silver-award h2 {
+  font-size: 24px;
+  margin: 0;
+}
+.jil .os-paper p,
+.jil .hall-card p {
+  font-size: 16px;
+  line-height: 1.43;
+  margin: 6px 0 14px;
+}
+.os-paper p:last-child {
+  margin-bottom: 0;
+}
+.fold-grid {
+  background-color: #edfbf8;
+  background-image:
+    linear-gradient(#85ccd84a 1px, transparent 1px),
+    linear-gradient(90deg, #85ccd84a 1px, transparent 1px);
+  background-size: 17px 17px;
+  padding: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 4px #a58fb4;
+  margin: 16px 0 23px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.fold-grid svg {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+}
+.fold-grid output {
+  color: #933664;
+  font: 23px Lilita;
+}
+.jil .fold-grid input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  accent-color: #a43471;
+  cursor: ew-resize;
+  margin: 0 0 6px;
+}
+.jil .fold-grid button[aria-pressed="true"] {
+  background: #ffe085;
+}
+.fold-grid code {
+  display: block;
+  text-align: center;
+  margin-top: 13px;
+  font-size: 14px;
+  color: #633265;
+}
+.silver-award,
+.hall-card {
+  display: flex;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.35;
+  border-radius: 18px;
+  padding: 16px;
+  position: relative;
+}
+.silver-award {
+  background: #eee5ff;
+  border: 3px double #815e9a;
+  align-items: center;
+}
+.silver-award small {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.silver-award > span {
+  display: grid;
+  grid-auto-flow: column;
+  place-content: center;
+  width: 69px;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b2a3d3, #fff, #b3dbee);
+  border: 3px solid #876295;
+  box-shadow:
+    inset 0 0 0 4px #fff9,
+    0 4px #af9ac9;
+  font: 33px Lilita;
+  transform: rotate(-9deg);
+}
+.silver-award sup {
+  font-size: 16px;
+  top: 4px;
+}
+.hall-card {
+  background: #ffdfeb;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+.hall-card + .hall-card {
+  background: #d1f4ed;
+}
+.hall-card .club-face {
+  width: 66px;
+  flex: none;
+}
+.hall-card b {
+  display: block;
+  margin: 7px 0;
+}
+@media (max-width: 540px) {
+  .jil .joey-system .os-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jil .joey-system .os-tabs button {
+    font-size: 15px;
+    gap: 4px;
+    padding: 6px;
+  }
+  .jil .os-bar {
+    font-size: 15px;
+    padding: 6px 8px;
+  }
+  .jil .os-bar button {
+    padding: 7px;
+    font-size: 15px;
+  }
+  .dream-paper {
+    padding-right: 13px;
+    padding-left: 26px;
+  }
+  .jil .dream-paper p {
+    font-size: 15px;
+  }
+  .jil .journal-turn button,
+  .jil .fold-grid button {
+    padding: 6px 8px;
+    font-size: 15px;
+  }
+  .hall-card,
+  .silver-award {
+    padding: 12px;
+    gap: 9px;
+    font-size: 14px;
+  }
+  .hall-card .club-face,
+  .silver-award > span {
+    width: 49px;
+  }
+  .silver-award > span {
+    font-size: 25px;
+  }
+  .silver-award sup {
+    font-size: 13px;
+  }
+  .jil .silver-award h2,
+  .jil .hall-card h3 {
+    font-size: 20px;
+  }
+  .fold-grid {
+    padding: 10px;
+  }
+  .fold-grid code {
+    font-size: 12px;
+  }
+}

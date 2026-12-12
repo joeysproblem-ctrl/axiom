@@ -3,7 +3,6 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Download,
   Map as TownMap,
   X,
   Check,
@@ -18,9 +17,11 @@ import { github, type Place } from "./places";
 import { notes, solves, type RoomPage } from "./room";
 import type { Drive } from "./drive/engine";
 import { Sticker } from "./Sticker";
-import { Club } from "./Club";
+import { JoeyOS } from "./JoeyOS";
+import { FoldingLab, HubrisHall, Journal, Sweater } from "./RoomNotes";
 import { Hanukkah } from "./Festival";
 import "./bedroom.css";
+import "./keepsakes.css";
 
 const pages = {
   story: "Story",
@@ -29,7 +30,13 @@ const pages = {
   music: "Stereo",
   phone: "Contact",
 };
-const icons = Object.keys(pages) as RoomPage[];
+const icons = Object.keys(pages) as (keyof typeof pages)[];
+const keepsakes = [
+  { id: "story", label: "Desk journal", view: 0 },
+  { id: "fold", label: "Origami Lab", view: 1 },
+  { id: "hall", label: "Hubris Hall of Fame", view: 2 },
+  { id: "sweater", label: "Lucky sweater", view: 2 },
+] as const;
 type Page = RoomPage | "envelopes" | number;
 type Props = {
   drive: RefObject<Drive | null>;
@@ -106,97 +113,6 @@ function Album() {
         </button>
       </div>
     </div>
-  );
-}
-
-const resume = `Joey | Joes in Love
-AI engineer
-${github}
-
-Interested in building AI products and machine learning research.
-
-Education
-Data science with a minor in mathematics
-Graduate studies in computer science
-
-Selected work
-Axiom | Interactive math labs and a browser-based Python workspace
-Battle Lab | Reinforcement learning experiment in progress
-JIL | A drivable Three.js portfolio with mini-games
-
-Skills
-Python, JavaScript, TypeScript, React, Three.js, data science and mathematics
-`;
-
-function Computer({
-  visit,
-  go,
-}: Pick<Props, "visit"> & { go: (p: Page) => void }) {
-  const [cv, select] = useState(false);
-  return (
-    <>
-      <div className="os-tabs">
-        <button aria-pressed={!cv} onClick={() => select(false)}>
-          Projects
-        </button>
-        <button aria-pressed={cv} onClick={() => select(true)}>
-          Résumé
-        </button>
-        <button onClick={() => go("envelopes")}>Inbox ♥</button>
-      </div>
-      {cv ? (
-        <div className="resume">
-          <h2>Joey · AI engineer</h2>
-          <p>
-            I studied data science with a minor in mathematics, then pursued
-            graduate studies in computer science.
-          </p>
-          <h3>What I work with</h3>
-          <p>
-            Python, JavaScript, TypeScript, React, Three.js and the math behind
-            machine learning.
-          </p>
-          <h3>What’s next</h3>
-          <p>
-            I’d love to build AI products or work on machine learning research.
-          </p>
-          <a
-            className="j-action"
-            download="Joey-JIL-resume.txt"
-            href={"data:text/plain;charset=utf-8," + encodeURIComponent(resume)}
-          >
-            <Download size={17} /> Save résumé
-          </a>
-        </div>
-      ) : (
-        <>
-          <div className="joey-projects">
-            <button onClick={() => visit("axiom")}>
-              <img alt="" src={asset("/dream.webp")} />
-              <span>
-                <b>Axiom</b>Interactive math and AI labs
-              </span>
-              <ChevronRight />
-            </button>
-            <button onClick={() => visit("battle")}>
-              <img alt="" src={asset("/portfolio/game.webp")} />
-              <span>
-                <b>Battle Lab</b>Reinforcement learning experiments
-              </span>
-              <ChevronRight />
-            </button>
-            <a href={asset("/portfolio/studio/")}>
-              <img alt="" src={asset("/portfolio/joey.jpg")} />
-              <span>
-                <b>3D Studio</b>Three interactive sculptures
-              </span>
-              <ArrowUpRight />
-            </a>
-          </div>
-          <Club />
-        </>
-      )}
-    </>
   );
 }
 
@@ -307,7 +223,13 @@ function Profile({
 }) {
   switch (page) {
     case "pc":
-      return <Computer visit={visit} go={go} />;
+      return (
+        <JoeyOS
+          visit={visit}
+          inbox={() => go("envelopes")}
+          fold={() => go("fold")}
+        />
+      );
     case "album":
       return <Album />;
     case "music":
@@ -332,34 +254,19 @@ function Profile({
         </>
       );
     case "story":
-      return (
-        <>
-          <p>
-            I’m the AI engineer behind JIL. It stands for Joes in Love, because
-            I fall in love with whatever I’m building.
-          </p>
-          <p>
-            Sometimes I’ll start with a math question and end up building a
-            whole lab so I can play with the answer. Sometimes I’ll put the lab
-            down the street from an arcade and give you a pink car.
-          </p>
-          <p>
-            Off the clock, I fold origami, do cartwheels and practice my third
-            hobby, winning.
-          </p>
-          <div className="story-links">
-            <button className="j-action" onClick={() => go("pc")}>
-              My work <ChevronRight size={17} />
-            </button>
-            <button className="j-action" onClick={() => go("album")}>
-              Flip through my album
-            </button>
-          </div>
-        </>
-      );
+      return <Journal open={go} />;
+    case "fold":
+      return <FoldingLab />;
+    case "hall":
+      return <HubrisHall />;
+    case "sweater":
+      return <Sweater open={go} />;
   }
 }
 const titles = {
+  fold: "Origami Lab",
+  hall: "Hubris Hall of Fame",
+  sweater: "The lucky sweater",
   story: "Hey, I’m Joey.",
   pc: "Joey.OS",
   album: "Scrapbook",
@@ -507,10 +414,17 @@ export function JoeysPlace({ drive, live, visit, found, collect }: Props) {
     drive.current?.panRoom(view - 1);
   }, [view, drive, live]);
   useEffect(() => {
-    if (page !== null) {
-      pane.current?.showModal();
-      pane.current?.scrollTo(0, 0);
-    } else pane.current?.close();
+    const dialog = pane.current;
+    if (!dialog) return;
+    if (page === null) {
+      dialog.close();
+      return;
+    }
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTo(0, 0);
+    dialog
+      .querySelector<HTMLElement>("#keepsake-heading")
+      ?.focus({ preventScroll: true });
   }, [page]);
   function step(direction: number) {
     point((v) => (v + direction + 3) % 3);
@@ -569,6 +483,20 @@ export function JoeysPlace({ drive, live, visit, found, collect }: Props) {
           />
         </picture>
       )}
+      {!roof && (
+        <div className="window-dust" aria-hidden="true">
+          {Array.from({ length: 24 }, (_, i) => (
+            <i
+              key={i}
+              style={{
+                left: ((i * 37) % 100) + "%",
+                top: ((i * 23) % 100) + "%",
+                animationDelay: -i * 1.73 + "s",
+              }}
+            />
+          ))}
+        </div>
+      )}
       <div
         className="room-stage"
         aria-hidden="true"
@@ -592,7 +520,14 @@ export function JoeysPlace({ drive, live, visit, found, collect }: Props) {
               e.clientX / innerWidth,
               e.clientY / innerHeight,
             );
-            if (pick) go(pick);
+            if (pick) {
+              room.current
+                ?.querySelector<HTMLButtonElement>(
+                  `[data-opens="${pick}"]:not([hidden])`,
+                )
+                ?.focus({ preventScroll: true });
+              go(pick);
+            }
           }
         }}
       />
@@ -635,6 +570,7 @@ export function JoeysPlace({ drive, live, visit, found, collect }: Props) {
       <div className="room-items">
         <button
           className="room-prop bedside-lamp"
+          data-anchor="lamp"
           aria-label="Tap the bedside lamp"
           aria-pressed={night}
           onClick={() => dim(!night)}
@@ -642,6 +578,7 @@ export function JoeysPlace({ drive, live, visit, found, collect }: Props) {
         />
         <button
           className="room-prop little-bear"
+          data-anchor="bear"
           aria-label="Wave to the bear"
           onClick={greet}
           hidden={!live && view !== 2}
@@ -661,11 +598,25 @@ export function JoeysPlace({ drive, live, visit, found, collect }: Props) {
         <button
           ref={doorway}
           className="room-prop sky-door"
+          data-anchor="door"
           aria-label="Enter the Hanukkah rooftop"
           title="Hanukkah rooftop"
           hidden={!live && view !== 1}
           onClick={() => enterRoof(true)}
         />
+        {keepsakes.map((item) => (
+          <button
+            key={item.id}
+            className={"room-prop keepsake-spot spot-" + item.id}
+            data-anchor={item.id}
+            data-opens={item.id}
+            aria-label={item.label}
+            onClick={() => go(item.id)}
+            hidden={!live && view !== item.view}
+          >
+            <span>{item.label}</span>
+          </button>
+        ))}
         <button
           className="candy room-left"
           aria-label="Look left"
@@ -687,7 +638,7 @@ export function JoeysPlace({ drive, live, visit, found, collect }: Props) {
           </button>
           <nav aria-label="Explore Joey’s Place">
             {icons.map((k) => (
-              <button key={k} onClick={() => go(k)}>
+              <button key={k} data-opens={k} onClick={() => go(k)}>
                 <Sticker type={k} />
                 {pages[k]}
               </button>
@@ -696,7 +647,7 @@ export function JoeysPlace({ drive, live, visit, found, collect }: Props) {
         </footer>
       </div>
       <dialog
-        className="town-dialog keepsake"
+        className={"town-dialog keepsake keepsake-" + page}
         ref={pane}
         onCancel={(e) => {
           e.preventDefault();
@@ -725,7 +676,7 @@ export function JoeysPlace({ drive, live, visit, found, collect }: Props) {
                     : page
                 }
               />
-              <h1 id="keepsake-heading">
+              <h1 id="keepsake-heading" tabIndex={-1}>
                 {typeof page === "number" ? notes[page].title : titles[page]}
               </h1>
             </div>

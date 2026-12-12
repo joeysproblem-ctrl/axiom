@@ -1,5 +1,6 @@
 import type { RoomPage } from "../room";
 import { midnight } from "./midnight";
+import { bedroomKeepsakes } from "./keepsakes";
 import {
   T,
   pi,
@@ -826,6 +827,10 @@ export function makeBedroom() {
     ao = shade();
   const { day, night, crane, decals } = roomShell(g, ao);
   desk(g, ao);
+  bedroomKeepsakes(g);
+  origami(g, -2.82, 2.64, -1.98, "crane", "#ff99bd").scale.setScalar(0.34);
+  origami(g, 3.94, 3.56, -2.51, "crane", aqua).scale.setScalar(0.33);
+  origami(g, -0.94, 2.04, -2.38, "crane", "#ffb249").scale.setScalar(0.38);
   stereo(g, ao);
   const { bear, shoulder, blush } = bed(g, ao);
   scene.attach(crane);
@@ -884,6 +889,9 @@ export function makeBedroom() {
     panel(g, x, 5.338 + 0.375 * Math.cos(x * 1.094), -1.825, 0.95, 0.95, halo);
   }
   panel(g, 1.81, 2.17, -1.35, 2.4, 2.4, halo);
+  const crt = halo.clone();
+  crt.opacity = 0.34;
+  panel(g, -3.95, 2.5, -1.18, 2.55, 1.79, crt);
   const hotspots: T.Mesh[] = [];
   function touch(
     page: RoomPage,
@@ -920,12 +928,16 @@ export function makeBedroom() {
   let desired = 0,
     pan = 0;
   let objects: HTMLButtonElement[] = [];
-  const anchors = [
-    [1.816, 2.109, -1.88],
-    [3.18, 2.246, 0.763],
+  const anchors: Record<string, [number, number, number]> = {
+    lamp: [1.816, 2.109, -1.88],
+    bear: [3.18, 2.246, 0.763],
     // Door painted at (598, 405) in the 1280 × 960 midnight panorama.
-    [-0.142, 3.812, -2.65],
-  ];
+    door: [-0.142, 3.812, -2.65],
+    story: [-2.29, 1.98, -1.42],
+    fold: [0.857, 3.33, -2.166],
+    hall: [3.359, 3.85, -2.574],
+    sweater: [4.55, 1.76, 0.11],
+  };
   function setNight(enabled: boolean) {
     night.visible = enabled;
     day.visible = !enabled;
@@ -938,7 +950,7 @@ export function makeBedroom() {
     sunset.color.set(enabled ? "#74bfff" : "#ffc47c");
     sunset.intensity = enabled ? 20 : 10;
     glow.intensity = enabled ? 10 : 6.4;
-    monitor.intensity = enabled ? 10 : 0;
+    monitor.intensity = enabled ? 10 : 1.8;
     halo.opacity = enabled ? 1.4 : 1;
     scene.background = new T.Color(enabled ? "#4c3677" : "#efa196");
     for (const mat of decals) mat.color.set(enabled ? "#cfb5fc" : "#ffffff");
@@ -999,8 +1011,8 @@ export function makeBedroom() {
       camera.lookAt(x, 2.23, -2);
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
-      objects.forEach((el, i) => {
-        const [x, y, z] = anchors[i];
+      objects.forEach((el) => {
+        const [x, y, z] = anchors[el.dataset.anchor!];
         anchor.set(x, y, z).project(camera);
         el.style.left = (anchor.x + 1) * 50 + "%";
         el.style.top = (1 - anchor.y) * 50 + "%";

@@ -56,7 +56,8 @@ export function solves(index: number, value: string) {
     .replace(/\s+/g, " ");
   return notes[index]?.words.some((w) => word === w) ?? false;
 }
-export type RoomPage = "story" | "pc" | "album" | "music" | "phone";
+export type RoomPage =
+  "story" | "pc" | "album" | "music" | "phone" | "fold" | "hall" | "sweater";
 export const letterKey = "jil.joey.letters.v1";
 export const wingKey = "jil.joey.wings.v1";
 export function readLetters(value: string | null) {
