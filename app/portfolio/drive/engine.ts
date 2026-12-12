@@ -1,5 +1,7 @@
 import { T, pi } from "./art";
 import { makeBedroom } from "./bedroom";
+import { makeRooftop } from "./rooftop";
+import type { RooftopState } from "../hanukkah";
 import { scenery } from "./scenery";
 import { entrance, follow, routeTo, type Route } from "./navigation";
 import { sky } from "./sky";
@@ -81,6 +83,8 @@ export function launch(
     resolution = 1,
     slow = 0;
   let room: ReturnType<typeof makeBedroom> | undefined;
+  let roof: ReturnType<typeof makeRooftop> | undefined;
+  let holiday: RooftopState | null = null;
   let arrived = 0,
     roomShadow = false,
     settled = false;
@@ -250,6 +254,22 @@ export function launch(
     if (!active) return;
     frame = requestAnimationFrame(render);
     if (document.hidden || (!dirty && mode === "pause")) {
+      last = now;
+      return;
+    }
+    if (mode === "room" && holiday && roof) {
+      const elapsed = now - last;
+      if (!dirty && (reduced.matches || elapsed < (holiday.spinning ? 15 : 63)))
+        return;
+      roof.render(
+        renderer,
+        camera.aspect,
+        now,
+        Math.min(elapsed / 1000, 0.1),
+        reduced.matches,
+        holiday,
+      );
+      dirty = false;
       last = now;
       return;
     }
@@ -451,6 +471,11 @@ export function launch(
       room?.setNight(night);
       dirty = true;
     },
+    rooftop(state: RooftopState | null) {
+      if (state) roof ??= makeRooftop();
+      holiday = state;
+      dirty = true;
+    },
     wave() {
       room?.wave();
       dirty = true;
@@ -498,7 +523,9 @@ export function launch(
       canvas.removeEventListener("pointerup", up);
       canvas.removeEventListener("lostpointercapture", cancel);
       const disposed = new Set<T.Material>();
-      for (const environment of [scene, room?.scene])
+      if (roof?.scene.background instanceof T.Texture)
+        roof.scene.background.dispose();
+      for (const environment of [scene, room?.scene, roof?.scene])
         environment?.traverse((m) => {
           if (!(m instanceof T.Mesh)) return;
           m.geometry.dispose();

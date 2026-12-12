@@ -9,7 +9,17 @@ import {
 } from "../app/portfolio/places";
 import { parseLog } from "../app/portfolio/journal";
 import { readyRace, stroke, advance } from "../app/portfolio/race";
+import { isLit } from "../app/portfolio/hanukkah";
 import { entrance, routeTo, follow } from "../app/portfolio/drive/navigation";
+
+test("The shamash stays lit as each night adds a light from right to left", () => {
+  const positions = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  const sequence = [8, 7, 6, 5, 3, 2, 1, 0];
+  for (let night = 0; night <= 8; night++) {
+    const lit = positions.filter((i) => isLit(i, night));
+    expect(lit).toEqual([4, ...sequence.slice(0, night)].sort());
+  }
+});
 
 test("Accelerating, braking and reversing on the main boulevard", () => {
   const v = { x: 0, z: 19, angle: 0, steer: 0, speed: 0 };

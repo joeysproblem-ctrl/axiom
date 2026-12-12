@@ -923,6 +923,8 @@ export function makeBedroom() {
   const anchors = [
     [1.816, 2.109, -1.88],
     [3.18, 2.246, 0.763],
+    // Door painted at (598, 405) in the 1280 × 960 midnight panorama.
+    [-0.142, 3.812, -2.65],
   ];
   function setNight(enabled: boolean) {
     night.visible = enabled;

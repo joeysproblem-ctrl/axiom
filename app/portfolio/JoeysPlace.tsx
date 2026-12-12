@@ -18,6 +18,7 @@ import { github, type Place } from "./places";
 import { notes, solves, type RoomPage } from "./room";
 import type { Drive } from "./drive/engine";
 import { Sticker } from "./Sticker";
+import { Hanukkah } from "./Festival";
 import "./bedroom.css";
 
 const pages = {
@@ -467,6 +468,15 @@ export function JoeysPlace({ drive, live, visit, found, collect }: Props) {
   const room = useRef<HTMLElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
   const [night, dim] = useState(false);
+  const [roof, enterRoof] = useState(false);
+  const [lights, setLights] = useState(0);
+  const doorway = useRef<HTMLButtonElement>(null);
+  function returnInside() {
+    enterRoof(false);
+    requestAnimationFrame(() =>
+      doorway.current?.focus({ preventScroll: true }),
+    );
+  }
   const [wave, waveToBear] = useState(0);
   const [replay, repeat] = useState<number[] | null>(null);
   const progress = replay ?? found;
@@ -504,6 +514,10 @@ export function JoeysPlace({ drive, live, visit, found, collect }: Props) {
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (page !== null || e.repeat) return;
+      if (roof) {
+        if (e.code === "Escape") returnInside();
+        return;
+      }
       if (e.code === "Escape") visit(null);
       if (e.code === "ArrowRight") step(1);
       if (e.code === "ArrowLeft") step(-1);
@@ -511,7 +525,7 @@ export function JoeysPlace({ drive, live, visit, found, collect }: Props) {
     }
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [page, visit]);
+  }, [page, visit, roof]);
   function read(i: number) {
     if (replay) {
       if (!replay.includes(i)) repeat([...replay, i]);
@@ -523,13 +537,23 @@ export function JoeysPlace({ drive, live, visit, found, collect }: Props) {
       ref={room}
       className={
         "joey-room" +
+        (roof ? " on-roof" : "") +
         (night ? " midnight" : "") +
         (live ? " live-room" : " still-room")
       }
       aria-label="Joey’s Place"
       data-view={view}
     >
-      {!live && (
+      {roof && (
+        <Hanukkah
+          drive={drive}
+          live={live}
+          count={lights}
+          setCount={setLights}
+          back={returnInside}
+        />
+      )}
+      {!live && !roof && (
         <picture className="room-still">
           <source
             media="(max-aspect-ratio: 4/5)"
@@ -630,6 +654,14 @@ export function JoeysPlace({ drive, live, visit, found, collect }: Props) {
             </span>
           )}
         </button>
+        <button
+          ref={doorway}
+          className="room-prop sky-door"
+          aria-label="Enter the Hanukkah rooftop"
+          title="Hanukkah rooftop"
+          hidden={!live && view !== 1}
+          onClick={() => enterRoof(true)}
+        />
         <button
           className="candy room-left"
           aria-label="Look left"

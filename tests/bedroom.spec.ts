@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { existsSync } from "node:fs";
 test.use({
   launchOptions: {
@@ -52,9 +52,7 @@ test("Explore Joey's bedroom, flip through the scrapbook and load the résumé",
   });
   expect(errors).toEqual([]);
 });
-test("Joey.OS clues, replay and the winged heart work without WebGL", async ({
-  page: p,
-}) => {
+async function withoutWebGL(p: Page) {
   await p.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
@@ -64,6 +62,11 @@ test("Joey.OS clues, replay and the winged heart work without WebGL", async ({
       },
     });
   });
+}
+test("Joey.OS clues, replay and the winged heart work without WebGL", async ({
+  page: p,
+}) => {
+  await withoutWebGL(p);
   const press = (name: string) =>
     p.getByRole("button", { name, exact: true }).tap();
   await p.goto("./portfolio/");
@@ -112,3 +115,49 @@ test("Joey.OS clues, replay and the winged heart work without WebGL", async ({
   await press("Love letters, 3 of 3");
   await expect(p.getByText("Read again")).toHaveCount(3);
 });
+
+for (const live of [true, false]) {
+  test(
+    "Hanukkah rooftop, eight lights, spin and return " +
+      (live ? "in 3D" : "without WebGL"),
+    async ({ page: p }) => {
+      const errors: string[] = [];
+      p.on("pageerror", (e) => errors.push(e.message));
+      if (!live) await withoutWebGL(p);
+      const button = (name: string) =>
+        p.getByRole("button", { name, exact: true });
+      await p.goto("./portfolio/");
+      await expect(
+        live ? p.locator("canvas.running") : p.getByText("Explore by map"),
+      ).toBeVisible({ timeout: 32000 });
+      await button("About Joey").tap();
+      const door = button("Enter the Hanukkah rooftop");
+      await expect(door).toBeHidden();
+      await button("Tap the bedside lamp").tap();
+      await door.tap();
+      const roof = p.getByRole("region", { name: "Hanukkah rooftop" });
+      await expect(roof).toBeVisible();
+      if (!live) await expect(p.locator(".flat-flame")).toHaveCount(1);
+      await button("Light the menorah").tap();
+      await button("Spin the blue dreidel").tap();
+      await expect(roof.getByRole("status")).toHaveText(
+        /[נגהש] · (Nun|Gimel|Hey|Shin)/,
+      );
+      await p.keyboard.press("Escape");
+      await expect(door).toBeFocused();
+      await door.press("Enter");
+      for (let i = 2; i <= 8; i++) await button("Light candle " + i).tap();
+      if (!live) await expect(p.locator(".flat-flame")).toHaveCount(9);
+      await expect(roof.getByRole("heading")).toHaveText(/Happy Hanukkah!/);
+      await expect(p.locator(".gold-jil")).toBeVisible();
+      await expect(p.locator(".star-shower")).toBeVisible();
+      await button("Light again").tap();
+      await expect(button("Light candle 1")).toBeVisible();
+      await button("Back to bedroom").tap();
+      await expect(door).toBeVisible();
+      await button("Return to sunset").tap();
+      await expect(door).toBeHidden();
+      expect(errors).toEqual([]);
+    },
+  );
+}

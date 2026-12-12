@@ -12,6 +12,8 @@ At JIL Pool, choose Start race. After the countdown, tap Stroke or press Space r
 
 Tap the JIL logo or drive to Joey’s Place. Swipe or use the arrows to look around the bedroom. Tap the lamp to switch between sunset and a starry night. Open My PC → Inbox and type the secret word for each of three riddles. Reading all three letters unlocks a winged heart for the car. Use the heart counter in town to equip or remove it. Your letters and reward stay in this browser.
 
+At night, tap the glowing door at the top of the staircase in the bedroom window. On the Hanukkah rooftop, tap the menorah to add a light for each night or spin the dreidel for a result. All eight lights bring out shooting stars and a golden JIL heart. The Bedroom button or Escape returns to the same window. The lights stay lit for the rest of your visit to Joey’s Place unless you choose Light again.
+
 - Edit the public training highlights in `app/portfolio/journal.ts`. Set `sample` to false once the example numbers have been replaced. The private log is stored on the current browser profile and origin only. Save a copy in Device log before clearing browser data or switching origins. The app never publishes log entries.
 - Edit Joey’s story, résumé, stereo and scrapbook in `app/portfolio/JoeysPlace.tsx`. The riddles and letters live in `app/portfolio/room.ts`.
 - The project descriptions live in `app/portfolio/Destinations.tsx`. Change the GitHub handle, stop coordinates or heart locations in `app/portfolio/places.ts`.
