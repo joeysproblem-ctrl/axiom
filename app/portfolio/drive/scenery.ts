@@ -19,6 +19,7 @@ import {
   batch,
 } from "./art";
 import { marquee } from "./marquee";
+import { mall } from "./mall";
 import { poolDeck } from "./pool";
 import { stops, hearts } from "../places";
 const cream = "#ffe5bc",
@@ -155,10 +156,15 @@ function lamp(g: T.Object3D, x: number, z: number, dir: number) {
   ball(o, 1.2 * dir, 5.685, 0, 0.56, 0.16, 0.32, "#6a375f");
   ball(o, 1.2 * dir, 5.56, 0, 0.43, 0.12, 0.274, ink("#fffdb2"));
 }
-function shop(parent: T.Group, s: (typeof stops)[number]) {
+function shop(
+  parent: T.Group,
+  s: Exclude<(typeof stops)[number], { id: "pool" }>,
+  galleries: ReturnType<typeof mall>,
+) {
   const g = group(parent, s.x, 0.16, s.z, s.yaw);
   const bowling = s.id === "bowling";
   if (bowling) g.scale.x = 0.695;
+  galleries.storefront(g, s.id, s.color, s.ink);
   const gym = s.id === "gym",
     arcade = s.id === "arcade",
     home = s.id === "joey",
@@ -201,17 +207,6 @@ function shop(parent: T.Group, s: (typeof stops)[number]) {
     box(g, x, 3.39, 4.63, 1.43, 0.085, 0.062, border);
     box(g, x, 3.066, 4.63, 1.43, 0.05, 0.061, cream);
     if (i !== 0) {
-      for (let j = 0; j < 2; j++)
-        box(
-          g,
-          x + 0.18 + j * 0.3,
-          2.39,
-          4.631,
-          0.122 + j * 0.11,
-          1.5,
-          0.016,
-          arcade ? "#ab67d2" : "#aa8caa",
-        ).rotation.z = -0.406;
       if (arcade) {
         box(g, x, 1.47, 4.762, 1.13, 1.73, 0.44, "#362655", 0.08);
         box(g, x, 1.65, 5, 1, 0.615, 0.04, i % 2 ? "#3bbfe8" : "#f97acb");
@@ -390,11 +385,30 @@ export function scenery(scene: T.Scene) {
   const town = group(scene),
     rnd = random(846),
     ao = shade();
+  const galleries = mall(town, scene);
   const roadTex = texture(512, 512, (c, w, h) => {
-    c.fillStyle = "#967c9e";
+    c.fillStyle = "#817fae";
     c.fillRect(0, 0, w, h);
+    // Inlaid terrazzo, with the same diamond corners as the plaza.
+    for (let i = 0; i < 4; i++)
+      for (let j = 0; j < 4; j++) {
+        const x = i * 128,
+          y = j * 128;
+        c.fillStyle = (i + j) % 2 ? "#5338760e" : "#ffe1d913";
+        c.fillRect(x, y, 128, 128);
+        c.strokeStyle = "#46366549";
+        c.strokeRect(x, y, 128, 128);
+        c.strokeStyle = "#ffebe736";
+        c.strokeRect(x + 1, y + 1, 126, 126);
+        c.save();
+        c.translate(x + 64, y + 64);
+        c.rotate(pi / 4);
+        c.fillStyle = "#ffecd221";
+        c.fillRect(-3, -3, 6, 6);
+        c.restore();
+      }
     for (let i = 0; i < 79044; i++) {
-      c.fillStyle = i % 2 ? "#301b4a1b" : "#fdfbe51e";
+      c.fillStyle = i % 2 ? "#301b4a11" : "#fdfbe516";
       c.fillRect(rnd() * w, rnd() * h, 1.768, 0.883);
     }
   });
@@ -409,14 +423,34 @@ export function scenery(scene: T.Scene) {
     88,
     new T.MeshPhongMaterial({
       map: roadTex,
-      shininess: 7,
-      specular: "#563342",
+      shininess: 11,
+      specular: "#945676",
     }),
   );
   road.rotation.x = -pi / 2;
-  const land = "#93c788",
-    sidewalk = "#ffceb3",
+  const land = "#6ecdc8",
+    sidewalk = "#ffd4c0",
     pavement = "#e2a99f";
+  const tiles = texture(128, 128, (c) => {
+    c.fillStyle = "#73c6ce";
+    c.fillRect(0, 0, 128, 128);
+    for (let i = 0; i < 2; i++)
+      for (let j = 0; j < 2; j++) {
+        c.fillStyle = i === j ? "#c5f2e2" : "#95e1df";
+        c.fillRect(i * 64 + 1, j * 64 + 1, 62, 62);
+      }
+    c.translate(64, 64);
+    c.rotate(pi / 4);
+    c.fillStyle = "#fff7be";
+    c.fillRect(-9, -9, 18, 18);
+  });
+  tiles.wrapS = tiles.wrapT = T.RepeatWrapping;
+  tiles.repeat.set(8, 8);
+  const concourse = new T.MeshPhongMaterial({
+    map: tiles,
+    specular: "#b89899",
+    shininess: 18,
+  });
   box(town, 0, -0.63, 0, 71, 1.23, 89, "#ca8c97", 0.48);
   const ocean = panel(
     town,
@@ -449,6 +483,9 @@ export function scenery(scene: T.Scene) {
       box(town, x, 0.069, z, 16.6, 0.143, d, pavement, 0.069);
       box(town, x, 0.14, z, 16.52, 0.083, d - 0.07, sidewalk, 0.041);
       box(town, x, 0.184, z, 14.12, 0.06, d - 2.26, land, 0.027);
+      panel(town, x, 0.219, z, 14.08, d - 2.3, concourse).rotation.x = -pi / 2;
+      box(town, side * 7.15, 0.185, z, 0.065, 0.013, d - 0.18, ink("#fff7c5"));
+      box(town, side * 6.05, 0.016, z, 0.052, 0.018, d - 0.12, "#ff9bb6");
       for (let i = -3; i <= 3; i++) {
         box(
           town,
@@ -545,7 +582,7 @@ export function scenery(scene: T.Scene) {
       s.id === "bowling" ? 11 : 18.731,
       ao,
     ).rotation.x = -pi / 2;
-    return shop(town, s);
+    return shop(town, s, galleries);
   });
   // A tiny seafront funfair with a turning wheel.
   const wheel = group(scene, -37, 7.37, 25.976, 2.124);
@@ -608,5 +645,5 @@ export function scenery(scene: T.Scene) {
     return o;
   });
   batch(town);
-  return { hits, pickups, wheel, cabins, pool, pin };
+  return { hits, pickups, wheel, cabins, pool, pin, galleries };
 }

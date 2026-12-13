@@ -43,9 +43,11 @@ export function launch(
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
   const scene = new T.Scene();
-  scene.fog = new T.FogExp2("#ffc1b4", 0.0135);
+  const haze = new T.FogExp2("#ffbabe", 0.013);
+  scene.fog = haze;
   const camera = new T.PerspectiveCamera(57, 1, 0.12, 550);
-  scene.add(new T.HemisphereLight("#ffeaff", "#ffb6ed", 2.12));
+  const fill = new T.HemisphereLight("#fff1ff", "#e3bdff", 2.15);
+  scene.add(fill);
   const sun = new T.DirectionalLight("#ffdaa2", 2.13);
   sun.position.set(-33, 50, -47);
   sun.castShadow = true;
@@ -62,7 +64,20 @@ export function launch(
   sun.shadow.normalBias = 0.035;
   sun.shadow.bias = -0.00017;
   const clouds = sky(scene);
-  const { hits, pickups, wheel, cabins, pool, pin } = scenery(scene);
+  // A single blend also drives the sky. Keep the light direction and baked shadows.
+  const lightPairs = [
+    [haze.color, "#947bd5"],
+    [fill.color, "#97acff"],
+    [fill.groundColor, "#d796ff"],
+    [sun.color, "#a4d8ff"],
+  ] as const;
+  const palette = lightPairs.map(([color, night]) => ({
+    color,
+    day: color.clone(),
+    night: new T.Color(night),
+  }));
+  let targetLight = 0;
+  const { hits, pickups, wheel, cabins, pool, pin, galleries } = scenery(scene);
   const model = bubbleCar(scene);
   const waveToCar = rivals(scene, events.greet);
   // Only bake the town. The wheel shadows on the car travel with it.
@@ -311,6 +326,19 @@ export function launch(
       return;
     }
     if (!reduced.matches) clock += dt;
+    if (clouds.moonlight.value !== targetLight) {
+      const step = reduced.matches ? 1 : dt * 0.8;
+      const t = T.MathUtils.clamp(
+        clouds.moonlight.value + (targetLight ? step : -step),
+        0,
+        1,
+      );
+      clouds.moonlight.value = t;
+      for (const { color, day, night } of palette)
+        color.lerpColors(day, night, t);
+      fill.intensity = 2.15 - 0.72 * t;
+      sun.intensity = 2.13 - 0.95 * t;
+    }
     if (mode === "drive") {
       let distance = 0;
       if (keys.size) cancelRoute();
@@ -385,6 +413,7 @@ export function launch(
         (progress[i] - racers[i]) *
         (reduced.matches || progress[i] === 0 ? 1 : 1 - Math.exp(-dt * 16));
     pool.update(clock, racers);
+    galleries.update(clock, car.x, car.z);
     placeCamera();
     renderer.render(scene, camera);
   }
@@ -469,6 +498,10 @@ export function launch(
     reset,
     stop,
     paint,
+    moonlight(on: boolean) {
+      targetLight = Number(on);
+      dirty = true;
+    },
     wings(equipped: boolean) {
       model.wings.visible = equipped;
       dirty = true;
@@ -534,6 +567,7 @@ export function launch(
       for (const environment of [scene, room?.scene, roof?.scene])
         environment?.traverse((m) => {
           if (!(m instanceof T.Mesh)) return;
+          if (m instanceof T.InstancedMesh) m.dispose();
           m.geometry.dispose();
           if (disposed.has(m.material)) return;
           disposed.add(m.material);

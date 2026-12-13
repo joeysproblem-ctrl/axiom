@@ -18,6 +18,10 @@ test("Driving, changing cameras, collecting hearts, entering the 3D pool and rac
   p.on("pageerror", (e) => errors.push(e.message));
   await p.goto("./portfolio/");
   await expect(p.locator("canvas.running")).toBeVisible({ timeout: 30000 });
+  const light = p.getByRole("button", { name: "Town moonlight" });
+  await expect(light).toHaveAttribute("aria-pressed", "false");
+  await light.press("Enter");
+  await expect(light).toHaveAttribute("aria-pressed", "true");
   await p.keyboard.press("c");
   await expect(
     p.getByRole("button", { name: "Change camera, Overhead" }),
@@ -59,6 +63,9 @@ test("Driving, changing cameras, collecting hearts, entering the 3D pool and rac
     /beat the boss|Alex wins/,
   );
   await p.getByLabel("Leave pool").click();
+  await expect(light).toHaveAttribute("aria-pressed", "true");
+  await light.click();
+  await expect(light).toHaveAttribute("aria-pressed", "false");
   await expect(p.getByText("Enter JIL Pool")).toBeVisible({ timeout: 12000 });
   await p.keyboard.press("e");
   await expect(p.getByText("Start race")).toBeVisible();
@@ -85,6 +92,9 @@ test("Mobile map, private logs, project demos and both arcade games also work wi
   };
   await p.goto("./portfolio/");
   await expect(p.getByText("Explore by map")).toBeVisible({ timeout: 12000 });
+  await expect(p.getByRole("button", { name: "Town moonlight" })).toHaveCount(
+    0,
+  );
   await jump(/JIL Gym/);
   await p.getByRole("button", { name: "Squat 205 lb" }).click();
   await expect(p.getByText(/Squat up 60/)).toBeVisible();

@@ -1,6 +1,7 @@
 import {
   T,
   pi,
+  ink,
   ball,
   box,
   batch,
@@ -42,7 +43,7 @@ export function poolDeck(scene: T.Scene) {
     coral = "#ff5982",
     white = "#fff2cd",
     teal = "#1687a5";
-  box(g, 0, 0.257, 0, 15.19, 0.199, 13.691, "#ffecbc", 0.098);
+  box(g, 0, 0.257, 0, 15.19, 0.199, 13.691, "#ffefd8", 0.098);
   for (let i = -7; i <= 7; i++)
     box(g, i, 0.361, 0, 0.029, 0.01, 13.679, "#dfa1a4");
   for (let i = -6; i <= 6; i++)
@@ -61,7 +62,10 @@ export function poolDeck(scene: T.Scene) {
  vec2 p=coord*vec2(24.,16.);
  vec2 q=p+.31*sin(p.yx*1.9+time*.8)+.18*cos(p.xy*2.7-time);
  float spec=abs(sin(q.x+time*.34)+sin(q.y*.93-time*.4));
- vec3 col=mix(vec3(.075,.66,.83),vec3(.33,.96,.92),coord.y+.12*cos(p.x*.6));
+ vec3 col=mix(vec3(.235,.48,.86),vec3(.26,.94,.91),coord.y+.12*cos(p.x*.6));
+ vec2 rim=min(coord,1.-coord);
+ col+=vec3(.29,.13,.18)*exp(-min(rim.x,rim.y)*31.);
+ col+=vec3(.26,.12,.16)*smoothstep(.82,.98,sin(q.y*1.6))*exp(-abs(coord.x-.58)*9.);
  col+=vec3(.58,.37,.28)*pow(1.-clamp(spec,0.,1.),8.);
  col+=.12*smoothstep(.935,1.,max(fract(p.x),fract(p.y)));
  gl_FragColor=vec4(col,1.);
@@ -74,6 +78,19 @@ export function poolDeck(scene: T.Scene) {
   water.rotation.x = -pi / 2;
   water.castShadow = false;
   for (const side of [-1, 1]) {
+    for (let i = -7; i <= 7; i++) {
+      box(
+        g,
+        i,
+        0.37,
+        side * 5,
+        0.22,
+        0.016,
+        0.22,
+        i % 2 ? "#f48ba8" : "#52c9cf",
+      ).rotation.y = pi / 4;
+    }
+    box(g, 0, 0.74, side * 4.29, 13.35, 0.03, 0.078, ink("#aaffff"));
     box(g, side * 6.689, 0.567, 0, 0.443, 0.33, 8.799, white, 0.09);
     box(g, 0, 0.567, side * 4.282, 13.707, 0.33, 0.371, white, 0.094);
     const x = side * 5.09;

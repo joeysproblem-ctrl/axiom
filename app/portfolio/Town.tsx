@@ -15,6 +15,7 @@ import {
   Heart,
   House,
   Map as MapIcon,
+  MoonStar,
   Navigation,
   Palette,
   RotateCcw,
@@ -77,14 +78,20 @@ function Radar({
 }) {
   return (
     <svg className="radar" viewBox="-43 -49 86 98" aria-hidden="true">
-      <rect x="-50" y="-65" width="100" height="130" fill="#7bdadb" />
+      <rect
+        x="-50"
+        y="-65"
+        width="100"
+        height="130"
+        fill="var(--lagoon, #7bdadb)"
+      />
       <rect
         x="-36"
         y="-45"
         width="72"
         height="90"
         rx="8"
-        fill="#fff1c4"
+        fill="#ffebd6"
         stroke="#fffadc"
         strokeWidth="1.6"
       />
@@ -102,15 +109,34 @@ function Radar({
               side * 28
             }
             fill="none"
-            stroke="#b494ad"
+            stroke="#a391bc"
             strokeWidth="7"
             strokeLinejoin="round"
           />
         </g>
       ))}
-      <path d="M0 -40V41" stroke="#b494ad" strokeWidth="8" />
+      <path d="M0 -40V41" stroke="#a391bc" strokeWidth="8" />
+      {large && (
+        <path
+          d="M0 -41V41 M-28 -37H28V38H-28Z M-28 -11.5H28 M-28 13H28"
+          fill="none"
+          stroke="#fff4ce"
+          strokeWidth=".55"
+          strokeDasharray="1.6 1.9"
+        />
+      )}
       {stops.map((s, i) => (
         <g key={s.id} transform={"translate(" + s.x + " " + s.z + ")"}>
+          {large && (
+            <rect
+              x="-8.5"
+              y="-6.1"
+              width="17"
+              height="14.8"
+              rx="3"
+              fill={s.ink}
+            />
+          )}
           <rect
             x="-8.5"
             y="-7.4"
@@ -175,7 +201,8 @@ export default function Town() {
   const [hud, setHud] = useState<Dashboard>({ ...spawn, speed: 0, steer: 0 });
   const [found, collect] = useState<number[]>([]),
     [gold, paint] = useState(false),
-    [view, setView] = useState(0);
+    [view, setView] = useState(0),
+    [moonlight, setMoonlight] = useState(false);
   const [letters, setLetters] = useState<number[]>([]),
     [wings, setWings] = useState(false);
   function equip(value: boolean) {
@@ -399,6 +426,7 @@ export default function Town() {
   return (
     <main
       className="jil"
+      data-moonlight={live && moonlight}
       aria-label="Joes in Love, Joey’s interactive portfolio"
     >
       <div
@@ -477,6 +505,20 @@ export default function Town() {
                   onClick={cycle}
                 >
                   <Camera />
+                </button>
+              )}
+              {live && (
+                <button
+                  className="candy sky-btn"
+                  title={moonlight ? "Return to sunset" : "Drive in moonlight"}
+                  aria-label="Town moonlight"
+                  aria-pressed={moonlight}
+                  onClick={() => {
+                    engine.current?.moonlight(!moonlight);
+                    setMoonlight(!moonlight);
+                  }}
+                >
+                  <MoonStar />
                 </button>
               )}
               <button
@@ -606,6 +648,7 @@ export default function Town() {
       )}
       <dialog
         className="town-dialog"
+        data-sheet={sheet}
         ref={dialog}
         aria-label={current?.name || sheet || "Town"}
         onCancel={(e) => {
@@ -635,7 +678,12 @@ export default function Town() {
                   : "Choose a stop to park there, or drive to it yourself."}
               </p>
               <div className="map-layout">
-                <Radar large p={hud} found={found} />
+                <div className="directory">
+                  <Radar large p={hud} found={found} />
+                  <div aria-hidden="true">
+                    <Navigation size={14} fill="currentColor" /> You are here
+                  </div>
+                </div>
                 <div className="route-list">
                   {stops.map((s, i) => {
                     const Icon = icons[s.id];
