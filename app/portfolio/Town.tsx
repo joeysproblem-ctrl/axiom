@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
@@ -6,6 +7,7 @@ import {
   ArrowRight,
   ArrowUp,
   AudioLines,
+  Bot,
   Camera,
   CircleHelp,
   Disc3,
@@ -40,7 +42,15 @@ import { notes, letterKey, readLetters, wingKey } from "./room";
 import { Sticker } from "./Sticker";
 
 type Sheet = Place | "map" | "help" | "garage" | null;
+const Laboratory = dynamic(() => import("./lab/Laboratory"), {
+  loading: () => (
+    <div role="status" className="jil-toast">
+      Opening the lab…
+    </div>
+  ),
+});
 const icons = {
+  intelligence: Bot,
   joey: House,
   axiom: Telescope,
   battle: FlaskConical,
@@ -49,6 +59,13 @@ const icons = {
   pool: Waves,
   bowling: Disc3,
 };
+function hasLabStar() {
+  try {
+    return localStorage.getItem("jil.intelligence.v1.trophy") === "1";
+  } catch {
+    return false;
+  }
+}
 const cameras = ["Boulevard", "Overhead", "Close-up"];
 const driving: Record<string, string> = {
   KeyW: "gas",
@@ -392,7 +409,13 @@ export default function Town() {
   }, [hud.place, live, cycle, open, reset]);
   useEffect(() => {
     const d = dialog.current;
-    if (sheet && sheet !== "bowling" && sheet !== "pool" && sheet !== "joey") {
+    if (
+      sheet &&
+      sheet !== "intelligence" &&
+      sheet !== "bowling" &&
+      sheet !== "pool" &&
+      sheet !== "joey"
+    ) {
       if (!d?.open) d?.showModal();
       d?.scrollTo(0, 0);
     } else d?.close();
@@ -442,7 +465,14 @@ export default function Town() {
           className={live ? "running" : ""}
         />
       </div>
-      {sheet === "bowling" ? (
+      {sheet === "intelligence" ? (
+        <Laboratory
+          leave={() => open(null)}
+          map={() => open("map")}
+          sound={sound}
+          toggle={audio}
+        />
+      ) : sheet === "bowling" ? (
         <Bowling
           close={() => open(null)}
           map={() => open("map")}
@@ -749,6 +779,15 @@ export default function Town() {
           {sheet === "garage" && (
             <>
               <h1>Heart garage</h1>
+              {hasLabStar() && (
+                <div className="wing-prize">
+                  <Bot size={32} />
+                  <div>
+                    <h3>✦ Gradient Star</h3>
+                    <p>Maze Runner · Intelligence Laboratory</p>
+                  </div>
+                </div>
+              )}
               <p>
                 Collect all eight hearts marked on the map to unlock Sunrise
                 Gold.

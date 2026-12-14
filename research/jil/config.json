@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "sweeps": 24,
+  "epochs": 80,
+  "rate": 0.01,
+  "gamma": 0.97,
+  "course": "Lagoon",
+  "limit": 32,
+  "goal": 10,
+  "move": -0.1,
+  "wall": -0.45,
+  "hazard": -6
+}

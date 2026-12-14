@@ -163,7 +163,9 @@ function shop(
 ) {
   const g = group(parent, s.x, 0.16, s.z, s.yaw);
   const bowling = s.id === "bowling";
-  if (bowling) g.scale.x = 0.695;
+  const research = s.id === "intelligence",
+    compact = bowling || research;
+  if (compact) g.scale.x = 0.695;
   galleries.storefront(g, s.id, s.color, s.ink);
   const gym = s.id === "gym",
     arcade = s.id === "arcade",
@@ -298,6 +300,17 @@ function shop(
   );
   if (bowling) {
     box(g, 0, 3.93, 5.73, 13, 0.18, 0.12, ink("#ff98ec"));
+  } else if (research) {
+    box(g, 0, -0.05, 0, 15.4, 0.31, 12.2, "#91ebde", 0.14);
+    const bot = group(g, 0, 8.8, 2.8);
+    box(bot, 0, 0, 0, 5.4, 3.55, 3.1, "#fff4ea", 0.68);
+    box(bot, 0, 0, 1.46, 4.71, 2.57, 0.42, "#38266d", 0.2);
+    for (const side of [-1, 1]) {
+      box(bot, side * 1.03, 0.14, 1.72, 0.43, 1, 0.12, ink("#88fff4"), 0.05);
+      box(bot, side * 2.79, 0, 0, 0.7, 1.56, 1.31, "#fc90c7", 0.2);
+    }
+    cylinder(bot, 0, 2.19, 0, 0.096, 1.12, cream);
+    heart(bot, 0, 2.95, 0, 1.06, ink("#ff739b"));
   } else if (gym) {
     const w = group(g, 0, 8.2, 4.517);
     w.rotation.z = 0.16;
@@ -370,10 +383,10 @@ function shop(
   const hit = box(
     g,
     0,
-    bowling ? 5.6 : 3.82,
+    compact ? 5.6 : 3.82,
     0,
     13.28,
-    bowling ? 11.6 : 7.68,
+    compact ? 11.6 : 7.68,
     10.49,
     new T.MeshBasicMaterial({ visible: false }),
   );
@@ -525,7 +538,7 @@ export function scenery(scene: T.Scene) {
     }
     for (let j = 0; j < 12; j++) {
       const x = (j - 5.5) * 5.62;
-      if (side < 0 && x > 9 && x < 21) continue;
+      if (side < 0 && Math.abs(x) > 9 && Math.abs(x) < 21) continue;
       box(town, x, 0.347, side * 43.28, 5.597, 0.69, 0.36, "#ffbda4");
       box(town, x, 0.77, side * 43.28, 5.62, 0.22, 0.47, cream);
     }
@@ -578,8 +591,8 @@ export function scenery(scene: T.Scene) {
       s.x,
       0.227,
       s.z,
-      s.id === "bowling" ? 15 : 20,
-      s.id === "bowling" ? 11 : 18.731,
+      s.id === "bowling" || s.id === "intelligence" ? 15 : 20,
+      s.id === "bowling" || s.id === "intelligence" ? 11 : 18.731,
       ao,
     ).rotation.x = -pi / 2;
     return shop(town, s, galleries);

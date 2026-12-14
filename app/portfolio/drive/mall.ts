@@ -82,6 +82,7 @@ const echoes: Record<Exclude<Place, "pool">, string> = {
   gym: "LOST & FOUND",
   axiom: "INFINITY",
   battle: "LEVEL 00",
+  intelligence: "LATENT SPACE",
   bowling: "LANE 11",
 };
 
@@ -160,13 +161,17 @@ export function mall(town: T.Group, scene: T.Scene) {
       c.fillText("JIL  /  Directory", 15, 40, 226);
       c.font = "23px Lilita, sans-serif";
       stops.forEach((stop, i) => {
-        const y = 57 + i * 36;
+        const y = 54 + i * 33;
         c.fillStyle = stop.color;
         c.fillRect(15, y, 31, 30);
         c.fillStyle = "#311449";
         c.fillText(String(i + 1), 24, y + 23);
         c.fillStyle = "#fff7d6";
-        c.fillText(stop.name, 57, y + 23);
+        c.fillText(
+          stop.id === "intelligence" ? "AI Lab" : stop.name,
+          57,
+          y + 23,
+        );
       });
     }),
   });

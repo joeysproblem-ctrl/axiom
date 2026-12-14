@@ -83,6 +83,18 @@ export const stops = [
     ink: "#653992",
     park: [4, -38],
   },
+  {
+    id: "intelligence",
+    name: "JIL Intelligence Laboratory",
+    tag: "Train your own AI",
+    sign: "AI LAB",
+    x: -15,
+    z: -39,
+    yaw: Math.PI / 2,
+    color: "#95efdf",
+    ink: "#514498",
+    park: [-4, -38],
+  },
 ] as const;
 export type Place = (typeof stops)[number]["id"];
 export const github = "https://github.com/joeysproblem-ctrl";
@@ -123,7 +135,9 @@ export function near(x: number, z: number) {
 // Keep the open blocks drivable while separating the bumper from solid storefronts.
 export const footprint = { width: 7.95, depth: 6.2 };
 export function footprintOf(id: Place) {
-  return id === "bowling" ? { width: 5.6, depth: 6.2 } : footprint;
+  return id === "bowling" || id === "intelligence"
+    ? { width: 5.6, depth: 6.2 }
+    : footprint;
 }
 export function move(car: Vehicle, keys: Set<string>, dt: number) {
   const pressed = (name: string) => Number(keys.has(name));
