@@ -1,23 +1,4 @@
-// Only these hand-picked highlights go into the build. No local log is read here.
-export const highlights = {
-  sample: true,
-  currentGoal: "Build consistency and beat my own best sets.",
-  split: ["Push", "Pull", "Legs", "Rest"],
-  sessions: [3, 3, 2, 4, 3, 4, 3, 4],
-  lifts: [
-    {
-      name: "Bench press",
-      change: [115, 115, 125, 135, 135, 145, 145, 155],
-      unit: "lb",
-    },
-    {
-      name: "Squat",
-      change: [145, 165, 165, 175, 185, 185, 195, 205],
-      unit: "lb",
-    },
-    { name: "Pull-ups", change: [4, 5, 5, 6, 7, 7, 9, 10], unit: "reps" },
-  ],
-};
+// Legacy lift arrays stay at this key. Extra measurements and backup validation live in gym/storage.ts.
 export const localKey = "jil.private-lifts.1";
 export type Lift = {
   date: string;

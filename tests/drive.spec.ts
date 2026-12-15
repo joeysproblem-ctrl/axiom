@@ -86,7 +86,10 @@ test("Mobile map, private logs, project demos and both arcade games also work wi
   });
   const jump = async (name: RegExp) => {
     if (await p.locator("dialog[open]").count())
-      await p.getByText("Town map", { exact: true }).click();
+      await p
+        .locator("dialog[open]")
+        .getByRole("button", { name: "Town map", exact: true })
+        .click();
     else await p.getByRole("button", { name: "Town map", exact: true }).click();
     await p.getByRole("button", { name }).click();
   };
@@ -96,8 +99,11 @@ test("Mobile map, private logs, project demos and both arcade games also work wi
     0,
   );
   await jump(/JIL Gym/);
-  await p.getByRole("button", { name: "Squat 205 lb" }).click();
-  await expect(p.getByText(/Squat up 60/)).toBeVisible();
+  await p.getByRole("button", { name: "Squat rack", exact: true }).click();
+  await expect(
+    p.getByText("485 lb × 1", { exact: true }).first(),
+  ).toBeVisible();
+  await expect(p.getByRole("heading", { name: "1,325 lb" })).toBeVisible();
   await p.getByText("Device log").click();
   await p.getByLabel("Exercise").fill("Press test");
   await p.getByText("Save set").click();

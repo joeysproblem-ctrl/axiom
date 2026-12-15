@@ -35,13 +35,20 @@ import { Club, Portrait } from "./Club";
 import { Bowling } from "./Bowling";
 import { history, standings, type Rival } from "./rivalry";
 import { PoolRace } from "./PoolRace";
-import { Gym, Story } from "./Destinations";
+import { Story } from "./Destinations";
 import Arcade from "./Arcade";
 import { JoeysPlace } from "./JoeysPlace";
 import { notes, letterKey, readLetters, wingKey } from "./room";
 import { Sticker } from "./Sticker";
 
 type Sheet = Place | "map" | "help" | "garage" | null;
+const Gym = dynamic(() => import("./gym/Gym"), {
+  loading: () => (
+    <div role="status" className="jil-toast">
+      Opening the gym…
+    </div>
+  ),
+});
 const Laboratory = dynamic(() => import("./lab/Laboratory"), {
   loading: () => (
     <div role="status" className="jil-toast">
@@ -412,6 +419,7 @@ export default function Town() {
     if (
       sheet &&
       sheet !== "intelligence" &&
+      sheet !== "gym" &&
       sheet !== "bowling" &&
       sheet !== "pool" &&
       sheet !== "joey"
@@ -465,7 +473,13 @@ export default function Town() {
           className={live ? "running" : ""}
         />
       </div>
-      {sheet === "intelligence" ? (
+      {sheet === "gym" ? (
+        <Gym
+          leave={() => open(null)}
+          map={() => open("map")}
+          race={() => open("pool")}
+        />
+      ) : sheet === "intelligence" ? (
         <Laboratory
           leave={() => open(null)}
           map={() => open("map")}
@@ -843,7 +857,6 @@ export default function Town() {
               </div>
             </>
           )}
-          {sheet === "gym" && <Gym />}
           {sheet === "arcade" && (
             <Arcade
               onBonk={(streak, finish) => music.current?.bonk(streak, finish)}
