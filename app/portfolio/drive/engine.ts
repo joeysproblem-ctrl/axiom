@@ -77,11 +77,12 @@ export function launch(
     night: new T.Color(night),
   }));
   let targetLight = 0;
-  const { hits, pickups, wheel, cabins, pool, pin, galleries } = scenery(scene);
+  const { hits, pickups, wheel, cabins, pool, pin, galleries, spinner } =
+    scenery(scene);
   const model = bubbleCar(scene);
   const waveToCar = rivals(scene, events.greet);
   // Only bake the town. The wheel shadows on the car travel with it.
-  for (const obj of [model.root, wheel, pin, ...pickups])
+  for (const obj of [model.root, wheel, pin, spinner, ...pickups])
     obj.traverse((m) => (m.castShadow = false));
   const car: Vehicle = { ...spawn, speed: 0, steer: 0 };
   const keys = new Set<string>();
@@ -386,6 +387,7 @@ export function launch(
     model.root.position.set(car.x, 0, car.z);
     model.root.rotation.y = car.angle + pose;
     pin.rotation.y = clock * 1.1;
+    spinner.rotation.z = 0.35 - clock * 1.32;
     wheel.rotation.z = clock * 0.126;
     cabins.forEach((g) => (g.rotation.z = -wheel.rotation.z));
     pickups.forEach((o, i) => {

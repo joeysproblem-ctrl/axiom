@@ -95,6 +95,18 @@ export const stops = [
     ink: "#514498",
     park: [-4, -38],
   },
+  {
+    id: "cartwheel",
+    name: "The Cartwheel Problem",
+    tag: "Teaching AI Acrobatics",
+    sign: "CARTWHEEL",
+    x: 36.5,
+    z: 13.44,
+    yaw: -Math.PI / 2,
+    color: "#fdaada",
+    ink: "#60359b",
+    park: [26, 13.44],
+  },
 ] as const;
 export type Place = (typeof stops)[number]["id"];
 export const github = "https://github.com/joeysproblem-ctrl";
@@ -135,7 +147,7 @@ export function near(x: number, z: number) {
 // Keep the open blocks drivable while separating the bumper from solid storefronts.
 export const footprint = { width: 7.95, depth: 6.2 };
 export function footprintOf(id: Place) {
-  return id === "bowling" || id === "intelligence"
+  return id === "bowling" || id === "intelligence" || id === "cartwheel"
     ? { width: 5.6, depth: 6.2 }
     : footprint;
 }

@@ -84,6 +84,7 @@ const echoes: Record<Exclude<Place, "pool">, string> = {
   battle: "LEVEL 00",
   intelligence: "LATENT SPACE",
   bowling: "LANE 11",
+  cartwheel: "ZERO G",
 };
 
 function elevator(label: string) {
@@ -153,7 +154,7 @@ export function mall(town: T.Group, scene: T.Scene) {
     stops.length * 4,
   );
   const directory = new T.MeshBasicMaterial({
-    map: texture(256, 320, (c, w, h) => {
+    map: texture(256, 54 + stops.length * 33, (c, w, h) => {
       c.fillStyle = "#402959";
       c.fillRect(0, 0, w, h);
       c.fillStyle = "#ffcee3";
@@ -171,6 +172,7 @@ export function mall(town: T.Group, scene: T.Scene) {
           stop.id === "intelligence" ? "AI Lab" : stop.name,
           57,
           y + 23,
+          188,
         );
       });
     }),

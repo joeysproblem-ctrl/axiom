@@ -11,6 +11,7 @@ import {
   Camera,
   CircleHelp,
   Disc3,
+  Orbit,
   Dumbbell,
   FlaskConical,
   Gamepad2,
@@ -42,6 +43,13 @@ import { notes, letterKey, readLetters, wingKey } from "./room";
 import { Sticker } from "./Sticker";
 
 type Sheet = Place | "map" | "help" | "garage" | null;
+const Cartwheel = dynamic(() => import("./cartwheel/Cartwheel"), {
+  loading: () => (
+    <div role="status" className="jil-toast">
+      Unrolling the mats…
+    </div>
+  ),
+});
 const Gym = dynamic(() => import("./gym/Gym"), {
   loading: () => (
     <div role="status" className="jil-toast">
@@ -57,6 +65,7 @@ const Laboratory = dynamic(() => import("./lab/Laboratory"), {
   ),
 });
 const icons = {
+  cartwheel: Orbit,
   intelligence: Bot,
   joey: House,
   axiom: Telescope,
@@ -150,7 +159,17 @@ function Radar({
         />
       )}
       {stops.map((s, i) => (
-        <g key={s.id} transform={"translate(" + s.x + " " + s.z + ")"}>
+        <g
+          key={s.id}
+          transform={
+            "translate(" +
+            s.x +
+            " " +
+            s.z +
+            ")" +
+            (s.id === "cartwheel" ? " scale(.69)" : "")
+          }
+        >
           {large && (
             <rect
               x="-8.5"
@@ -419,6 +438,7 @@ export default function Town() {
     if (
       sheet &&
       sheet !== "intelligence" &&
+      sheet !== "cartwheel" &&
       sheet !== "gym" &&
       sheet !== "bowling" &&
       sheet !== "pool" &&
@@ -473,7 +493,9 @@ export default function Town() {
           className={live ? "running" : ""}
         />
       </div>
-      {sheet === "gym" ? (
+      {sheet === "cartwheel" ? (
+        <Cartwheel leave={() => open(null)} map={() => open("map")} />
+      ) : sheet === "gym" ? (
         <Gym
           leave={() => open(null)}
           map={() => open("map")}

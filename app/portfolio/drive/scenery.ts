@@ -164,7 +164,7 @@ function shop(
   const g = group(parent, s.x, 0.16, s.z, s.yaw);
   const bowling = s.id === "bowling";
   const research = s.id === "intelligence",
-    compact = bowling || research;
+    compact = bowling || research || s.id === "cartwheel";
   if (compact) g.scale.x = 0.695;
   galleries.storefront(g, s.id, s.color, s.ink);
   const gym = s.id === "gym",
@@ -300,6 +300,14 @@ function shop(
   );
   if (bowling) {
     box(g, 0, 3.93, 5.73, 13, 0.18, 0.12, ink("#ff98ec"));
+  } else if (s.id === "cartwheel") {
+    box(g, 0, -0.42, 0, 16.2, 1.24, 12.1, "#bb95e7", 0.32);
+    box(g, 0, 0.12, 0, 16.24, 0.26, 12.2, "#fbe8d7", 0.09);
+    for (const side of [-1, 1]) {
+      cylinder(g, side * 5.8, 3, 4.8, 0.37, 5.8, ink("#9afbe5"));
+      box(g, side * 4.3, 4.05, 5.69, 4.48, 0.2, 0.1, ink("#fff0ad"));
+      ring(g, side * 5.48, 6, 4.63, 1, 0.14, ink("#8ffff1"));
+    }
   } else if (research) {
     box(g, 0, -0.05, 0, 15.4, 0.31, 12.2, "#91ebde", 0.14);
     const bot = group(g, 0, 8.8, 2.8);
@@ -584,6 +592,24 @@ export function scenery(scene: T.Scene) {
   }
   const pool = poolDeck(scene);
   const pin = marquee(scene);
+  const pier = stops.find((s) => s.id === "cartwheel")!;
+  const spinner = group(scene, pier.x - 3.5, 9.52, pier.z, pier.yaw);
+  ring(spinner, 0, 0, 0, 2.38, 0.21, "#ce86ff");
+  ring(spinner, 0, 0, 0.18, 2.38, 0.085, ink("#ffefae"));
+  for (const k of [-1, 1]) {
+    box(spinner, k * 0.78, 1.12, 0, 0.31, 1.94, 0.3, cream, 0.12).rotation.z =
+      -k * 0.63;
+    box(spinner, k * 0.87, -1.04, 0, 0.4, 2, 0.34, mint, 0.13).rotation.z =
+      k * 0.81;
+    ball(spinner, k * 1.56, -1.72, 0, 0.38, 0.26, 0.33, "#fe76a9");
+  }
+  box(spinner, 0, 0, 0, 0.94, 1.22, 0.74, cream, 0.26);
+  box(spinner, 0, 1, 0.16, 1.28, 0.97, 0.89, cream, 0.26);
+  box(spinner, 0, 1, 0.62, 1.02, 0.62, 0.15, purple, 0.07);
+  for (const side of [-1, 1])
+    ball(spinner, 0.23 * side, 1, 0.73, 0.076, 0.163, 0.06, ink("#9effff"));
+  heart(spinner, 0, 0.06, 0.43, 0.52, ink("#ff6597"));
+  batch(spinner);
   const hits = stops.map((s) => {
     if (s.id === "pool") return pool.hit;
     panel(
@@ -591,8 +617,12 @@ export function scenery(scene: T.Scene) {
       s.x,
       0.227,
       s.z,
-      s.id === "bowling" || s.id === "intelligence" ? 15 : 20,
-      s.id === "bowling" || s.id === "intelligence" ? 11 : 18.731,
+      s.id === "bowling" || s.id === "intelligence" || s.id === "cartwheel"
+        ? 15
+        : 20,
+      s.id === "bowling" || s.id === "intelligence" || s.id === "cartwheel"
+        ? 11
+        : 18.731,
       ao,
     ).rotation.x = -pi / 2;
     return shop(town, s, galleries);
@@ -658,5 +688,5 @@ export function scenery(scene: T.Scene) {
     return o;
   });
   batch(town);
-  return { hits, pickups, wheel, cabins, pool, pin, galleries };
+  return { hits, pickups, wheel, cabins, pool, pin, galleries, spinner };
 }
